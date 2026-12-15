@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>QNX-RTA Sentinel — 30-Minute Break-It QNX 8.0 Codelab</title>
+<style>
+  body { margin:0; font-family:ui-sans-serif,system-ui,sans-serif; background:#070b14; color:#e2e8f0; }
+  header { padding:16px 24px; background:#0b1220; border-bottom:1px solid #1e293b; display:flex; justify-content:space-between; align-items:center; }
+  main { max-width:960px; margin:0 auto; padding:20px; }
+  .ch { background:#0f172a; border:1px solid #1e293b; border-radius:10px; padding:16px; margin-bottom:16px; }
+  .ch-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .mins { background:#1e293b; color:#38bdf8; padding:3px 8px; border-radius:999px; font-size:12px; font-weight:700; }
+  .code-wrap { position:relative; background:#050811; border:1px solid #1e293b; border-radius:8px; padding:12px; margin:8px 0; }
+  pre { margin:0; overflow-x:auto; font-family:ui-monospace,monospace; font-size:12px; color:#a5f3fc; }
+  button { position:absolute; top:8px; right:8px; background:#1e293b; color:#e2e8f0; border:1px solid #334155; border-radius:6px; padding:4px 8px; cursor:pointer; font-size:11px; }
+  .break-box { background:#2a0a0a; border-left:3px solid #ef4444; padding:8px 12px; border-radius:4px; color:#fecaca; }
+  a { color:#38bdf8; font-weight:700; text-decoration:none; }
+</style>
+</head>
+<body>
+<header>
+  <div><strong>QNX-RTA Sentinel — 30-Minute "Break-It" QNX 8.0 Codelab</strong></div>
+  <div><a href="/">&larr; Back to Mission Cockpit</a></div>
+</header>
+<main>
+  <p>Complete all 7 timed chapters (30 minutes total) or run <code>bash codelab/check.sh</code> to verify automatically.</p>
+  <section class="ch"><div class="ch-head"><label><input type="checkbox" data-ch="1" onchange="saveProgress()" /> <strong>Chapter 1: Build & 5-Process QNX 8.0 Microkernel Topology</strong></label><span class="mins">4 min</span></div><p><strong>Prerequisites:</strong> QNX SDP 8.0 (`source ~/qnx800/qnxsdp-env.sh`) or host `clang` + `make`.</p><div class="code-wrap"><pre id="code-1">make -C src TARGET=qnx_aarch64 all
+# Or fast host CI build:
+make -C src TARGET=host_ci all</pre><button onclick="copyCode('code-1')">Copy</button></div><p><strong>Expected Output:</strong> Builds all 5 isolated executables (`imu_tmr_resmgr`, `nav_eskf_resmgr`, `rta_gate_resmgr`, `actuator_supervisor`, `ai_adapt_cortex`) with `-std=c11 -O2 -Wall -Wextra -Werror` and 0 warnings.</p><p class="break-box"><strong>Break It &amp; Watch It Fail:</strong> Pass an invalid target (`make -C src TARGET=invalid_target all`) and watch the Makefile fail closed immediately instead of silently falling back to a host build.</p></section>
+<section class="ch"><div class="ch-head"><label><input type="checkbox" data-ch="2" onchange="saveProgress()" /> <strong>Chapter 2: Byzantine 3f+1 IMU TMR Voting & NIS Isolation</strong></label><span class="mins">4 min</span></div><p><strong>Prerequisites:</strong> Z3 5.1.0 installed (`z3 --version`).</p><div class="code-wrap"><pre id="code-2">z3 -T:10 formal/z3_01_byzantine_tmr_3f1.smt2
+z3 -T:10 formal/z3_trap_01_byzantine_2faults.smt2</pre><button onclick="copyCode('code-2')">Copy</button></div><p><strong>Expected Output:</strong> `z3_01_byzantine_tmr_3f1.smt2` outputs `unsat` (trimmed-median output stays inside `[min_honest, max_honest]` for `f=1`); `z3_trap_01_byzantine_2faults.smt2` outputs `sat`.</p><p class="break-box"><strong>Break It &amp; Watch It Fail:</strong> Spoof 2 of 4 IMUs simultaneously (`f=2 > (4-1)/3`) in `z3_trap_01_byzantine_2faults.smt2` and watch Z3 produce a concrete counterexample (`sat`) proving 4 replicas cannot tolerate 2 Byzantine faults.</p></section>
+<section class="ch"><div class="ch-head"><label><input type="checkbox" data-ch="3" onchange="saveProgress()" /> <strong>Chapter 3: Zero-Float Q2.30 ESKF & CBMC DFCC Quaternion Norm Closure</strong></label><span class="mins">4 min</span></div><p><strong>Prerequisites:</strong> Z3 5.1.0 + CBMC 6.11.0 (`cbmc --version`).</p><div class="code-wrap"><pre id="code-3">z3 -T:10 formal/z3_02_q30_norm_truncation.smt2
+bash formal/run_proofs.sh</pre><button onclick="copyCode('code-3')">Copy</button></div><p><strong>Expected Output:</strong> `z3_02_q30_norm_truncation.smt2` proves `unsat` in <0.2s; CBMC DFCC (`--drop-unused-functions --unwinding-assertions`) verifies `harness_eskf_step` with 0 failed properties.</p><p class="break-box"><strong>Break It &amp; Watch It Fail:</strong> Remove the `S/2` (`2^29`) quaternion renormalization floor or run `harness_trap_overflow_unclamped` and watch CBMC fail closed with `VERIFICATION FAILED`.</p></section>
+<section class="ch"><div class="ch-head"><label><input type="checkbox" data-ch="4" onchange="saveProgress()" /> <strong>Chapter 4: Jailed <128 KB int8 AI, setgroups + procmgr_ability & secpol</strong></label><span class="mins">5 min</span></div><p><strong>Prerequisites:</strong> Host CI build completed (`src/build_host_ci/ai_adapt_cortex`).</p><div class="code-wrap"><pre id="code-4">./src/build_host_ci/ai_adapt_cortex --benchmark
+./src/build_host_ci/ai_adapt_cortex --chaos-probe-actuator
+nm -u src/build_host_ci/ai_adapt_cortex | grep -E 'malloc|free|adddf|muldf' || echo ZERO_MALLOC_ZERO_FLOAT_OK</pre><button onclick="copyCode('code-4')">Copy</button></div><p><strong>Expected Output:</strong> `weights_bytes: 1808`, deployable `EXP_DEPLOYABLE_INT8_GATE_NOTCH` (`4.38 mrad` att RMS vs `41.86 mrad` Static PD, tracking within `~1.4x` of hand-tuned PD+observer `3.12 mrad` across all 5 held-out disturbance profiles on the shared production plant), `ZERO_MALLOC_ZERO_FLOAT_OK`.</p><p class="break-box"><strong>Break It &amp; Watch It Fail:</strong> Omit `setgroups(0, NULL)` / `setuid(1000)` before opening devices on QNX 8.0 -> `open("/dev/actuator")` (`0660 root:root`) succeeds instead of returning `EACCES` (errno 13)!</p></section>
+<section class="ch"><div class="ch-head"><label><input type="checkbox" data-ch="5" onchange="saveProgress()" /> <strong>Chapter 5: Inductive Post-Notch CBF Safety Cage & Freshness Gate</strong></label><span class="mins">5 min</span></div><p><strong>Prerequisites:</strong> Z3 5.1.0 (`formal/z3_03_cbf_invariance_cage.smt2`, `formal/z3_04_notch_schur_cohn_stability.smt2`).</p><div class="code-wrap"><pre id="code-5">z3 -T:10 formal/z3_03_cbf_invariance_cage.smt2
+z3 -T:10 formal/z3_04_notch_schur_cohn_stability.smt2
+z3 -T:10 formal/z3_trap_02_cbf_guard_deleted.smt2</pre><button onclick="copyCode('code-5')">Copy</button></div><p><strong>Expected Output:</strong> `z3_03` and `z3_04` (honest `-0.0384 ppm` DC gain `26,031,859/26,031,860`) return `unsat`; `z3_trap_02` returns `sat`.</p><p class="break-box"><strong>Break It &amp; Watch It Fail:</strong> Delete the speculative post-notch CBF guard (`z3_trap_02_cbf_guard_deleted.smt2`) or bypass `tick_seq` freshness gating -> Z3 flips `sat` and stale/unsafe torque slips past the notch filter!</p></section>
+<section class="ch"><div class="ch-head"><label><input type="checkbox" data-ch="6" onchange="saveProgress()" /> <strong>Chapter 6: MsgSendvs IPC, _PULSE_CODE_DISCONNECT & PRIO_STORM (51,53,54)</strong></label><span class="mins">4 min</span></div><p><strong>Prerequisites:</strong> Z3 5.1.0 (`formal/z3_05_msgsend_wcet_deadlock.smt2`, `formal/z3_06_secpol_noninterference.smt2`).</p><div class="code-wrap"><pre id="code-6">z3 -T:10 formal/z3_05_msgsend_wcet_deadlock.smt2
+z3 -T:10 formal/z3_06_secpol_noninterference.smt2
+z3 -T:10 formal/z3_trap_03_wcrt_overload.smt2</pre><button onclick="copyCode('code-6')">Copy</button></div><p><strong>Expected Output:</strong> Joseph-Pandya symbolic WCRT proves `unsat` (`490 us <= 1000 us`), `secpol` non-interference proves `unsat`, and `z3_trap_03_wcrt_overload.smt2` returns `sat`.</p><p class="break-box"><strong>Break It &amp; Watch It Fail:</strong> Drop `PRIO_STORM` threads below prio `48` (no priority inversion exercised!) or overload `C_imu` in `z3_trap_03_wcrt_overload.smt2` -> Joseph-Pandya recurrence immediately proves deadline violation (`sat`)!</p></section>
+<section class="ch"><div class="ch-head"><label><input type="checkbox" data-ch="7" onchange="saveProgress()" /> <strong>Chapter 7: Live Mission Cockpit, POST Chaos & Disconnect-Freeze Verification</strong></label><span class="mins">4 min</span></div><p><strong>Prerequisites:</strong> Python 3.10+ (`python3 --version`).</p><div class="code-wrap"><pre id="code-7">python3 cockpit/server.py --host 127.0.0.1 --port 8780 &amp;
+curl -sf http://127.0.0.1:8780/api/proofs | head -c 300
+curl -sf -X POST http://127.0.0.1:8780/api/chaos/ai_hallucinate</pre><button onclick="copyCode('code-7')">Copy</button></div><p><strong>Expected Output:</strong> `/api/proofs` computes live disk SHA-256 digests (`manifest_source: LIVE_DISK_COMPUTED_SHA256`), `POST /api/chaos/ai_hallucinate` triggers `CBF_CLAMPED`, `GET /api/chaos/ai_hallucinate` returns `405`.</p><p class="break-box"><strong>Break It &amp; Watch It Fail:</strong> Kill the QNX 8.0 QEMU TCP telemetry bridge while in `LIVE_QNX8_QEMU` mode -> within `1500 ms` the Cockpit freezes all telemetry and displays the red `STALE / QNX DISCONNECTED` banner instead of faking live numbers!</p></section>
+</main>
+<script>
+function copyCode(id) {
+  const txt = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(txt);
+}
+function saveProgress() {
+  const state = {};
+  document.querySelectorAll('input[data-ch]').forEach(el => state[el.dataset.ch] = el.checked);
+  localStorage.setItem('qnx_rta_codelab_v2', JSON.stringify(state));
+}
+try {
+  const saved = JSON.parse(localStorage.getItem('qnx_rta_codelab_v2') || '{}');
+  document.querySelectorAll('input[data-ch]').forEach(el => { if (saved[el.dataset.ch]) el.checked = true; });
+} catch (e) {}
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+VERSION: 6.11.0 (cbmc-6.11.0)
+CMD: cbmc harness_isqrt_enforce_dfcc.gb --object-bits 10 --drop-unused-functions --unwind 34 --unwinding-assertions --bounds-check --pointer-check --signed-overflow-check --unsigned-overflow-check --div-by-zero-check --conversion-check
+DFCC_STAGE1: goto-cc -DDFCC_ENTRY_ISQRT -I src formal/qnx_rta_cbmc_eskf_dfcc.c -o harness_isqrt_enforce_raw.gb
+DFCC_STAGE2: goto-instrument --dfcc main --enforce-contract qnx_isqrt64 harness_isqrt_enforce_raw.gb harness_isqrt_enforce_dfcc.gb
+WALL_MS: 18670
+RC: 0
+
+Function Pointer Removal
+Virtual function removal
+Cleaning inline assembler statements
+Trying to force one backedge per target
+Loading CPROVER C library (arm64)
+Adding the cprover_contracts library (arm64)
+Instrumenting harness function 'main'
+Wrapping 'qnx_isqrt64' with contract 'qnx_isqrt64' in CHECK mode
+Instrumenting 'malloc'
+Instrumenting 'free'
+Specializing cprover_contracts functions for assigns clauses of at most 0 targets
+Removing unused functions
+Updating init function
+Setting entry point to main
+Writing GOTO program to 'formal/cbmc_logs/_harness_isqrt_enforce_dfcc.gb'
+
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit arm64 macos
+Reading GOTO program from file formal/cbmc_logs/_harness_isqrt_enforce_dfcc.gb
+Generating GOTO Program
+Adding CPROVER library (arm64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+formal/qnx_rta_cbmc_eskf_dfcc.c function main
+[main.assertion.1] line 46 assertion r <= 4294967295ULL: SUCCESS
+
+formal/qnx_rta_cbmc_eskf_dfcc.c function qnx_isqrt64
+[qnx_isqrt64.postcondition.1] line 20 Check ensures clause of contract contract::qnx_isqrt64 for function qnx_isqrt64: SUCCESS
+[qnx_isqrt64.no_alloc_dealloc_in_ensures.1] file src/qnx_rta_math.h line 78 Check that ensures do not allocate or deallocate memory: SUCCESS
+[qnx_isqrt64.no_alloc_dealloc_in_requires.1] file src/qnx_rta_math.h line 78 Check that requires do not allocate or deallocate memory: SUCCESS
+[qnx_isqrt64.no_recursive_call.1] file src/qnx_rta_math.h line 78 No recursive call to function qnx_isqrt64 when checking contract qnx_isqrt64: SUCCESS
+[qnx_isqrt64.single_top_level_call.1] file src/qnx_rta_math.h line 78 Only a single top-level call to function qnx_isqrt64 when checking contract qnx_isqrt64: SUCCESS
+[qnx_isqrt64.unwind.1] file src/qnx_rta_math.h line 84 unwinding assertion loop 1: SUCCESS
+[qnx_isqrt64.overflow.1] file src/qnx_rta_math.h line 85 arithmetic overflow on unsigned + in res + bit: SUCCESS
+[qnx_isqrt64.overflow.2] file src/qnx_rta_math.h line 86 arithmetic overflow on unsigned - in n - (res + bit): SUCCESS
+[qnx_isqrt64.overflow.3] file src/qnx_rta_math.h line 87 arithmetic overflow on unsigned + in (res >> 1) + bit: SUCCESS
+
+<builtin-library-__CPROVER_contracts_library> function __CPROVER_contracts_obj_set_create_indexed_by_object_id
+[__CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.1] line 264 count leading zeros is undefined for value zero in __builtin_clz(__CPROVER_max_malloc_size): SUCCESS
+[__CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.2] line 264 count leading zeros is undefined for value zero in __builtin_clz(__CPROVER_max_malloc_size): SUCCESS
+[__CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.3] line 264 count leading zeros is undefined for value zero in __builtin_clz(__CPROVER_max_malloc_size): SUCCESS
+
+** 0 of 13 failed (1 iterations)
+VERIFICATION SUCCESSFUL

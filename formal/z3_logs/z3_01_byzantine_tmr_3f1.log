@@ -1,0 +1,6 @@
+VERSION: Z3 version 5.1.0 - 64 bit
+CMD: z3 -T:10 formal/z3_01_byzantine_tmr_3f1.smt2
+WALL_MS: 24
+EXPECTED: unsat
+RC: 0
+unsat

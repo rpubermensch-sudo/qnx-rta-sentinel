@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: MIT | QNX-RTA Sentinel (QNX 8.0 Real-Time Runtime Assurance)
+# QNX Neutrino 8.0 Authoritative 5-Type Default-Deny Security Policy (secpolcompile grammar)
+# Strictly default-deny: zero SELinux 'deny' directives; explicit channel connect edges only.
+# Structural Invariant: ai_adapt_t has NO channel/path access to /dev/actuator or /dev/safety_cage.
+
+type supervisor_t;
+type rta_gate_t;
+type nav_eskf_t;
+type imu_tmr_t;
+type ai_adapt_t;
+
+# --- supervisor_t (actuator_supervisor, FIFO prio=63) ---
+allow_attach supervisor_t /dev/actuator;
+allow supervisor_t self:ability { pathspace priority spawn_setuid spawn_setgid };
+
+# --- rta_gate_t (rta_gate_resmgr, FIFO prio=55) ---
+allow_attach rta_gate_t /dev/rta_gate;
+allow_attach rta_gate_t /dev/safety_cage;
+allow rta_gate_t self:ability { pathspace priority };
+
+# --- nav_eskf_t (nav_eskf_resmgr, FIFO prio=50) ---
+allow_attach nav_eskf_t /dev/nav_eskf;
+allow nav_eskf_t self:ability { pathspace priority };
+
+# --- imu_tmr_t (imu_tmr_resmgr, FIFO prio=48) ---
+allow_attach imu_tmr_t /dev/imu_tmr;
+allow imu_tmr_t self:ability { pathspace priority };
+
+# --- ai_adapt_t (ai_adapt_cortex, FIFO prio=20) ---
+
+# --- Explicit Inter-Process QNX Channel Connect Edges (Default-Deny All Others) ---
+allow supervisor_t imu_tmr_t:channel connect;
+allow supervisor_t nav_eskf_t:channel connect;
+allow supervisor_t rta_gate_t:channel connect;
+allow nav_eskf_t imu_tmr_t:channel connect;
+allow ai_adapt_t nav_eskf_t:channel connect;
+allow ai_adapt_t rta_gate_t:channel connect;
+allow ai_adapt_t supervisor_t:channel connect; # /dev/name/local/rta_sup_watch disconnect watchdog ONLY
+# ai_adapt_t -> /dev/actuator and /dev/safety_cage are OMITTED (default-denied -> EACCES)

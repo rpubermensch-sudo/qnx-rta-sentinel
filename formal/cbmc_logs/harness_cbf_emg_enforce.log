@@ -1,0 +1,137 @@
+VERSION: 6.11.0 (cbmc-6.11.0)
+CMD: cbmc harness_cbf_emg_enforce_dfcc.gb --object-bits 10 --drop-unused-functions --unwind 34 --unwinding-assertions --bounds-check --pointer-check --signed-overflow-check --unsigned-overflow-check --div-by-zero-check --conversion-check
+DFCC_STAGE1: goto-cc -DDFCC_ENTRY_CBF_EMG -I src formal/qnx_rta_cbmc_gate_dfcc.c -o harness_cbf_emg_enforce_raw.gb
+DFCC_STAGE2: goto-instrument --dfcc main --enforce-contract qnx_cbf_compute_emergency_torque --replace-call-with-contract qnx_cbf_urad_successor_safe harness_cbf_emg_enforce_raw.gb harness_cbf_emg_enforce_dfcc.gb
+WALL_MS: 3046
+RC: 0
+
+Function Pointer Removal
+Virtual function removal
+Cleaning inline assembler statements
+Trying to force one backedge per target
+Loading CPROVER C library (arm64)
+Adding the cprover_contracts library (arm64)
+Instrumenting harness function 'main'
+Wrapping 'qnx_cbf_compute_emergency_torque' with contract 'qnx_cbf_compute_emergency_torque' in CHECK mode
+Wrapping 'qnx_cbf_urad_successor_safe' with contract 'qnx_cbf_urad_successor_safe' in REPLACE mode
+Instrumenting 'qnx_cbf_rate_safe_bounds'
+Instrumenting 'qnx_i32_clamp'
+Instrumenting 'malloc'
+Instrumenting 'free'
+Specializing cprover_contracts functions for assigns clauses of at most 0 targets
+Removing unused functions
+Updating init function
+Setting entry point to main
+Writing GOTO program to 'formal/cbmc_logs/_harness_cbf_emg_enforce_dfcc.gb'
+
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit arm64 macos
+Reading GOTO program from file formal/cbmc_logs/_harness_cbf_emg_enforce_dfcc.gb
+Generating GOTO Program
+Adding CPROVER library (arm64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+formal/qnx_rta_cbmc_gate_dfcc.c function main
+[main.assertion.1] line 90 assertion u >= -QNX_RTA_POL_TORQUE_LIMIT_MNM && u <= QNX_RTA_POL_TORQUE_LIMIT_MNM: SUCCESS
+
+formal/qnx_rta_cbmc_gate_dfcc.c function qnx_cbf_compute_emergency_torque
+[qnx_cbf_compute_emergency_torque.postcondition.1] line 51 Check ensures clause of contract contract::qnx_cbf_compute_emergency_torque for function qnx_cbf_compute_emergency_torque: SUCCESS
+
+formal/qnx_rta_cbmc_gate_dfcc.c function qnx_cbf_urad_successor_safe
+[qnx_cbf_urad_successor_safe.precondition.1] line 33 Check requires clause of contract contract::qnx_cbf_urad_successor_safe for function qnx_cbf_urad_successor_safe: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.1] line 39 arithmetic overflow on signed - in (int64_t)u_applied_wrapper - (int64_t)d_max_wrapper: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.2] line 39 arithmetic overflow on signed * in ((int64_t)u_applied_wrapper - (int64_t)d_max_wrapper) * 5ll: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.3] line 39 arithmetic overflow on signed + in W_urad_s_wrapper + ((int64_t)u_applied_wrapper - (int64_t)d_max_wrapper) * 5ll: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.4] line 40 arithmetic overflow on signed + in (int64_t)u_applied_wrapper + (int64_t)d_max_wrapper: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.5] line 40 arithmetic overflow on signed * in ((int64_t)u_applied_wrapper + (int64_t)d_max_wrapper) * 5ll: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.6] line 40 arithmetic overflow on signed + in W_urad_s_wrapper + ((int64_t)u_applied_wrapper + (int64_t)d_max_wrapper) * 5ll: SUCCESS
+
+src/qnx_rta_math.h function qnx_cbf_compute_emergency_torque
+[qnx_cbf_compute_emergency_torque.no_alloc_dealloc_in_ensures.1] line 725 Check that ensures do not allocate or deallocate memory: SUCCESS
+[qnx_cbf_compute_emergency_torque.no_alloc_dealloc_in_requires.1] line 725 Check that requires do not allocate or deallocate memory: SUCCESS
+[qnx_cbf_compute_emergency_torque.no_recursive_call.1] line 725 No recursive call to function qnx_cbf_compute_emergency_torque when checking contract qnx_cbf_compute_emergency_torque: SUCCESS
+[qnx_cbf_compute_emergency_torque.single_top_level_call.1] line 725 Only a single top-level call to function qnx_cbf_compute_emergency_torque when checking contract qnx_cbf_compute_emergency_torque: SUCCESS
+[qnx_cbf_compute_emergency_torque.overflow.1] line 737 arithmetic overflow on signed unary minus in -W_urad_s: SUCCESS
+[qnx_cbf_compute_emergency_torque.overflow.2] line 741 arithmetic overflow on signed + in i + 1: SUCCESS
+[qnx_cbf_compute_emergency_torque.array_bounds.1] line 742 array 'cands' lower bound in cands[(signed long int)i]: SUCCESS
+[qnx_cbf_compute_emergency_torque.array_bounds.2] line 742 array 'cands' upper bound in cands[(signed long int)i]: SUCCESS
+[qnx_cbf_compute_emergency_torque.array_bounds.3] line 743 array 'cands' lower bound in cands[(signed long int)i]: SUCCESS
+[qnx_cbf_compute_emergency_torque.array_bounds.4] line 743 array 'cands' upper bound in cands[(signed long int)i]: SUCCESS
+[qnx_cbf_compute_emergency_torque.overflow.3] line 747 arithmetic overflow on signed + in i + 1: SUCCESS
+[qnx_cbf_compute_emergency_torque.array_bounds.5] line 748 array 'cands' lower bound in cands[(signed long int)i]: SUCCESS
+[qnx_cbf_compute_emergency_torque.array_bounds.6] line 748 array 'cands' upper bound in cands[(signed long int)i]: SUCCESS
+[qnx_cbf_compute_emergency_torque.array_bounds.7] line 749 array 'cands' lower bound in cands[(signed long int)i]: SUCCESS
+[qnx_cbf_compute_emergency_torque.array_bounds.8] line 749 array 'cands' upper bound in cands[(signed long int)i]: SUCCESS
+
+src/qnx_rta_math.h function qnx_cbf_rate_safe_bounds
+[qnx_cbf_rate_safe_bounds.overflow.1] line 626 arithmetic overflow on signed unary minus in -w_eff_max: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.2] line 626 arithmetic overflow on signed - in -w_eff_max - W_urad_s: SUCCESS
+[qnx_cbf_rate_safe_bounds.division-by-zero.1] line 627 division by zero in ((num_lo + alpha) - 1ll) / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.division-by-zero.2] line 627 division by zero in num_lo / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.3] line 627 arithmetic overflow on signed + in num_lo + alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.4] line 627 arithmetic overflow on signed - in (num_lo + alpha) - 1ll: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.5] line 627 arithmetic overflow on signed division in ((num_lo + alpha) - 1ll) / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.6] line 627 arithmetic overflow on signed division in num_lo / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.7] line 628 arithmetic overflow on signed + in ceil_lo + (int64_t)500: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.8] line 631 arithmetic overflow on signed - in w_eff_max - W_urad_s: SUCCESS
+[qnx_cbf_rate_safe_bounds.division-by-zero.3] line 632 division by zero in num_hi / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.division-by-zero.4] line 632 division by zero in ((-num_hi + alpha) - 1ll) / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.9] line 632 arithmetic overflow on signed division in num_hi / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.10] line 632 arithmetic overflow on signed unary minus in -num_hi: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.11] line 632 arithmetic overflow on signed + in -num_hi + alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.12] line 632 arithmetic overflow on signed - in (-num_hi + alpha) - 1ll: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.13] line 632 arithmetic overflow on signed division in ((-num_hi + alpha) - 1ll) / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.14] line 632 arithmetic overflow on signed unary minus in -(((-num_hi + alpha) - 1ll) / alpha): SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.15] line 633 arithmetic overflow on signed - in floor_hi - (int64_t)500: SUCCESS
+[qnx_cbf_rate_safe_bounds.assigns.1] line 641 Check that *u_lo_out is assignable: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.1] line 641 dereference failure: pointer NULL in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.2] line 641 dereference failure: pointer invalid in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.3] line 641 dereference failure: deallocated dynamic object in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.4] line 641 dereference failure: dead object in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.5] line 641 dereference failure: pointer outside object bounds in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.6] line 641 dereference failure: invalid integer address in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.assigns.2] line 642 Check that *u_hi_out is assignable: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.7] line 642 dereference failure: pointer NULL in *u_hi_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.8] line 642 dereference failure: pointer invalid in *u_hi_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.9] line 642 dereference failure: deallocated dynamic object in *u_hi_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.10] line 642 dereference failure: dead object in *u_hi_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.11] line 642 dereference failure: pointer outside object bounds in *u_hi_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.12] line 642 dereference failure: invalid integer address in *u_hi_out: SUCCESS
+
+src/qnx_rta_math.h function qnx_cbf_urad_successor_safe
+[qnx_cbf_urad_successor_safe.assigns.1] line 649 Check that the assigns clause of contract::qnx_cbf_urad_successor_safe is included in the caller's assigns clause: SUCCESS
+[qnx_cbf_urad_successor_safe.frees.1] line 649 Check that the frees clause of contract::qnx_cbf_urad_successor_safe is included in the caller's frees clause: SUCCESS
+[qnx_cbf_urad_successor_safe.no_alloc_dealloc_in_ensures.1] line 649 Check that ensures do not allocate or deallocate memory: SUCCESS
+[qnx_cbf_urad_successor_safe.no_alloc_dealloc_in_requires.1] line 649 Check that requires do not allocate or deallocate memory: SUCCESS
+
+src/qnx_rta_math.h function qnx_i32_clamp
+[qnx_i32_clamp.overflow.1] line 28 arithmetic overflow on signed type conversion in (int32_t)val: SUCCESS
+
+<builtin-library-__CPROVER_contracts_library> function __CPROVER_contracts_obj_set_create_indexed_by_object_id
+[__CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.1] line 264 count leading zeros is undefined for value zero in __builtin_clz(__CPROVER_max_malloc_size): SUCCESS
+[__CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.2] line 264 count leading zeros is undefined for value zero in __builtin_clz(__CPROVER_max_malloc_size): SUCCESS
+[__CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.3] line 264 count leading zeros is undefined for value zero in __builtin_clz(__CPROVER_max_malloc_size): SUCCESS
+
+<builtin-library-__CPROVER_contracts_library> function __CPROVER_contracts_write_set_check_assignment
+[__CPROVER_contracts_write_set_check_assignment.assertion.1] line 805 ptr NULL or writable up to size: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.2] line 822 CAR size is less than __CPROVER_max_malloc_size: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.3] line 828 no offset bits overflow on CAR upper bound computation: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.unwind.1] line 837 unwinding assertion loop 0: SUCCESS
+
+<builtin-library-free> function free
+[free.precondition.1] line 18 free argument must be NULL or valid pointer: SUCCESS
+[free.precondition.2] line 21 free argument must be dynamic object: SUCCESS
+[free.precondition.3] line 23 free argument has offset zero: SUCCESS
+[free.precondition.4] line 27 double free: SUCCESS
+[free.precondition.5] line 32 free called for new[] object: SUCCESS
+[free.precondition.6] line 37 free called for stack-allocated object: SUCCESS
+
+** 0 of 75 failed (1 iterations)
+VERIFICATION SUCCESSFUL

@@ -1,0 +1,232 @@
+VERSION: 6.11.0 (cbmc-6.11.0)
+CMD: cbmc formal/qnx_rta_cbmc_harness.c --function harness_tmr_vote -I src --drop-unused-functions --unwind 34 --unwinding-assertions --bounds-check --pointer-check --signed-overflow-check --unsigned-overflow-check --div-by-zero-check --conversion-check
+WALL_MS: 10460
+RC: 0
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit arm64 macos
+Type-checking qnx_rta_cbmc_harness
+Generating GOTO Program
+Adding CPROVER library (arm64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+formal/qnx_rta_cbmc_harness.c function harness_tmr_vote
+[harness_tmr_vote.overflow.1] line 40 arithmetic overflow on signed + in ch + 1: SUCCESS
+[harness_tmr_vote.array_bounds.1] line 45 array 'raw'.gyro_mrad_s lower bound in raw.gyro_mrad_s[(signed long int)ch]: SUCCESS
+[harness_tmr_vote.array_bounds.2] line 45 array 'raw'.gyro_mrad_s upper bound in raw.gyro_mrad_s[(signed long int)ch]: SUCCESS
+[harness_tmr_vote.array_bounds.3] line 45 array 'raw'.gyro_mrad_s[] lower bound in raw.gyro_mrad_s[(signed long int)ch][(signed long int)0]: SUCCESS
+[harness_tmr_vote.array_bounds.4] line 46 array 'raw'.gyro_mrad_s[] lower bound in raw.gyro_mrad_s[(signed long int)ch][(signed long int)1]: SUCCESS
+[harness_tmr_vote.array_bounds.5] line 47 array 'raw'.gyro_mrad_s[] lower bound in raw.gyro_mrad_s[(signed long int)ch][(signed long int)2]: SUCCESS
+[harness_tmr_vote.array_bounds.6] line 48 array 'raw'.accel_mm_s2 lower bound in raw.accel_mm_s2[(signed long int)ch]: SUCCESS
+[harness_tmr_vote.array_bounds.7] line 48 array 'raw'.accel_mm_s2 upper bound in raw.accel_mm_s2[(signed long int)ch]: SUCCESS
+[harness_tmr_vote.array_bounds.8] line 48 array 'raw'.accel_mm_s2[] lower bound in raw.accel_mm_s2[(signed long int)ch][(signed long int)0]: SUCCESS
+[harness_tmr_vote.array_bounds.9] line 49 array 'raw'.accel_mm_s2[] lower bound in raw.accel_mm_s2[(signed long int)ch][(signed long int)1]: SUCCESS
+[harness_tmr_vote.array_bounds.10] line 50 array 'raw'.accel_mm_s2[] lower bound in raw.accel_mm_s2[(signed long int)ch][(signed long int)2]: SUCCESS
+[harness_tmr_vote.assertion.1] line 66 assertion out.magic == QNX_RTA_ABI_MAGIC: SUCCESS
+[harness_tmr_vote.assertion.2] line 67 assertion out.abi_version == QNX_RTA_ABI_VERSION: SUCCESS
+[harness_tmr_vote.assertion.3] line 68 assertion out.tick_seq == raw.tick_seq: SUCCESS
+[harness_tmr_vote.assertion.4] line 69 assertion out.healthy_count <= 4u: SUCCESS
+[harness_tmr_vote.assertion.5] line 70 assertion out.healthy_accel_count <= 4u: SUCCESS
+[harness_tmr_vote.assertion.6] line 71 assertion out.fused_gyro_mrad_s[0] >= g_lo && out.fused_gyro_mrad_s[0] <= g_hi: SUCCESS
+[harness_tmr_vote.assertion.7] line 72 assertion out.fused_accel_mm_s2[0] >= a_lo && out.fused_accel_mm_s2[0] <= a_hi: SUCCESS
+
+src/qnx_rta_math.h function imu_tmr_vote_step
+[imu_tmr_vote_step.pointer_dereference.1] line 196 dereference failure: pointer NULL in out->magic: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.2] line 196 dereference failure: pointer invalid in out->magic: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.3] line 196 dereference failure: deallocated dynamic object in out->magic: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.4] line 196 dereference failure: dead object in out->magic: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.5] line 196 dereference failure: pointer outside object bounds in out->magic: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.6] line 196 dereference failure: invalid integer address in out->magic: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.7] line 196 dereference failure: pointer NULL in raw->magic: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.8] line 196 dereference failure: pointer invalid in raw->magic: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.9] line 196 dereference failure: deallocated dynamic object in raw->magic: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.10] line 196 dereference failure: dead object in raw->magic: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.11] line 196 dereference failure: pointer outside object bounds in raw->magic: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.12] line 196 dereference failure: invalid integer address in raw->magic: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.13] line 197 dereference failure: pointer NULL in out->abi_version: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.14] line 197 dereference failure: pointer invalid in out->abi_version: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.15] line 197 dereference failure: deallocated dynamic object in out->abi_version: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.16] line 197 dereference failure: dead object in out->abi_version: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.17] line 197 dereference failure: pointer outside object bounds in out->abi_version: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.18] line 197 dereference failure: invalid integer address in out->abi_version: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.19] line 197 dereference failure: pointer NULL in raw->abi_version: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.20] line 197 dereference failure: pointer invalid in raw->abi_version: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.21] line 197 dereference failure: deallocated dynamic object in raw->abi_version: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.22] line 197 dereference failure: dead object in raw->abi_version: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.23] line 197 dereference failure: pointer outside object bounds in raw->abi_version: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.24] line 197 dereference failure: invalid integer address in raw->abi_version: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.25] line 198 dereference failure: pointer NULL in out->tick_seq: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.26] line 198 dereference failure: pointer invalid in out->tick_seq: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.27] line 198 dereference failure: deallocated dynamic object in out->tick_seq: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.28] line 198 dereference failure: dead object in out->tick_seq: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.29] line 198 dereference failure: pointer outside object bounds in out->tick_seq: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.30] line 198 dereference failure: invalid integer address in out->tick_seq: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.31] line 198 dereference failure: pointer NULL in raw->tick_seq: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.32] line 198 dereference failure: pointer invalid in raw->tick_seq: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.33] line 198 dereference failure: deallocated dynamic object in raw->tick_seq: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.34] line 198 dereference failure: dead object in raw->tick_seq: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.35] line 198 dereference failure: pointer outside object bounds in raw->tick_seq: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.36] line 198 dereference failure: invalid integer address in raw->tick_seq: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.37] line 199 dereference failure: pointer NULL in out->reserved_hdr: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.38] line 199 dereference failure: pointer invalid in out->reserved_hdr: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.39] line 199 dereference failure: deallocated dynamic object in out->reserved_hdr: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.40] line 199 dereference failure: dead object in out->reserved_hdr: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.41] line 199 dereference failure: pointer outside object bounds in out->reserved_hdr: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.42] line 199 dereference failure: invalid integer address in out->reserved_hdr: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.43] line 200 dereference failure: pointer NULL in out->timestamp_ns: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.44] line 200 dereference failure: pointer invalid in out->timestamp_ns: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.45] line 200 dereference failure: deallocated dynamic object in out->timestamp_ns: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.46] line 200 dereference failure: dead object in out->timestamp_ns: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.47] line 200 dereference failure: pointer outside object bounds in out->timestamp_ns: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.48] line 200 dereference failure: invalid integer address in out->timestamp_ns: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.49] line 200 dereference failure: pointer NULL in raw->timestamp_ns: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.50] line 200 dereference failure: pointer invalid in raw->timestamp_ns: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.51] line 200 dereference failure: deallocated dynamic object in raw->timestamp_ns: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.52] line 200 dereference failure: dead object in raw->timestamp_ns: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.53] line 200 dereference failure: pointer outside object bounds in raw->timestamp_ns: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.54] line 200 dereference failure: invalid integer address in raw->timestamp_ns: SUCCESS
+[imu_tmr_vote_step.overflow.1] line 203 arithmetic overflow on signed + in ax + 1: SUCCESS
+[imu_tmr_vote_step.array_bounds.9] line 204 array 'med_g' lower bound in med_g[(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.10] line 204 array 'med_g' upper bound in med_g[(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.1] line 205 array.gyro_mrad_s dynamic object upper bound in raw->gyro_mrad_s[(signed long int)0]: SUCCESS
+[imu_tmr_vote_step.array_bounds.2] line 205 array.gyro_mrad_s[] dynamic object upper bound in raw->gyro_mrad_s[(signed long int)0][(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.55] line 205 dereference failure: pointer NULL in raw->gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.56] line 205 dereference failure: pointer invalid in raw->gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.57] line 205 dereference failure: deallocated dynamic object in raw->gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.58] line 205 dereference failure: dead object in raw->gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.59] line 205 dereference failure: pointer outside object bounds in raw->gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.60] line 205 dereference failure: invalid integer address in raw->gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.array_bounds.3] line 206 array.gyro_mrad_s dynamic object upper bound in raw->gyro_mrad_s[(signed long int)1]: SUCCESS
+[imu_tmr_vote_step.array_bounds.4] line 206 array.gyro_mrad_s[] dynamic object upper bound in raw->gyro_mrad_s[(signed long int)1][(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.5] line 207 array.gyro_mrad_s dynamic object upper bound in raw->gyro_mrad_s[(signed long int)2]: SUCCESS
+[imu_tmr_vote_step.array_bounds.6] line 207 array.gyro_mrad_s[] dynamic object upper bound in raw->gyro_mrad_s[(signed long int)2][(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.7] line 208 array.gyro_mrad_s dynamic object upper bound in raw->gyro_mrad_s[(signed long int)3]: SUCCESS
+[imu_tmr_vote_step.array_bounds.8] line 208 array.gyro_mrad_s[] dynamic object upper bound in raw->gyro_mrad_s[(signed long int)3][(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.19] line 210 array 'med_a' lower bound in med_a[(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.20] line 210 array 'med_a' upper bound in med_a[(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.11] line 211 array.accel_mm_s2 dynamic object upper bound in raw->accel_mm_s2[(signed long int)0]: SUCCESS
+[imu_tmr_vote_step.array_bounds.12] line 211 array.accel_mm_s2[] dynamic object upper bound in raw->accel_mm_s2[(signed long int)0][(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.61] line 211 dereference failure: pointer NULL in raw->accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.62] line 211 dereference failure: pointer invalid in raw->accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.63] line 211 dereference failure: deallocated dynamic object in raw->accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.64] line 211 dereference failure: dead object in raw->accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.65] line 211 dereference failure: pointer outside object bounds in raw->accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.66] line 211 dereference failure: invalid integer address in raw->accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.array_bounds.13] line 212 array.accel_mm_s2 dynamic object upper bound in raw->accel_mm_s2[(signed long int)1]: SUCCESS
+[imu_tmr_vote_step.array_bounds.14] line 212 array.accel_mm_s2[] dynamic object upper bound in raw->accel_mm_s2[(signed long int)1][(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.15] line 213 array.accel_mm_s2 dynamic object upper bound in raw->accel_mm_s2[(signed long int)2]: SUCCESS
+[imu_tmr_vote_step.array_bounds.16] line 213 array.accel_mm_s2[] dynamic object upper bound in raw->accel_mm_s2[(signed long int)2][(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.17] line 214 array.accel_mm_s2 dynamic object upper bound in raw->accel_mm_s2[(signed long int)3]: SUCCESS
+[imu_tmr_vote_step.array_bounds.18] line 214 array.accel_mm_s2[] dynamic object upper bound in raw->accel_mm_s2[(signed long int)3][(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.21] line 217 array.fused_gyro_mrad_s dynamic object upper bound in out->fused_gyro_mrad_s[(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.22] line 217 array 'med_g' lower bound in med_g[(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.23] line 217 array 'med_g' upper bound in med_g[(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.67] line 217 dereference failure: pointer NULL in out->fused_gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.68] line 217 dereference failure: pointer invalid in out->fused_gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.69] line 217 dereference failure: deallocated dynamic object in out->fused_gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.70] line 217 dereference failure: dead object in out->fused_gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.71] line 217 dereference failure: pointer outside object bounds in out->fused_gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.72] line 217 dereference failure: invalid integer address in out->fused_gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.array_bounds.24] line 218 array.fused_accel_mm_s2 dynamic object upper bound in out->fused_accel_mm_s2[(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.25] line 218 array 'med_a' lower bound in med_a[(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.26] line 218 array 'med_a' upper bound in med_a[(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.73] line 218 dereference failure: pointer NULL in out->fused_accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.74] line 218 dereference failure: pointer invalid in out->fused_accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.75] line 218 dereference failure: deallocated dynamic object in out->fused_accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.76] line 218 dereference failure: dead object in out->fused_accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.77] line 218 dereference failure: pointer outside object bounds in out->fused_accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.78] line 218 dereference failure: invalid integer address in out->fused_accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.overflow.17] line 228 arithmetic overflow on signed + in ch + 1: SUCCESS
+[imu_tmr_vote_step.overflow.8] line 231 arithmetic overflow on signed + in ax + 1: SUCCESS
+[imu_tmr_vote_step.array_bounds.27] line 232 array.gyro_mrad_s dynamic object upper bound in raw->gyro_mrad_s[(signed long int)ch]: SUCCESS
+[imu_tmr_vote_step.array_bounds.28] line 232 array.gyro_mrad_s[] dynamic object upper bound in raw->gyro_mrad_s[(signed long int)ch][(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.29] line 232 array 'med_g' lower bound in med_g[(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.30] line 232 array 'med_g' upper bound in med_g[(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.overflow.2] line 232 arithmetic overflow on signed - in (int64_t)raw->gyro_mrad_s[(signed long int)ch][(signed long int)ax] - (int64_t)med_g[(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.79] line 232 dereference failure: pointer NULL in raw->gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.80] line 232 dereference failure: pointer invalid in raw->gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.81] line 232 dereference failure: deallocated dynamic object in raw->gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.82] line 232 dereference failure: dead object in raw->gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.83] line 232 dereference failure: pointer outside object bounds in raw->gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.84] line 232 dereference failure: invalid integer address in raw->gyro_mrad_s: SUCCESS
+[imu_tmr_vote_step.overflow.3] line 235 arithmetic overflow on unsigned * in adg * adg: SUCCESS
+[imu_tmr_vote_step.overflow.4] line 235 arithmetic overflow on unsigned + in sq_g + adg * adg: SUCCESS
+[imu_tmr_vote_step.array_bounds.31] line 237 array.accel_mm_s2 dynamic object upper bound in raw->accel_mm_s2[(signed long int)ch]: SUCCESS
+[imu_tmr_vote_step.array_bounds.32] line 237 array.accel_mm_s2[] dynamic object upper bound in raw->accel_mm_s2[(signed long int)ch][(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.33] line 237 array 'med_a' lower bound in med_a[(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.array_bounds.34] line 237 array 'med_a' upper bound in med_a[(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.overflow.5] line 237 arithmetic overflow on signed - in (int64_t)raw->accel_mm_s2[(signed long int)ch][(signed long int)ax] - (int64_t)med_a[(signed long int)ax]: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.85] line 237 dereference failure: pointer NULL in raw->accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.86] line 237 dereference failure: pointer invalid in raw->accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.87] line 237 dereference failure: deallocated dynamic object in raw->accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.88] line 237 dereference failure: dead object in raw->accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.89] line 237 dereference failure: pointer outside object bounds in raw->accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.90] line 237 dereference failure: invalid integer address in raw->accel_mm_s2: SUCCESS
+[imu_tmr_vote_step.overflow.6] line 240 arithmetic overflow on unsigned * in ada * ada: SUCCESS
+[imu_tmr_vote_step.overflow.7] line 240 arithmetic overflow on unsigned + in sq_a + ada * ada: SUCCESS
+[imu_tmr_vote_step.overflow.9] line 242 arithmetic overflow on unsigned * in sq_g * 65536ull: SUCCESS
+[imu_tmr_vote_step.array_bounds.35] line 244 array.nis_q16 dynamic object upper bound in out->nis_q16[(signed long int)ch]: SUCCESS
+[imu_tmr_vote_step.overflow.10] line 244 arithmetic overflow on unsigned to unsigned type conversion in (uint32_t)nis_g_q16: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.91] line 244 dereference failure: pointer NULL in out->nis_q16: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.92] line 244 dereference failure: pointer invalid in out->nis_q16: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.93] line 244 dereference failure: deallocated dynamic object in out->nis_q16: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.94] line 244 dereference failure: dead object in out->nis_q16: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.95] line 244 dereference failure: pointer outside object bounds in out->nis_q16: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.96] line 244 dereference failure: invalid integer address in out->nis_q16: SUCCESS
+[imu_tmr_vote_step.overflow.11] line 246 arithmetic overflow on signed to unsigned type conversion in (uint32_t)ch: SUCCESS
+[imu_tmr_vote_step.undefined-shift.1] line 246 shift distance too large in 1u << (uint32_t)ch: SUCCESS
+[imu_tmr_vote_step.overflow.12] line 248 arithmetic overflow on unsigned + in healthy_g + 1u: SUCCESS
+[imu_tmr_vote_step.overflow.13] line 251 arithmetic overflow on unsigned * in sq_a * 65536ull: SUCCESS
+[imu_tmr_vote_step.array_bounds.36] line 253 array.accel_nis_q16 dynamic object upper bound in out->accel_nis_q16[(signed long int)ch]: SUCCESS
+[imu_tmr_vote_step.overflow.14] line 253 arithmetic overflow on unsigned to unsigned type conversion in (uint32_t)nis_a_q16: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.97] line 253 dereference failure: pointer NULL in out->accel_nis_q16: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.98] line 253 dereference failure: pointer invalid in out->accel_nis_q16: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.99] line 253 dereference failure: deallocated dynamic object in out->accel_nis_q16: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.100] line 253 dereference failure: dead object in out->accel_nis_q16: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.101] line 253 dereference failure: pointer outside object bounds in out->accel_nis_q16: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.102] line 253 dereference failure: invalid integer address in out->accel_nis_q16: SUCCESS
+[imu_tmr_vote_step.overflow.15] line 255 arithmetic overflow on signed to unsigned type conversion in (uint32_t)ch: SUCCESS
+[imu_tmr_vote_step.undefined-shift.2] line 255 shift distance too large in 1u << (uint32_t)ch: SUCCESS
+[imu_tmr_vote_step.overflow.16] line 257 arithmetic overflow on unsigned + in healthy_a + 1u: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.103] line 261 dereference failure: pointer NULL in out->isolated_mask: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.104] line 261 dereference failure: pointer invalid in out->isolated_mask: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.105] line 261 dereference failure: deallocated dynamic object in out->isolated_mask: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.106] line 261 dereference failure: dead object in out->isolated_mask: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.107] line 261 dereference failure: pointer outside object bounds in out->isolated_mask: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.108] line 261 dereference failure: invalid integer address in out->isolated_mask: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.109] line 262 dereference failure: pointer NULL in out->isolated_accel_mask: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.110] line 262 dereference failure: pointer invalid in out->isolated_accel_mask: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.111] line 262 dereference failure: deallocated dynamic object in out->isolated_accel_mask: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.112] line 262 dereference failure: dead object in out->isolated_accel_mask: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.113] line 262 dereference failure: pointer outside object bounds in out->isolated_accel_mask: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.114] line 262 dereference failure: invalid integer address in out->isolated_accel_mask: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.115] line 263 dereference failure: pointer NULL in out->healthy_count: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.116] line 263 dereference failure: pointer invalid in out->healthy_count: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.117] line 263 dereference failure: deallocated dynamic object in out->healthy_count: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.118] line 263 dereference failure: dead object in out->healthy_count: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.119] line 263 dereference failure: pointer outside object bounds in out->healthy_count: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.120] line 263 dereference failure: invalid integer address in out->healthy_count: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.121] line 264 dereference failure: pointer NULL in out->healthy_accel_count: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.122] line 264 dereference failure: pointer invalid in out->healthy_accel_count: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.123] line 264 dereference failure: deallocated dynamic object in out->healthy_accel_count: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.124] line 264 dereference failure: dead object in out->healthy_accel_count: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.125] line 264 dereference failure: pointer outside object bounds in out->healthy_accel_count: SUCCESS
+[imu_tmr_vote_step.pointer_dereference.126] line 264 dereference failure: invalid integer address in out->healthy_accel_count: SUCCESS
+
+src/qnx_rta_math.h function qnx_i64_abs_u64
+[qnx_i64_abs_u64.overflow.1] line 50 arithmetic overflow on signed to unsigned type conversion in (uint64_t)v: SUCCESS
+[qnx_i64_abs_u64.overflow.2] line 55 arithmetic overflow on signed unary minus in -v: SUCCESS
+[qnx_i64_abs_u64.overflow.3] line 55 arithmetic overflow on signed to unsigned type conversion in (uint64_t)-v: SUCCESS
+
+src/qnx_rta_math.h function qnx_median4_i32
+[qnx_median4_i32.overflow.1] line 191 arithmetic overflow on signed + in (int64_t)a[(signed long int)1] + (int64_t)a[(signed long int)2]: SUCCESS
+[qnx_median4_i32.overflow.2] line 192 arithmetic overflow on signed type conversion in (int32_t)(sum_mid / 2ll): SUCCESS
+
+** 0 of 204 failed (1 iterations)
+VERIFICATION SUCCESSFUL

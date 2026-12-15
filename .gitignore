@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+src/build_host_ci/
+src/build_qnx_aarch64/
+src/build_qnx_x86_64/

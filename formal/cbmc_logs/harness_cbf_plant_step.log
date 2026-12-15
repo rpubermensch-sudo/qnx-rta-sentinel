@@ -1,0 +1,313 @@
+VERSION: 6.11.0 (cbmc-6.11.0)
+CMD: cbmc formal/qnx_rta_cbmc_harness.c --function harness_cbf_plant_step -I src --drop-unused-functions --unwind 34 --unwinding-assertions --bounds-check --pointer-check --signed-overflow-check --unsigned-overflow-check --div-by-zero-check --conversion-check
+WALL_MS: 21578
+RC: 0
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit arm64 macos
+Type-checking qnx_rta_cbmc_harness
+Generating GOTO Program
+Adding CPROVER library (arm64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+formal/qnx_rta_cbmc_harness.c function harness_cbf_plant_step
+[harness_cbf_plant_step.overflow.1] line 91 arithmetic overflow on signed * in (int64_t)t_u * 1000ll: SUCCESS
+[harness_cbf_plant_step.overflow.2] line 91 arithmetic overflow on signed + in (int64_t)t_u * 1000ll + (int64_t)t_rem: SUCCESS
+[harness_cbf_plant_step.assertion.1] line 97 assertion ok == 0 || ok == 1: SUCCESS
+[harness_cbf_plant_step.assertion.2] line 100 assertion h0 <= 499000000LL: SUCCESS
+[harness_cbf_plant_step.assertion.3] line 104 assertion u_lo >= -QNX_RTA_POL_TORQUE_LIMIT_MNM && u_hi <= QNX_RTA_POL_TORQUE_LIMIT_MNM && u_lo <= u_hi: SUCCESS
+[harness_cbf_plant_step.assertion.4] line 116 assertion W1 == (int64_t)w_u + ((int64_t)u + (int64_t)d0) * (int64_t)QNX_RTA_POL_ALPHA_PER_MNM: SUCCESS
+[harness_cbf_plant_step.overflow.3] line 116 arithmetic overflow on signed + in (int64_t)u + (int64_t)d0: SUCCESS
+[harness_cbf_plant_step.overflow.4] line 116 arithmetic overflow on signed * in ((int64_t)u + (int64_t)d0) * (int64_t)5: SUCCESS
+[harness_cbf_plant_step.overflow.5] line 116 arithmetic overflow on signed + in (int64_t)w_u + ((int64_t)u + (int64_t)d0) * (int64_t)5: SUCCESS
+[harness_cbf_plant_step.assertion.5] line 118 assertion W1 >= -QNX_RTA_POL_MAX_RATE_EFF_URAD_S && W1 <= QNX_RTA_POL_MAX_RATE_EFF_URAD_S: SUCCESS
+
+src/qnx_rta_math.h function qnx_cbf_eval_barrier_nrad
+[qnx_cbf_eval_barrier_nrad.overflow.1] line 603 arithmetic overflow on signed - in 524000ll - margin_urad: SUCCESS
+[qnx_cbf_eval_barrier_nrad.overflow.2] line 603 arithmetic overflow on signed * in (524000ll - margin_urad) * 1000ll: SUCCESS
+[qnx_cbf_eval_barrier_nrad.division-by-zero.1] line 606 division by zero in ((wc * wc + den) - 1ll) / den: SUCCESS
+[qnx_cbf_eval_barrier_nrad.overflow.3] line 606 arithmetic overflow on signed * in wc * wc: SUCCESS
+[qnx_cbf_eval_barrier_nrad.overflow.4] line 606 arithmetic overflow on signed + in wc * wc + den: SUCCESS
+[qnx_cbf_eval_barrier_nrad.overflow.5] line 606 arithmetic overflow on signed - in (wc * wc + den) - 1ll: SUCCESS
+[qnx_cbf_eval_barrier_nrad.overflow.6] line 606 arithmetic overflow on signed division in ((wc * wc + den) - 1ll) / den: SUCCESS
+[qnx_cbf_eval_barrier_nrad.division-by-zero.2] line 607 division by zero in ((-wc * -wc + den) - 1ll) / den: SUCCESS
+[qnx_cbf_eval_barrier_nrad.overflow.7] line 607 arithmetic overflow on signed unary minus in -wc: SUCCESS
+[qnx_cbf_eval_barrier_nrad.overflow.8] line 607 arithmetic overflow on signed * in -wc * -wc: SUCCESS
+[qnx_cbf_eval_barrier_nrad.overflow.9] line 607 arithmetic overflow on signed + in -wc * -wc + den: SUCCESS
+[qnx_cbf_eval_barrier_nrad.overflow.10] line 607 arithmetic overflow on signed - in (-wc * -wc + den) - 1ll: SUCCESS
+[qnx_cbf_eval_barrier_nrad.overflow.11] line 607 arithmetic overflow on signed division in ((-wc * -wc + den) - 1ll) / den: SUCCESS
+[qnx_cbf_eval_barrier_nrad.overflow.12] line 608 arithmetic overflow on signed - in x_eff - X_nrad: SUCCESS
+[qnx_cbf_eval_barrier_nrad.overflow.13] line 608 arithmetic overflow on signed - in (x_eff - X_nrad) - stop_pos: SUCCESS
+[qnx_cbf_eval_barrier_nrad.overflow.14] line 609 arithmetic overflow on signed + in x_eff + X_nrad: SUCCESS
+[qnx_cbf_eval_barrier_nrad.overflow.15] line 609 arithmetic overflow on signed - in (x_eff + X_nrad) - stop_neg: SUCCESS
+
+src/qnx_rta_math.h function qnx_cbf_rate_safe_bounds
+[qnx_cbf_rate_safe_bounds.overflow.1] line 626 arithmetic overflow on signed unary minus in -w_eff_max: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.2] line 626 arithmetic overflow on signed - in -w_eff_max - W_urad_s: SUCCESS
+[qnx_cbf_rate_safe_bounds.division-by-zero.1] line 627 division by zero in ((num_lo + alpha) - 1ll) / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.division-by-zero.2] line 627 division by zero in num_lo / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.3] line 627 arithmetic overflow on signed + in num_lo + alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.4] line 627 arithmetic overflow on signed - in (num_lo + alpha) - 1ll: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.5] line 627 arithmetic overflow on signed division in ((num_lo + alpha) - 1ll) / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.6] line 627 arithmetic overflow on signed division in num_lo / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.7] line 628 arithmetic overflow on signed + in ceil_lo + (int64_t)500: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.8] line 631 arithmetic overflow on signed - in w_eff_max - W_urad_s: SUCCESS
+[qnx_cbf_rate_safe_bounds.division-by-zero.3] line 632 division by zero in num_hi / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.division-by-zero.4] line 632 division by zero in ((-num_hi + alpha) - 1ll) / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.9] line 632 arithmetic overflow on signed division in num_hi / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.10] line 632 arithmetic overflow on signed unary minus in -num_hi: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.11] line 632 arithmetic overflow on signed + in -num_hi + alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.12] line 632 arithmetic overflow on signed - in (-num_hi + alpha) - 1ll: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.13] line 632 arithmetic overflow on signed division in ((-num_hi + alpha) - 1ll) / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.14] line 632 arithmetic overflow on signed unary minus in -(((-num_hi + alpha) - 1ll) / alpha): SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.15] line 633 arithmetic overflow on signed - in floor_hi - (int64_t)500: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.1] line 641 dereference failure: pointer NULL in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.2] line 641 dereference failure: pointer invalid in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.3] line 641 dereference failure: deallocated dynamic object in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.4] line 641 dereference failure: dead object in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.5] line 641 dereference failure: pointer outside object bounds in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.6] line 641 dereference failure: invalid integer address in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.7] line 642 dereference failure: pointer NULL in *u_hi_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.8] line 642 dereference failure: pointer invalid in *u_hi_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.9] line 642 dereference failure: deallocated dynamic object in *u_hi_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.10] line 642 dereference failure: dead object in *u_hi_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.11] line 642 dereference failure: pointer outside object bounds in *u_hi_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.12] line 642 dereference failure: invalid integer address in *u_hi_out: SUCCESS
+
+src/qnx_rta_math.h function qnx_cbf_urad_successor_safe
+[qnx_cbf_urad_successor_safe.overflow.1] line 659 arithmetic overflow on signed - in 524000ll - margin_urad: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.2] line 659 arithmetic overflow on signed * in (524000ll - margin_urad) * 1000ll: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.3] line 662 arithmetic overflow on signed unary minus in -d_max: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.17] line 663 arithmetic overflow on signed + in i + 1: SUCCESS
+[qnx_cbf_urad_successor_safe.array_bounds.1] line 664 array 'd_ext' lower bound in d_ext[(signed long int)i]: SUCCESS
+[qnx_cbf_urad_successor_safe.array_bounds.2] line 664 array 'd_ext' upper bound in d_ext[(signed long int)i]: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.4] line 664 arithmetic overflow on signed + in (int64_t)u_applied + (int64_t)d_ext[(signed long int)i]: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.5] line 664 arithmetic overflow on signed * in ((int64_t)u_applied + (int64_t)d_ext[(signed long int)i]) * (int64_t)5: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.6] line 664 arithmetic overflow on signed + in W_urad_s + ((int64_t)u_applied + (int64_t)d_ext[(signed long int)i]) * (int64_t)5: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.7] line 665 arithmetic overflow on signed unary minus in -w_eff_max: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.8] line 668 arithmetic overflow on signed + in X_nrad + w_next: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.9] line 669 arithmetic overflow on signed unary minus in -x_eff: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.10] line 674 arithmetic overflow on signed * in w_next * w_next: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.11] line 674 arithmetic overflow on signed - in x_eff - x_next: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.12] line 674 arithmetic overflow on signed * in den * (x_eff - x_next): SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.13] line 680 arithmetic overflow on signed unary minus in -w_next: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.14] line 681 arithmetic overflow on signed * in nw * nw: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.15] line 681 arithmetic overflow on signed + in x_eff + x_next: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.16] line 681 arithmetic overflow on signed * in den * (x_eff + x_next): SUCCESS
+
+src/qnx_rta_math.h function qnx_i32_clamp
+[qnx_i32_clamp.overflow.1] line 28 arithmetic overflow on signed type conversion in (int32_t)val: SUCCESS
+
+src/qnx_rta_math.h function qnx_plant_state_init
+[qnx_plant_state_init.precondition_instance.1] line 115 memset destination region writeable: SUCCESS
+[qnx_plant_state_init.array_bounds.1] line 116 array.tilt_urad dynamic object upper bound in pl->tilt_urad[(signed long int)0]: SUCCESS
+[qnx_plant_state_init.pointer_dereference.1] line 116 dereference failure: pointer NULL in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.2] line 116 dereference failure: pointer invalid in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.3] line 116 dereference failure: deallocated dynamic object in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.4] line 116 dereference failure: dead object in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.5] line 116 dereference failure: pointer outside object bounds in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.6] line 116 dereference failure: invalid integer address in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.array_bounds.2] line 117 array.tilt_urad dynamic object upper bound in pl->tilt_urad[(signed long int)1]: SUCCESS
+[qnx_plant_state_init.pointer_dereference.7] line 117 dereference failure: pointer NULL in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.8] line 117 dereference failure: pointer invalid in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.9] line 117 dereference failure: deallocated dynamic object in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.10] line 117 dereference failure: dead object in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.11] line 117 dereference failure: pointer outside object bounds in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.12] line 117 dereference failure: invalid integer address in pl->tilt_urad: SUCCESS
+
+src/qnx_rta_math.h function qnx_plant_step_urad
+[qnx_plant_step_urad.overflow.22] line 128 arithmetic overflow on signed + in ax + 1: SUCCESS
+[qnx_plant_step_urad.overflow.1] line 129 arithmetic overflow on signed + in (int64_t)torque_mnm[(signed long int)ax] + (int64_t)wind_disturb_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.1] line 129 dereference failure: pointer NULL in torque_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.2] line 129 dereference failure: pointer invalid in torque_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.3] line 129 dereference failure: deallocated dynamic object in torque_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.4] line 129 dereference failure: dead object in torque_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.5] line 129 dereference failure: pointer outside object bounds in torque_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.6] line 129 dereference failure: invalid integer address in torque_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.7] line 129 dereference failure: pointer NULL in wind_disturb_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.8] line 129 dereference failure: pointer invalid in wind_disturb_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.9] line 129 dereference failure: deallocated dynamic object in wind_disturb_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.10] line 129 dereference failure: dead object in wind_disturb_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.11] line 129 dereference failure: pointer outside object bounds in wind_disturb_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.12] line 129 dereference failure: invalid integer address in wind_disturb_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.overflow.2] line 130 arithmetic overflow on signed * in net_t * (int64_t)5: SUCCESS
+[qnx_plant_step_urad.array_bounds.1] line 131 array.omega_urad_s dynamic object upper bound in pl->omega_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.array_bounds.2] line 131 array.omega_urad_s dynamic object upper bound in pl->omega_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.overflow.3] line 131 arithmetic overflow on signed + in pl->omega_urad_s[(signed long int)ax] + d_omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.13] line 131 dereference failure: pointer NULL in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.14] line 131 dereference failure: pointer invalid in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.15] line 131 dereference failure: deallocated dynamic object in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.16] line 131 dereference failure: dead object in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.17] line 131 dereference failure: pointer outside object bounds in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.18] line 131 dereference failure: invalid integer address in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.19] line 131 dereference failure: pointer NULL in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.20] line 131 dereference failure: pointer invalid in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.21] line 131 dereference failure: deallocated dynamic object in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.22] line 131 dereference failure: dead object in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.23] line 131 dereference failure: pointer outside object bounds in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.24] line 131 dereference failure: invalid integer address in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.array_bounds.3] line 134 array.tilt_rem_urad dynamic object upper bound in pl->tilt_rem_urad[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.array_bounds.4] line 134 array.omega_urad_s dynamic object upper bound in pl->omega_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.overflow.4] line 134 arithmetic overflow on signed + in pl->tilt_rem_urad[(signed long int)ax] + pl->omega_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.25] line 134 dereference failure: pointer NULL in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.26] line 134 dereference failure: pointer invalid in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.27] line 134 dereference failure: deallocated dynamic object in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.28] line 134 dereference failure: dead object in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.29] line 134 dereference failure: pointer outside object bounds in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.30] line 134 dereference failure: invalid integer address in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.31] line 134 dereference failure: pointer NULL in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.32] line 134 dereference failure: pointer invalid in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.33] line 134 dereference failure: deallocated dynamic object in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.34] line 134 dereference failure: dead object in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.35] line 134 dereference failure: pointer outside object bounds in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.36] line 134 dereference failure: invalid integer address in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.overflow.5] line 136 arithmetic overflow on signed * in q_t * 1000ll: SUCCESS
+[qnx_plant_step_urad.overflow.6] line 136 arithmetic overflow on signed - in acc_t - q_t * 1000ll: SUCCESS
+[qnx_plant_step_urad.array_bounds.5] line 137 array.tilt_urad dynamic object upper bound in pl->tilt_urad[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.array_bounds.6] line 137 array.tilt_urad dynamic object upper bound in pl->tilt_urad[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.overflow.7] line 137 arithmetic overflow on signed + in pl->tilt_urad[(signed long int)ax] + q_t: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.37] line 137 dereference failure: pointer NULL in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.38] line 137 dereference failure: pointer invalid in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.39] line 137 dereference failure: deallocated dynamic object in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.40] line 137 dereference failure: dead object in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.41] line 137 dereference failure: pointer outside object bounds in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.42] line 137 dereference failure: invalid integer address in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.43] line 137 dereference failure: pointer NULL in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.44] line 137 dereference failure: pointer invalid in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.45] line 137 dereference failure: deallocated dynamic object in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.46] line 137 dereference failure: dead object in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.47] line 137 dereference failure: pointer outside object bounds in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.48] line 137 dereference failure: invalid integer address in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.array_bounds.7] line 140 array.flex_q_urad dynamic object upper bound in pl->flex_q_urad[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.array_bounds.8] line 140 array.flex_qd_urad_s dynamic object upper bound in pl->flex_qd_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.overflow.8] line 140 arithmetic overflow on signed unary minus in -pl->flex_q_urad[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.overflow.9] line 140 arithmetic overflow on signed * in -pl->flex_q_urad[(signed long int)ax] * 24674ll: SUCCESS
+[qnx_plant_step_urad.overflow.10] line 140 arithmetic overflow on signed * in pl->flex_qd_urad_s[(signed long int)ax] * 10ll: SUCCESS
+[qnx_plant_step_urad.overflow.11] line 140 arithmetic overflow on signed - in -pl->flex_q_urad[(signed long int)ax] * 24674ll - pl->flex_qd_urad_s[(signed long int)ax] * 10ll: SUCCESS
+[qnx_plant_step_urad.overflow.12] line 140 arithmetic overflow on signed * in net_t * 1000ll: SUCCESS
+[qnx_plant_step_urad.overflow.13] line 140 arithmetic overflow on signed + in (-pl->flex_q_urad[(signed long int)ax] * 24674ll - pl->flex_qd_urad_s[(signed long int)ax] * 10ll) + net_t * 1000ll: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.49] line 140 dereference failure: pointer NULL in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.50] line 140 dereference failure: pointer invalid in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.51] line 140 dereference failure: deallocated dynamic object in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.52] line 140 dereference failure: dead object in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.53] line 140 dereference failure: pointer outside object bounds in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.54] line 140 dereference failure: invalid integer address in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.55] line 140 dereference failure: pointer NULL in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.56] line 140 dereference failure: pointer invalid in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.57] line 140 dereference failure: deallocated dynamic object in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.58] line 140 dereference failure: dead object in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.59] line 140 dereference failure: pointer outside object bounds in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.60] line 140 dereference failure: invalid integer address in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.array_bounds.9] line 141 array.flex_qd_rem dynamic object upper bound in pl->flex_qd_rem[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.overflow.14] line 141 arithmetic overflow on signed + in pl->flex_qd_rem[(signed long int)ax] + f_acc: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.61] line 141 dereference failure: pointer NULL in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.62] line 141 dereference failure: pointer invalid in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.63] line 141 dereference failure: deallocated dynamic object in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.64] line 141 dereference failure: dead object in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.65] line 141 dereference failure: pointer outside object bounds in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.66] line 141 dereference failure: invalid integer address in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.overflow.15] line 143 arithmetic overflow on signed * in q_fqd * 1000ll: SUCCESS
+[qnx_plant_step_urad.overflow.16] line 143 arithmetic overflow on signed - in acc_fqd - q_fqd * 1000ll: SUCCESS
+[qnx_plant_step_urad.array_bounds.10] line 144 array.flex_qd_urad_s dynamic object upper bound in pl->flex_qd_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.array_bounds.11] line 144 array.flex_qd_urad_s dynamic object upper bound in pl->flex_qd_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.overflow.17] line 144 arithmetic overflow on signed + in pl->flex_qd_urad_s[(signed long int)ax] + q_fqd: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.67] line 144 dereference failure: pointer NULL in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.68] line 144 dereference failure: pointer invalid in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.69] line 144 dereference failure: deallocated dynamic object in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.70] line 144 dereference failure: dead object in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.71] line 144 dereference failure: pointer outside object bounds in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.72] line 144 dereference failure: invalid integer address in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.73] line 144 dereference failure: pointer NULL in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.74] line 144 dereference failure: pointer invalid in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.75] line 144 dereference failure: deallocated dynamic object in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.76] line 144 dereference failure: dead object in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.77] line 144 dereference failure: pointer outside object bounds in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.78] line 144 dereference failure: invalid integer address in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.array_bounds.12] line 146 array.flex_q_rem dynamic object upper bound in pl->flex_q_rem[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.array_bounds.13] line 146 array.flex_qd_urad_s dynamic object upper bound in pl->flex_qd_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.overflow.18] line 146 arithmetic overflow on signed + in pl->flex_q_rem[(signed long int)ax] + pl->flex_qd_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.79] line 146 dereference failure: pointer NULL in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.80] line 146 dereference failure: pointer invalid in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.81] line 146 dereference failure: deallocated dynamic object in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.82] line 146 dereference failure: dead object in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.83] line 146 dereference failure: pointer outside object bounds in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.84] line 146 dereference failure: invalid integer address in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.85] line 146 dereference failure: pointer NULL in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.86] line 146 dereference failure: pointer invalid in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.87] line 146 dereference failure: deallocated dynamic object in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.88] line 146 dereference failure: dead object in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.89] line 146 dereference failure: pointer outside object bounds in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.90] line 146 dereference failure: invalid integer address in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.overflow.19] line 148 arithmetic overflow on signed * in q_fq * 1000ll: SUCCESS
+[qnx_plant_step_urad.overflow.20] line 148 arithmetic overflow on signed - in acc_fq - q_fq * 1000ll: SUCCESS
+[qnx_plant_step_urad.array_bounds.14] line 149 array.flex_q_urad dynamic object upper bound in pl->flex_q_urad[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.array_bounds.15] line 149 array.flex_q_urad dynamic object upper bound in pl->flex_q_urad[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.overflow.21] line 149 arithmetic overflow on signed + in pl->flex_q_urad[(signed long int)ax] + q_fq: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.91] line 149 dereference failure: pointer NULL in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.92] line 149 dereference failure: pointer invalid in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.93] line 149 dereference failure: deallocated dynamic object in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.94] line 149 dereference failure: dead object in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.95] line 149 dereference failure: pointer outside object bounds in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.96] line 149 dereference failure: invalid integer address in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.97] line 149 dereference failure: pointer NULL in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.98] line 149 dereference failure: pointer invalid in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.99] line 149 dereference failure: deallocated dynamic object in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.100] line 149 dereference failure: dead object in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.101] line 149 dereference failure: pointer outside object bounds in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.102] line 149 dereference failure: invalid integer address in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.overflow.23] line 153 arithmetic overflow on signed - in (int64_t)thrust_mn - 20000ll: SUCCESS
+[qnx_plant_step_urad.overflow.24] line 153 arithmetic overflow on signed * in ((int64_t)thrust_mn - 20000ll) * 500ll: SUCCESS
+[qnx_plant_step_urad.overflow.25] line 154 arithmetic overflow on signed + in pl->vz_um_s + dvz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.103] line 154 dereference failure: pointer NULL in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.104] line 154 dereference failure: pointer invalid in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.105] line 154 dereference failure: deallocated dynamic object in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.106] line 154 dereference failure: dead object in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.107] line 154 dereference failure: pointer outside object bounds in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.108] line 154 dereference failure: invalid integer address in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.109] line 154 dereference failure: pointer NULL in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.110] line 154 dereference failure: pointer invalid in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.111] line 154 dereference failure: deallocated dynamic object in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.112] line 154 dereference failure: dead object in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.113] line 154 dereference failure: pointer outside object bounds in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.114] line 154 dereference failure: invalid integer address in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.overflow.26] line 155 arithmetic overflow on signed + in pl->alt_rem_um + pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.115] line 155 dereference failure: pointer NULL in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.116] line 155 dereference failure: pointer invalid in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.117] line 155 dereference failure: deallocated dynamic object in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.118] line 155 dereference failure: dead object in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.119] line 155 dereference failure: pointer outside object bounds in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.120] line 155 dereference failure: invalid integer address in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.121] line 155 dereference failure: pointer NULL in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.122] line 155 dereference failure: pointer invalid in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.123] line 155 dereference failure: deallocated dynamic object in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.124] line 155 dereference failure: dead object in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.125] line 155 dereference failure: pointer outside object bounds in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.126] line 155 dereference failure: invalid integer address in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.overflow.27] line 157 arithmetic overflow on signed * in q_alt * 1000ll: SUCCESS
+[qnx_plant_step_urad.overflow.28] line 157 arithmetic overflow on signed - in acc_alt - q_alt * 1000ll: SUCCESS
+[qnx_plant_step_urad.overflow.29] line 158 arithmetic overflow on signed + in pl->alt_um + q_alt: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.127] line 158 dereference failure: pointer NULL in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.128] line 158 dereference failure: pointer invalid in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.129] line 158 dereference failure: deallocated dynamic object in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.130] line 158 dereference failure: dead object in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.131] line 158 dereference failure: pointer outside object bounds in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.132] line 158 dereference failure: invalid integer address in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.133] line 158 dereference failure: pointer NULL in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.134] line 158 dereference failure: pointer invalid in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.135] line 158 dereference failure: deallocated dynamic object in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.136] line 158 dereference failure: dead object in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.137] line 158 dereference failure: pointer outside object bounds in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.138] line 158 dereference failure: invalid integer address in pl->alt_um: SUCCESS
+
+<builtin-library-__builtin___memset_chk> function __builtin___memset_chk
+[__builtin___memset_chk.overflow.1] line 33 arithmetic overflow on unsigned to signed type conversion in (signed long int)n: SUCCESS
+[__builtin___memset_chk.overflow.2] line 33 arithmetic overflow on signed to unsigned type conversion in (unsigned long int)(signed long int)n: SUCCESS
+
+** 0 of 277 failed (1 iterations)
+VERIFICATION SUCCESSFUL

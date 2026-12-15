@@ -1,0 +1,265 @@
+VERSION: 6.11.0 (cbmc-6.11.0)
+CMD: cbmc formal/qnx_rta_cbmc_harness.c --function harness_ai_int8_bounds -I src --drop-unused-functions --unwind 34 --unwinding-assertions --bounds-check --pointer-check --signed-overflow-check --unsigned-overflow-check --div-by-zero-check --conversion-check
+WALL_MS: 31028
+RC: 0
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit arm64 macos
+Type-checking qnx_rta_cbmc_harness
+Generating GOTO Program
+Adding CPROVER library (arm64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+formal/qnx_rta_cbmc_harness.c function harness_ai_int8_bounds
+[harness_ai_int8_bounds.assertion.1] line 129 assertion AI_ADAPT_WEIGHT_BYTES <= AI_ADAPT_MAX_WEIGHT_BYTES: SUCCESS
+[harness_ai_int8_bounds.assertion.2] line 130 assertion AI_ADAPT_DIM_IN == 12: SUCCESS
+[harness_ai_int8_bounds.assertion.3] line 131 assertion AI_ADAPT_DIM_H1 == 32: SUCCESS
+[harness_ai_int8_bounds.assertion.4] line 132 assertion AI_ADAPT_DIM_H2 == 32: SUCCESS
+[harness_ai_int8_bounds.assertion.5] line 133 assertion AI_ADAPT_DIM_OUT == 4: SUCCESS
+[harness_ai_int8_bounds.array_bounds.1] line 138 array 'q' lower bound in q[(signed long int)i]: SUCCESS
+[harness_ai_int8_bounds.array_bounds.2] line 138 array 'q' upper bound in q[(signed long int)i]: SUCCESS
+[harness_ai_int8_bounds.overflow.1] line 138 arithmetic overflow on signed + in i + 1: SUCCESS
+[harness_ai_int8_bounds.overflow.2] line 139 arithmetic overflow on signed + in ax + 1: SUCCESS
+[harness_ai_int8_bounds.array_bounds.3] line 140 array 'tilt' lower bound in tilt[(signed long int)ax]: SUCCESS
+[harness_ai_int8_bounds.array_bounds.4] line 140 array 'tilt' upper bound in tilt[(signed long int)ax]: SUCCESS
+[harness_ai_int8_bounds.array_bounds.5] line 141 array 'omega' lower bound in omega[(signed long int)ax]: SUCCESS
+[harness_ai_int8_bounds.array_bounds.6] line 141 array 'omega' upper bound in omega[(signed long int)ax]: SUCCESS
+[harness_ai_int8_bounds.array_bounds.7] line 142 array 'dist' lower bound in dist[(signed long int)ax]: SUCCESS
+[harness_ai_int8_bounds.array_bounds.8] line 142 array 'dist' upper bound in dist[(signed long int)ax]: SUCCESS
+[harness_ai_int8_bounds.overflow.3] line 149 arithmetic overflow on signed + in i + 1: SUCCESS
+[harness_ai_int8_bounds.array_bounds.9] line 150 array 'x_feat' lower bound in x_feat[(signed long int)i]: SUCCESS
+[harness_ai_int8_bounds.array_bounds.10] line 150 array 'x_feat' upper bound in x_feat[(signed long int)i]: SUCCESS
+[harness_ai_int8_bounds.array_bounds.11] line 150 array 'x_feat' lower bound in x_feat[(signed long int)i]: SUCCESS
+[harness_ai_int8_bounds.array_bounds.12] line 150 array 'x_feat' upper bound in x_feat[(signed long int)i]: SUCCESS
+[harness_ai_int8_bounds.assertion.6] line 150 assertion x_feat[i] >= -1024 && x_feat[i] <= 1024: SUCCESS
+[harness_ai_int8_bounds.overflow.4] line 155 arithmetic overflow on signed + in i + 1: SUCCESS
+[harness_ai_int8_bounds.array_bounds.13] line 158 array 'x_in' lower bound in x_in[(signed long int)i]: SUCCESS
+[harness_ai_int8_bounds.array_bounds.14] line 158 array 'x_in' upper bound in x_in[(signed long int)i]: SUCCESS
+[harness_ai_int8_bounds.overflow.5] line 163 arithmetic overflow on signed + in o + 1: SUCCESS
+[harness_ai_int8_bounds.array_bounds.15] line 164 array 'out_res' lower bound in out_res[(signed long int)o]: SUCCESS
+[harness_ai_int8_bounds.array_bounds.16] line 164 array 'out_res' upper bound in out_res[(signed long int)o]: SUCCESS
+[harness_ai_int8_bounds.array_bounds.17] line 164 array 'out_res' lower bound in out_res[(signed long int)o]: SUCCESS
+[harness_ai_int8_bounds.array_bounds.18] line 164 array 'out_res' upper bound in out_res[(signed long int)o]: SUCCESS
+[harness_ai_int8_bounds.assertion.7] line 164 assertion out_res[o] >= -AI_ADAPT_RESIDUAL_TORQUE_CLAMP && out_res[o] <= AI_ADAPT_RESIDUAL_TORQUE_CLAMP: SUCCESS
+[harness_ai_int8_bounds.assertion.8] line 166 assertion out_res[3] >= -AI_ADAPT_RESIDUAL_THRUST_CLAMP && out_res[3] <= AI_ADAPT_RESIDUAL_THRUST_CLAMP: SUCCESS
+
+src/ai_adapt_kernel.h function ai_adapt_build_features_from_nav
+[ai_adapt_build_features_from_nav.pointer_dereference.1] line 31 dereference failure: pointer NULL in q_q30[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.2] line 31 dereference failure: pointer invalid in q_q30[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.3] line 31 dereference failure: deallocated dynamic object in q_q30[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.4] line 31 dereference failure: dead object in q_q30[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.5] line 31 dereference failure: pointer outside object bounds in q_q30[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.6] line 31 dereference failure: invalid integer address in q_q30[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.overflow.1] line 32 arithmetic overflow on signed unary minus in -qw64: SUCCESS
+[ai_adapt_build_features_from_nav.overflow.2] line 33 arithmetic overflow on signed - in 1073741824ll - qw64: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.7] line 34 dereference failure: pointer NULL in tilt_err_mrad[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.8] line 34 dereference failure: pointer invalid in tilt_err_mrad[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.9] line 34 dereference failure: deallocated dynamic object in tilt_err_mrad[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.10] line 34 dereference failure: dead object in tilt_err_mrad[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.11] line 34 dereference failure: pointer outside object bounds in tilt_err_mrad[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.12] line 34 dereference failure: invalid integer address in tilt_err_mrad[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.13] line 34 dereference failure: pointer NULL in x_out[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.14] line 34 dereference failure: pointer invalid in x_out[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.15] line 34 dereference failure: deallocated dynamic object in x_out[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.16] line 34 dereference failure: dead object in x_out[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.17] line 34 dereference failure: pointer outside object bounds in x_out[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.18] line 34 dereference failure: invalid integer address in x_out[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.19] line 35 dereference failure: pointer NULL in tilt_err_mrad[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.20] line 35 dereference failure: pointer invalid in tilt_err_mrad[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.21] line 35 dereference failure: deallocated dynamic object in tilt_err_mrad[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.22] line 35 dereference failure: dead object in tilt_err_mrad[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.23] line 35 dereference failure: pointer outside object bounds in tilt_err_mrad[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.24] line 35 dereference failure: invalid integer address in tilt_err_mrad[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.25] line 35 dereference failure: pointer NULL in x_out[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.26] line 35 dereference failure: pointer invalid in x_out[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.27] line 35 dereference failure: deallocated dynamic object in x_out[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.28] line 35 dereference failure: dead object in x_out[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.29] line 35 dereference failure: pointer outside object bounds in x_out[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.30] line 35 dereference failure: invalid integer address in x_out[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.31] line 36 dereference failure: pointer NULL in tilt_err_mrad[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.32] line 36 dereference failure: pointer invalid in tilt_err_mrad[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.33] line 36 dereference failure: deallocated dynamic object in tilt_err_mrad[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.34] line 36 dereference failure: dead object in tilt_err_mrad[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.35] line 36 dereference failure: pointer outside object bounds in tilt_err_mrad[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.36] line 36 dereference failure: invalid integer address in tilt_err_mrad[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.37] line 36 dereference failure: pointer NULL in x_out[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.38] line 36 dereference failure: pointer invalid in x_out[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.39] line 36 dereference failure: deallocated dynamic object in x_out[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.40] line 36 dereference failure: dead object in x_out[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.41] line 36 dereference failure: pointer outside object bounds in x_out[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.42] line 36 dereference failure: invalid integer address in x_out[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.43] line 37 dereference failure: pointer NULL in omega_mrad_s[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.44] line 37 dereference failure: pointer invalid in omega_mrad_s[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.45] line 37 dereference failure: deallocated dynamic object in omega_mrad_s[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.46] line 37 dereference failure: dead object in omega_mrad_s[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.47] line 37 dereference failure: pointer outside object bounds in omega_mrad_s[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.48] line 37 dereference failure: invalid integer address in omega_mrad_s[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.49] line 37 dereference failure: pointer NULL in x_out[(signed long int)3]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.50] line 37 dereference failure: pointer invalid in x_out[(signed long int)3]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.51] line 37 dereference failure: deallocated dynamic object in x_out[(signed long int)3]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.52] line 37 dereference failure: dead object in x_out[(signed long int)3]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.53] line 37 dereference failure: pointer outside object bounds in x_out[(signed long int)3]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.54] line 37 dereference failure: invalid integer address in x_out[(signed long int)3]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.55] line 38 dereference failure: pointer NULL in omega_mrad_s[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.56] line 38 dereference failure: pointer invalid in omega_mrad_s[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.57] line 38 dereference failure: deallocated dynamic object in omega_mrad_s[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.58] line 38 dereference failure: dead object in omega_mrad_s[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.59] line 38 dereference failure: pointer outside object bounds in omega_mrad_s[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.60] line 38 dereference failure: invalid integer address in omega_mrad_s[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.61] line 38 dereference failure: pointer NULL in x_out[(signed long int)4]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.62] line 38 dereference failure: pointer invalid in x_out[(signed long int)4]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.63] line 38 dereference failure: deallocated dynamic object in x_out[(signed long int)4]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.64] line 38 dereference failure: dead object in x_out[(signed long int)4]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.65] line 38 dereference failure: pointer outside object bounds in x_out[(signed long int)4]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.66] line 38 dereference failure: invalid integer address in x_out[(signed long int)4]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.67] line 39 dereference failure: pointer NULL in omega_mrad_s[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.68] line 39 dereference failure: pointer invalid in omega_mrad_s[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.69] line 39 dereference failure: deallocated dynamic object in omega_mrad_s[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.70] line 39 dereference failure: dead object in omega_mrad_s[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.71] line 39 dereference failure: pointer outside object bounds in omega_mrad_s[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.72] line 39 dereference failure: invalid integer address in omega_mrad_s[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.73] line 39 dereference failure: pointer NULL in x_out[(signed long int)5]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.74] line 39 dereference failure: pointer invalid in x_out[(signed long int)5]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.75] line 39 dereference failure: deallocated dynamic object in x_out[(signed long int)5]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.76] line 39 dereference failure: dead object in x_out[(signed long int)5]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.77] line 39 dereference failure: pointer outside object bounds in x_out[(signed long int)5]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.78] line 39 dereference failure: invalid integer address in x_out[(signed long int)5]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.79] line 40 dereference failure: pointer NULL in disturb_est_mnm[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.80] line 40 dereference failure: pointer invalid in disturb_est_mnm[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.81] line 40 dereference failure: deallocated dynamic object in disturb_est_mnm[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.82] line 40 dereference failure: dead object in disturb_est_mnm[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.83] line 40 dereference failure: pointer outside object bounds in disturb_est_mnm[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.84] line 40 dereference failure: invalid integer address in disturb_est_mnm[(signed long int)0]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.85] line 40 dereference failure: pointer NULL in x_out[(signed long int)6]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.86] line 40 dereference failure: pointer invalid in x_out[(signed long int)6]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.87] line 40 dereference failure: deallocated dynamic object in x_out[(signed long int)6]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.88] line 40 dereference failure: dead object in x_out[(signed long int)6]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.89] line 40 dereference failure: pointer outside object bounds in x_out[(signed long int)6]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.90] line 40 dereference failure: invalid integer address in x_out[(signed long int)6]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.91] line 41 dereference failure: pointer NULL in disturb_est_mnm[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.92] line 41 dereference failure: pointer invalid in disturb_est_mnm[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.93] line 41 dereference failure: deallocated dynamic object in disturb_est_mnm[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.94] line 41 dereference failure: dead object in disturb_est_mnm[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.95] line 41 dereference failure: pointer outside object bounds in disturb_est_mnm[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.96] line 41 dereference failure: invalid integer address in disturb_est_mnm[(signed long int)1]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.97] line 41 dereference failure: pointer NULL in x_out[(signed long int)7]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.98] line 41 dereference failure: pointer invalid in x_out[(signed long int)7]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.99] line 41 dereference failure: deallocated dynamic object in x_out[(signed long int)7]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.100] line 41 dereference failure: dead object in x_out[(signed long int)7]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.101] line 41 dereference failure: pointer outside object bounds in x_out[(signed long int)7]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.102] line 41 dereference failure: invalid integer address in x_out[(signed long int)7]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.103] line 42 dereference failure: pointer NULL in disturb_est_mnm[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.104] line 42 dereference failure: pointer invalid in disturb_est_mnm[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.105] line 42 dereference failure: deallocated dynamic object in disturb_est_mnm[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.106] line 42 dereference failure: dead object in disturb_est_mnm[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.107] line 42 dereference failure: pointer outside object bounds in disturb_est_mnm[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.108] line 42 dereference failure: invalid integer address in disturb_est_mnm[(signed long int)2]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.109] line 42 dereference failure: pointer NULL in x_out[(signed long int)8]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.110] line 42 dereference failure: pointer invalid in x_out[(signed long int)8]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.111] line 42 dereference failure: deallocated dynamic object in x_out[(signed long int)8]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.112] line 42 dereference failure: dead object in x_out[(signed long int)8]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.113] line 42 dereference failure: pointer outside object bounds in x_out[(signed long int)8]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.114] line 42 dereference failure: invalid integer address in x_out[(signed long int)8]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.115] line 43 dereference failure: pointer NULL in x_out[(signed long int)9]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.116] line 43 dereference failure: pointer invalid in x_out[(signed long int)9]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.117] line 43 dereference failure: deallocated dynamic object in x_out[(signed long int)9]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.118] line 43 dereference failure: dead object in x_out[(signed long int)9]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.119] line 43 dereference failure: pointer outside object bounds in x_out[(signed long int)9]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.120] line 43 dereference failure: invalid integer address in x_out[(signed long int)9]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.121] line 44 dereference failure: pointer NULL in x_out[(signed long int)10]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.122] line 44 dereference failure: pointer invalid in x_out[(signed long int)10]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.123] line 44 dereference failure: deallocated dynamic object in x_out[(signed long int)10]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.124] line 44 dereference failure: dead object in x_out[(signed long int)10]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.125] line 44 dereference failure: pointer outside object bounds in x_out[(signed long int)10]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.126] line 44 dereference failure: invalid integer address in x_out[(signed long int)10]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.127] line 45 dereference failure: pointer NULL in x_out[(signed long int)11]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.128] line 45 dereference failure: pointer invalid in x_out[(signed long int)11]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.129] line 45 dereference failure: deallocated dynamic object in x_out[(signed long int)11]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.130] line 45 dereference failure: dead object in x_out[(signed long int)11]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.131] line 45 dereference failure: pointer outside object bounds in x_out[(signed long int)11]: SUCCESS
+[ai_adapt_build_features_from_nav.pointer_dereference.132] line 45 dereference failure: invalid integer address in x_out[(signed long int)11]: SUCCESS
+
+src/ai_adapt_kernel.h function ai_adapt_infer_int8
+[ai_adapt_infer_int8.overflow.1] line 56 arithmetic overflow on signed + in j + 1: SUCCESS
+[ai_adapt_infer_int8.array_bounds.1] line 57 array 'x' lower bound in x[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.2] line 57 array 'x' upper bound in x[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.1] line 57 dereference failure: pointer NULL in x_in[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.2] line 57 dereference failure: pointer invalid in x_in[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.3] line 57 dereference failure: deallocated dynamic object in x_in[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.4] line 57 dereference failure: dead object in x_in[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.5] line 57 dereference failure: pointer outside object bounds in x_in[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.6] line 57 dereference failure: invalid integer address in x_in[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.overflow.5] line 59 arithmetic overflow on signed + in i + 1: SUCCESS
+[ai_adapt_infer_int8.array_bounds.3] line 60 array 'AI_B1_I32' lower bound in AI_B1_I32[(signed long int)i]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.4] line 60 array 'AI_B1_I32' upper bound in AI_B1_I32[(signed long int)i]: SUCCESS
+[ai_adapt_infer_int8.overflow.4] line 61 arithmetic overflow on signed + in j + 1: SUCCESS
+[ai_adapt_infer_int8.array_bounds.5] line 62 array 'AI_W1_I8' lower bound in AI_W1_I8[(signed long int)i]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.6] line 62 array 'AI_W1_I8' upper bound in AI_W1_I8[(signed long int)i]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.7] line 62 array 'AI_W1_I8'[] lower bound in AI_W1_I8[(signed long int)i][(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.8] line 62 array 'AI_W1_I8'[] upper bound in AI_W1_I8[(signed long int)i][(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.9] line 62 array 'x' lower bound in x[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.10] line 62 array 'x' upper bound in x[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.overflow.2] line 62 arithmetic overflow on signed * in (int64_t)AI_W1_I8[(signed long int)i][(signed long int)j] * (int64_t)x[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.overflow.3] line 62 arithmetic overflow on signed + in acc + (int64_t)AI_W1_I8[(signed long int)i][(signed long int)j] * (int64_t)x[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.11] line 64 array 'h1' lower bound in h1[(signed long int)i]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.12] line 64 array 'h1' upper bound in h1[(signed long int)i]: SUCCESS
+[ai_adapt_infer_int8.overflow.9] line 66 arithmetic overflow on signed + in i + 1: SUCCESS
+[ai_adapt_infer_int8.array_bounds.13] line 67 array 'AI_B2_I32' lower bound in AI_B2_I32[(signed long int)i]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.14] line 67 array 'AI_B2_I32' upper bound in AI_B2_I32[(signed long int)i]: SUCCESS
+[ai_adapt_infer_int8.overflow.8] line 68 arithmetic overflow on signed + in j + 1: SUCCESS
+[ai_adapt_infer_int8.array_bounds.15] line 69 array 'AI_W2_I8' lower bound in AI_W2_I8[(signed long int)i]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.16] line 69 array 'AI_W2_I8' upper bound in AI_W2_I8[(signed long int)i]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.17] line 69 array 'AI_W2_I8'[] lower bound in AI_W2_I8[(signed long int)i][(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.18] line 69 array 'AI_W2_I8'[] upper bound in AI_W2_I8[(signed long int)i][(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.19] line 69 array 'h1' lower bound in h1[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.20] line 69 array 'h1' upper bound in h1[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.overflow.6] line 69 arithmetic overflow on signed * in (int64_t)AI_W2_I8[(signed long int)i][(signed long int)j] * (int64_t)h1[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.overflow.7] line 69 arithmetic overflow on signed + in acc + (int64_t)AI_W2_I8[(signed long int)i][(signed long int)j] * (int64_t)h1[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.21] line 71 array 'h2' lower bound in h2[(signed long int)i]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.22] line 71 array 'h2' upper bound in h2[(signed long int)i]: SUCCESS
+[ai_adapt_infer_int8.overflow.13] line 73 arithmetic overflow on signed + in o + 1: SUCCESS
+[ai_adapt_infer_int8.array_bounds.23] line 74 array 'AI_B3_I32' lower bound in AI_B3_I32[(signed long int)o]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.24] line 74 array 'AI_B3_I32' upper bound in AI_B3_I32[(signed long int)o]: SUCCESS
+[ai_adapt_infer_int8.overflow.12] line 75 arithmetic overflow on signed + in j + 1: SUCCESS
+[ai_adapt_infer_int8.array_bounds.25] line 76 array 'AI_W3_I8' lower bound in AI_W3_I8[(signed long int)o]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.26] line 76 array 'AI_W3_I8' upper bound in AI_W3_I8[(signed long int)o]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.27] line 76 array 'AI_W3_I8'[] lower bound in AI_W3_I8[(signed long int)o][(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.28] line 76 array 'AI_W3_I8'[] upper bound in AI_W3_I8[(signed long int)o][(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.29] line 76 array 'h2' lower bound in h2[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.30] line 76 array 'h2' upper bound in h2[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.overflow.10] line 76 arithmetic overflow on signed * in (int64_t)AI_W3_I8[(signed long int)o][(signed long int)j] * (int64_t)h2[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.overflow.11] line 76 arithmetic overflow on signed + in acc + (int64_t)AI_W3_I8[(signed long int)o][(signed long int)j] * (int64_t)h2[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.7] line 78 dereference failure: pointer NULL in out_res[(signed long int)o]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.8] line 78 dereference failure: pointer invalid in out_res[(signed long int)o]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.9] line 78 dereference failure: deallocated dynamic object in out_res[(signed long int)o]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.10] line 78 dereference failure: dead object in out_res[(signed long int)o]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.11] line 78 dereference failure: pointer outside object bounds in out_res[(signed long int)o]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.12] line 78 dereference failure: invalid integer address in out_res[(signed long int)o]: SUCCESS
+[ai_adapt_infer_int8.overflow.16] line 84 arithmetic overflow on signed + in j + 1: SUCCESS
+[ai_adapt_infer_int8.array_bounds.31] line 85 array 'AI_W3_I8'[] lower bound in AI_W3_I8[(signed long int)3][(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.32] line 85 array 'AI_W3_I8'[] upper bound in AI_W3_I8[(signed long int)3][(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.33] line 85 array 'h2' lower bound in h2[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.array_bounds.34] line 85 array 'h2' upper bound in h2[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.overflow.14] line 85 arithmetic overflow on signed * in (int64_t)AI_W3_I8[(signed long int)3][(signed long int)j] * (int64_t)h2[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.overflow.15] line 85 arithmetic overflow on signed + in acc + (int64_t)AI_W3_I8[(signed long int)3][(signed long int)j] * (int64_t)h2[(signed long int)j]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.13] line 87 dereference failure: pointer NULL in out_res[(signed long int)3]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.14] line 87 dereference failure: pointer invalid in out_res[(signed long int)3]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.15] line 87 dereference failure: deallocated dynamic object in out_res[(signed long int)3]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.16] line 87 dereference failure: dead object in out_res[(signed long int)3]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.17] line 87 dereference failure: pointer outside object bounds in out_res[(signed long int)3]: SUCCESS
+[ai_adapt_infer_int8.pointer_dereference.18] line 87 dereference failure: invalid integer address in out_res[(signed long int)3]: SUCCESS
+
+src/ai_adapt_kernel.h function ai_clamp_i32
+[ai_clamp_i32.overflow.1] line 12 arithmetic overflow on signed type conversion in (int32_t)v: SUCCESS
+
+src/ai_adapt_kernel.h function ai_relu_i32
+[ai_relu_i32.overflow.1] line 18 arithmetic overflow on signed type conversion in (int32_t)v: SUCCESS
+
+** 0 of 235 failed (1 iterations)
+VERIFICATION SUCCESSFUL

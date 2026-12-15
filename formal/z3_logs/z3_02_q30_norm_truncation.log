@@ -1,0 +1,6 @@
+VERSION: Z3 version 5.1.0 - 64 bit
+CMD: z3 -T:10 formal/z3_02_q30_norm_truncation.smt2
+WALL_MS: 15
+EXPECTED: unsat
+RC: 0
+unsat

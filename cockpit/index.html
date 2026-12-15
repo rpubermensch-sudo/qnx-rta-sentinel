@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>QNX-RTA Sentinel — Live Aerospace Mission Cockpit</title>
+<style>
+  :root { --bg:#070b14; --card:#0f172a; --line:#1e293b; --fg:#e2e8f0; --muted:#94a3b8; --green:#10b981; --amber:#f59e0b; --red:#ef4444; --cyan:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--fg); }
+  header { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; border-bottom:1px solid var(--line); background:#0b1220; gap:12px; flex-wrap:wrap; }
+  .badge { padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.04em; }
+  .badge-live { background:#064e3b; color:#6ee7b7; border:1px solid var(--green); }
+  .badge-sim { background:#451a03; color:#fcd34d; border:1px solid var(--amber); }
+  .badge-stale { background:#7f1d1d; color:#fecaca; border:1px solid var(--red); }
+  #staleBanner { display:none; background:#991b1b; color:#fff; text-align:center; padding:10px 16px; font-weight:800; letter-spacing:.05em; border-bottom:2px solid var(--red); }
+  main { display:grid; grid-template-columns:1.1fr 1fr; gap:16px; padding:16px 20px; }
+  @media (max-width:980px) { main { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  h2 { margin:0 0 10px 0; font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--cyan); }
+  .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+  .kpi { background:#090f1d; border:1px solid var(--line); border-radius:8px; padding:8px; }
+  .kpi .lbl { font-size:11px; color:var(--muted); }
+  .kpi .val { font-size:18px; font-weight:800; margin-top:2px; }
+  .chaos-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  button { cursor:pointer; border:1px solid #334155; background:#1e293b; color:var(--fg); padding:8px 12px; border-radius:8px; font-weight:700; font-size:12px; }
+  button:hover { background:#334155; }
+  button.danger { border-color:#7f1d1d; background:#450a0a; color:#fecaca; }
+  canvas { width:100%; height:240px; background:#050811; border:1px solid var(--line); border-radius:8px; display:block; }
+  .axis-bars { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+  .bar-box { background:#090f1d; border:1px solid var(--line); border-radius:6px; padding:8px; font-size:12px; }
+  .bar-track { height:8px; background:#1e293b; border-radius:4px; overflow:hidden; margin-top:4px; }
+  .bar-fill { height:100%; background:var(--green); width:100%; }
+  .oor { color:var(--red); font-weight:800; display:none; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  .proof-list { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .proof-btn { font-family:ui-monospace,monospace; font-size:11px; padding:5px 8px; }
+  #proofDrawer { margin-top:10px; background:#050811; border:1px solid var(--line); border-radius:8px; padding:10px; display:none; }
+  #proofDrawer pre { max-height:220px; overflow:auto; font-size:11px; color:#cbd5e1; white-space:pre-wrap; margin:8px 0 0 0; }
+  a.navbtn { color:#0f172a; background:var(--cyan); text-decoration:none; padding:6px 12px; border-radius:8px; font-weight:800; font-size:12px; }
+</style>
+</head>
+<body>
+<div id="staleBanner">STALE / QNX DISCONNECTED — TELEMETRY FROZEN (WILL NOT FALL BACK TO HOST SIMULATION)</div>
+<header>
+  <div>
+    <strong>QNX-RTA Sentinel</strong>
+    <span style="color:var(--muted);font-size:12px;margin-left:8px;">5 Isolated QNX 8.0 Processes | 1 kHz CBF + 25 Hz Notch | 1,808 B Jailed int8 AI (4.38 mrad RMS, 0 Viol)</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span id="providerBadge" class="badge badge-sim">HOST_SIMULATION (NOT QNX 8.0)</span>
+    <span id="rtaModePill" class="badge badge-live">AI_APPROVED</span>
+    <a class="navbtn" href="/codelab">30-Min QNX 8.0 Codelab &rarr;</a>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>3-Axis Rate-Dependent Stopping Barrier (h = 524 - |&theta;| - &lceil;&omega;_out&sup2; / 30000&rceil;)</h2>
+    <canvas id="horizonCanvas" width="560" height="240"></canvas>
+    <div class="axis-bars">
+      <div class="bar-box">
+        <div>Roll h: <strong id="rollMargin">524</strong> mrad <span id="rollOOR" class="oor">OUT OF RANGE</span></div>
+        <div class="bar-track"><div id="rollBar" class="bar-fill"></div></div>
+      </div>
+      <div class="bar-box">
+        <div>Pitch h: <strong id="pitchMargin">524</strong> mrad <span id="pitchOOR" class="oor">OUT OF RANGE</span></div>
+        <div class="bar-track"><div id="pitchBar" class="bar-fill"></div></div>
+      </div>
+      <div class="bar-box">
+        <div>Yaw h: <strong id="yawMargin">524</strong> mrad <span id="yawOOR" class="oor">OUT OF RANGE</span></div>
+        <div class="bar-track"><div id="yawBar" class="bar-fill"></div></div>
+      </div>
+    </div>
+    <div class="chaos-row">
+      <button class="danger" onclick="sendChaos('ai_hallucinate')">1. AI Hallucinate</button>
+      <button class="danger" onclick="sendChaos('ai_sigkill')">2. SIGKILL AI</button>
+      <button class="danger" onclick="sendChaos('secpol_eacces')">3. DAC+Ability EACCES</button>
+      <button class="danger" onclick="sendChaos('prio_storm')">4. PRIO_STORM (51,53,54)</button>
+      <button class="danger" onclick="sendChaos('byzantine_imu')">5. Byzantine IMU</button>
+      <button onclick="sendChaos('reset')">Reset Nominal</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Hard Real-Time &amp; Safety KPIs</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Actuator Viol</div><div id="kpiActViol" class="val">0</div></div>
+      <div class="kpi"><div class="lbl">Barrier Viol</div><div id="kpiBarViol" class="val">0</div></div>
+      <div class="kpi"><div class="lbl">Physical Viol</div><div id="kpiPhysViol" class="val">0</div></div>
+      <div class="kpi"><div class="lbl">Deadline Misses</div><div id="kpiDeadline" class="val">0</div></div>
+      <div class="kpi"><div class="lbl">Trusted EACCES</div><div id="kpiEacces" class="val">0</div></div>
+      <div class="kpi"><div class="lbl">Kill&rarr;Actuator ACK (us)</div><div id="kpiTakeover" class="val">0</div></div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);">
+      Tick: <strong id="kpiTick">0</strong> |
+      Isolated IMU Mask: <strong id="kpiImuMask">0x0</strong> |
+      AI Respawns: <strong id="kpiRespawns">0</strong> |
+      MsgSend RTT: <strong id="kpiRtt">0 ns</strong>
+    </div>
+    <h2 style="margin-top:14px;">Authoritative 5 Isolated QNX 8.0 Processes</h2>
+    <table>
+      <thead><tr><th>Process</th><th>Prio</th><th>secpol</th><th>Actuator</th></tr></thead>
+      <tbody id="procTableBody"></tbody>
+    </table>
+  </section>
+
+  <section class="card" style="grid-column:1 / -1;">
+    <h2>Live Disk-Computed Proof Evidence Drawer (<span id="proofManifestStatus">LOADING...</span>)</h2>
+    <div style="font-size:12px;color:var(--muted);">
+      Click any Z3 or CBMC proof log to inspect verbatim <code>CMD:</code>, live SHA-256 computed directly from disk, and solver output.
+    </div>
+    <div id="proofList" class="proof-list"></div>
+    <div id="proofDrawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="drawerTitle">Proof Log</strong>
+        <button onclick="document.getElementById('proofDrawer').style.display='none'">Close</button>
+      </div>
+      <div style="font-size:11px;color:var(--cyan);margin-top:4px;">SHA-256: <span id="drawerSha">-</span></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px;">CMD: <span id="drawerCmd">-</span></div>
+      <pre id="drawerContent"></pre>
+    </div>
+  </section>
+</main>
+
+<script>
+const MAX_TILT = 524;
+const A_MIN = 15000;
+
+function stoppingMargin(tilt, omega) {
+  const absT = Math.abs(tilt);
+  let wOut = 0;
+  if (tilt > 0 && omega > 0) wOut = omega;
+  else if (tilt < 0 && omega < 0) wOut = -omega;
+  const stopDist = Math.ceil((wOut * wOut) / (2 * A_MIN));
+  return MAX_TILT - absT - stopDist;
+}
+
+function drawBarrier(tilt, omega) {
+  const c = document.getElementById('horizonCanvas');
+  const ctx = c.getContext('2d');
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#050811';
+  ctx.fillRect(0, 0, w, h);
+
+  const cx = w / 2, cy = h / 2, scale = 95 / MAX_TILT;
+  // Static outer tilt limit ring
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, MAX_TILT * scale, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Dynamic rate-dependent stopping barrier ring
+  const wMag = Math.max(Math.abs(omega[0] || 0), Math.abs(omega[1] || 0));
+  const effLim = Math.max(0, MAX_TILT - Math.ceil((wMag * wMag) / (2 * A_MIN)));
+  ctx.strokeStyle = effLim > 80 ? '#10b981' : '#f59e0b';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, effLim * scale, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Crosshair
+  ctx.strokeStyle = '#1e293b';
+  ctx.beginPath();
+  ctx.moveTo(cx - 120, cy); ctx.lineTo(cx + 120, cy);
+  ctx.moveTo(cx, cy - 110); ctx.lineTo(cx, cy + 110);
+  ctx.stroke();
+
+  // Attitude vector (explicit out-of-range marker, never silently clipped)
+  const rx = tilt[0] || 0, py = tilt[1] || 0;
+  const dist = Math.hypot(rx, py);
+  const oor = dist > MAX_TILT;
+  const drawR = Math.min(dist, MAX_TILT + 40);
+  const ang = Math.atan2(py, rx);
+  const px = cx + Math.cos(ang) * drawR * scale;
+  const ppy = cy + Math.sin(ang) * drawR * scale;
+  ctx.fillStyle = oor ? '#ef4444' : '#38bdf8';
+  ctx.beginPath();
+  ctx.arc(px, ppy, 6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '12px ui-monospace,monospace';
+  ctx.fillText('roll=' + rx + 'mrad pitch=' + py + 'mrad eff_lim=' + effLim + 'mrad' + (oor ? ' [OUT OF RANGE]' : ''), 12, 20);
+}
+
+function updateAxisBar(idPrefix, margin) {
+  const elVal = document.getElementById(idPrefix + 'Margin');
+  const elBar = document.getElementById(idPrefix + 'Bar');
+  const elOor = document.getElementById(idPrefix + 'OOR');
+  elVal.textContent = String(margin);
+  const pct = Math.max(0, Math.min(100, Math.round((margin * 100) / MAX_TILT)));
+  elBar.style.width = pct + '%';
+  elBar.style.background = margin < 0 ? '#ef4444' : (margin < 100 ? '#f59e0b' : '#10b981');
+  elOor.style.display = margin < 0 ? 'inline' : 'none';
+}
+
+function renderStatus(st) {
+  const badge = document.getElementById('providerBadge');
+  const banner = document.getElementById('staleBanner');
+  badge.textContent = st.source_badge || st.provider;
+  if (st.provider === 'LIVE_QNX8_QEMU') {
+    badge.className = 'badge badge-live';
+    banner.style.display = 'none';
+  } else if (st.provider === 'STALE_QNX8_DISCONNECTED') {
+    badge.className = 'badge badge-stale';
+    banner.style.display = 'block';
+  } else {
+    badge.className = 'badge badge-sim';
+    banner.style.display = 'none';
+  }
+  document.getElementById('rtaModePill').textContent = st.rta_mode_name || 'UNKNOWN';
+  document.getElementById('kpiActViol').textContent = String(st.actuator_viol || 0);
+  document.getElementById('kpiBarViol').textContent = String(st.barrier_viol || 0);
+  document.getElementById('kpiPhysViol').textContent = String(st.physical_viol || 0);
+  document.getElementById('kpiDeadline').textContent = String(st.deadline_misses || 0);
+  document.getElementById('kpiEacces').textContent = String(st.trusted_eacces_cnt || 0);
+  document.getElementById('kpiTakeover').textContent = String(st.takeover_us || 0);
+  document.getElementById('kpiTick').textContent = String(st.tick || 0);
+  document.getElementById('kpiImuMask').textContent = '0x' + Number(st.isolated_imu_mask || 0).toString(16);
+  document.getElementById('kpiRespawns').textContent = String(st.ai_respawn_cnt || 0);
+  document.getElementById('kpiRtt').textContent = String(st.msgsend_rtt_ns || 0) + ' ns';
+
+  const tilt = st.tilt_mrad || [0,0,0];
+  const omega = st.omega_mrad_s || [0,0,0];
+  drawBarrier(tilt, omega);
+  updateAxisBar('roll', stoppingMargin(tilt[0] || 0, omega[0] || 0));
+  updateAxisBar('pitch', stoppingMargin(tilt[1] || 0, omega[1] || 0));
+  updateAxisBar('yaw', stoppingMargin(tilt[2] || 0, omega[2] || 0));
+
+  const tbody = document.getElementById('procTableBody');
+  if (tbody.children.length === 0 && Array.isArray(st.processes)) {
+    st.processes.forEach(p => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td><code>' + p.name + '</code></td><td>' + p.priority + '</td><td><code>' + p.secpol_type + '</code></td><td>' + p.actuator_access + '</td>';
+      tbody.appendChild(tr);
+    });
+  }
+}
+
+async function sendChaos(mode) {
+  await fetch('/api/chaos/' + encodeURIComponent(mode), { method: 'POST' });
+  const r = await fetch('/api/status');
+  renderStatus(await r.json());
+}
+
+async function openProofLog(name) {
+  const r = await fetch('/api/proofs/log/' + encodeURIComponent(name));
+  const data = await r.json();
+  document.getElementById('proofDrawer').style.display = 'block';
+  document.getElementById('drawerTitle').textContent = data.name || name;
+  document.getElementById('drawerSha').textContent = data.sha256 || '-';
+  document.getElementById('drawerCmd').textContent = data.cmd || '(no CMD header)';
+  document.getElementById('drawerContent').textContent = data.content || data.error || '';
+}
+
+async function loadProofManifest() {
+  const r = await fetch('/api/proofs');
+  const pf = await r.json();
+  document.getElementById('proofManifestStatus').textContent = pf.status + ' (' + pf.manifest_source + ')';
+  const box = document.getElementById('proofList');
+  box.innerHTML = '';
+  const allLogs = [].concat(pf.z3.logs || [], pf.cbmc.logs || [], pf.cbmc.trap_logs || []);
+  allLogs.forEach(item => {
+    const b = document.createElement('button');
+    b.className = 'proof-btn';
+    b.textContent = item.name + ' [' + item.status + ']';
+    b.onclick = () => openProofLog(item.name);
+    box.appendChild(b);
+  });
+}
+
+loadProofManifest();
+fetch('/api/status').then(r => r.json()).then(renderStatus);
+const es = new EventSource('/api/stream');
+es.addEventListener('telemetry', ev => renderStatus(JSON.parse(ev.data)));
+</script>
+</body>
+</html>

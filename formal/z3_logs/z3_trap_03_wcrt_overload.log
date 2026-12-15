@@ -1,0 +1,6 @@
+VERSION: Z3 version 5.1.0 - 64 bit
+CMD: z3 -T:10 formal/z3_trap_03_wcrt_overload.smt2
+WALL_MS: 36
+EXPECTED: sat
+RC: 0
+sat

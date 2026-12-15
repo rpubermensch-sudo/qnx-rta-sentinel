@@ -1,0 +1,1049 @@
+VERSION: 6.11.0 (cbmc-6.11.0)
+CMD: cbmc harness_notch_cbf_gate_dfcc.gb --object-bits 10 --drop-unused-functions --unwind 34 --unwinding-assertions --bounds-check --pointer-check --signed-overflow-check --unsigned-overflow-check --div-by-zero-check --conversion-check
+DFCC_STAGE1: goto-cc -I src formal/qnx_rta_cbmc_gate_dfcc.c -o harness_notch_cbf_gate_raw.gb
+DFCC_STAGE2: goto-instrument --dfcc main --replace-call-with-contract qnx_cbf_eval_barrier_nrad --replace-call-with-contract qnx_cbf_urad_successor_safe --replace-call-with-contract qnx_cbf_compute_emergency_torque harness_notch_cbf_gate_raw.gb harness_notch_cbf_gate_dfcc.gb
+WALL_MS: 31883
+RC: 0
+
+Function Pointer Removal
+Virtual function removal
+Cleaning inline assembler statements
+Trying to force one backedge per target
+Loading CPROVER C library (arm64)
+Adding the cprover_contracts library (arm64)
+Instrumenting harness function 'main'
+Wrapping 'qnx_cbf_compute_emergency_torque' with contract 'qnx_cbf_compute_emergency_torque' in REPLACE mode
+Wrapping 'qnx_cbf_eval_barrier_nrad' with contract 'qnx_cbf_eval_barrier_nrad' in REPLACE mode
+Wrapping 'qnx_cbf_urad_successor_safe' with contract 'qnx_cbf_urad_successor_safe' in REPLACE mode
+Instrumenting 'rta_cbf_simplex_gate_ex'
+Instrumenting 'qnx_safe_pd_axis'
+Instrumenting 'qnx_cbf_rate_safe_bounds'
+Instrumenting 'qnx_cbf_nrad_to_mrad_floor'
+Instrumenting 'biquad_notch_25hz_step'
+Instrumenting 'qnx_plant_step_urad'
+Instrumenting 'qnx_q30_mul64_sat'
+Instrumenting 'qnx_i64_clamp'
+Instrumenting 'qnx_biquad_init'
+Instrumenting 'qnx_i32_clamp'
+Instrumenting 'qnx_i32_sub_sat'
+Instrumenting 'qnx_i32_add_sat'
+Instrumenting 'qnx_i64_abs_u64'
+Instrumenting 'qnx_plant_state_init'
+Instrumenting '__builtin___memset_chk'
+Instrumenting 'qnx_rta_cage_init'
+Instrumenting 'qnx_cbf_post_notch_successor_safe_urad'
+Instrumenting 'malloc'
+Instrumenting 'free'
+Specializing cprover_contracts functions for assigns clauses of at most 0 targets
+Removing unused functions
+Updating init function
+Setting entry point to main
+Writing GOTO program to 'formal/cbmc_logs/_harness_notch_cbf_gate_dfcc.gb'
+
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit arm64 macos
+Reading GOTO program from file formal/cbmc_logs/_harness_notch_cbf_gate_dfcc.gb
+Generating GOTO Program
+Adding CPROVER library (arm64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+formal/qnx_rta_cbmc_gate_dfcc.c function main
+[main.overflow.1] line 113 arithmetic overflow on signed * in (int64_t)t_u * 1000ll: SUCCESS
+[main.overflow.2] line 113 arithmetic overflow on signed + in (int64_t)t_u * 1000ll + (int64_t)t_rem: SUCCESS
+[main.precondition_instance.1] line 117 memset destination region writeable: SUCCESS
+[main.precondition_instance.2] line 138 memset destination region writeable: SUCCESS
+[main.overflow.3] line 146 arithmetic overflow on signed * in (int64_t)age_us * 1000ll: SUCCESS
+[main.overflow.4] line 146 arithmetic overflow on signed - in nav.timestamp_ns - (int64_t)age_us * 1000ll: SUCCESS
+[main.assertion.1] line 158 assertion cmd.physical_violations == 0u: SUCCESS
+[main.assertion.2] line 159 assertion cmd.barrier_violations <= 1u: SUCCESS
+[main.overflow.5] line 160 arithmetic overflow on signed + in ax + 1: SUCCESS
+[main.array_bounds.1] line 161 array 'cmd'.torque_out_mnm lower bound in cmd.torque_out_mnm[(signed long int)ax]: SUCCESS
+[main.array_bounds.2] line 161 array 'cmd'.torque_out_mnm upper bound in cmd.torque_out_mnm[(signed long int)ax]: SUCCESS
+[main.assertion.3] line 161 assertion cmd.torque_out_mnm[ax] >= -QNX_RTA_POL_TORQUE_LIMIT_MNM: SUCCESS
+[main.assertion.4] line 162 assertion cmd.torque_out_mnm[ax] <= QNX_RTA_POL_TORQUE_LIMIT_MNM: SUCCESS
+[main.assertion.5] line 164 assertion cmd.thrust_out_mn >= QNX_RTA_POL_THRUST_MIN_MN && cmd.thrust_out_mn <= QNX_RTA_POL_THRUST_MAX_MN: SUCCESS
+[main.assertion.6] line 166 assertion cmd.rta_mode == QNX_RTA_MODE_DISCONNECT_FALLBACK: SUCCESS
+[main.overflow.6] line 168 arithmetic overflow on unsigned - in nav.tick_seq - prop.tick_seq: SUCCESS
+[main.overflow.7] line 170 arithmetic overflow on signed * in (int64_t)age_us * 1000ll: SUCCESS
+[main.assertion.7] line 171 assertion cmd.rta_mode != QNX_RTA_MODE_AI_APPROVED: SUCCESS
+[main.assertion.8] line 172 assertion cmd.rta_mode != QNX_RTA_MODE_CBF_CLAMPED: SUCCESS
+[main.assertion.9] line 187 assertion pl.omega_urad_s[0] >= -QNX_RTA_POL_MAX_RATE_EFF_URAD_S && pl.omega_urad_s[0] <= QNX_RTA_POL_MAX_RATE_EFF_URAD_S: SUCCESS
+
+formal/qnx_rta_cbmc_gate_dfcc.c function qnx_cbf_compute_emergency_torque
+[qnx_cbf_compute_emergency_torque.precondition.1] line 48 Check requires clause of contract contract::qnx_cbf_compute_emergency_torque for function qnx_cbf_compute_emergency_torque: SUCCESS
+
+formal/qnx_rta_cbmc_gate_dfcc.c function qnx_cbf_eval_barrier_nrad
+[qnx_cbf_eval_barrier_nrad.precondition.1] line 19 Check requires clause of contract contract::qnx_cbf_eval_barrier_nrad for function qnx_cbf_eval_barrier_nrad: SUCCESS
+
+formal/qnx_rta_cbmc_gate_dfcc.c function qnx_cbf_urad_successor_safe
+[qnx_cbf_urad_successor_safe.precondition.1] line 33 Check requires clause of contract contract::qnx_cbf_urad_successor_safe for function qnx_cbf_urad_successor_safe: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.1] line 39 arithmetic overflow on signed - in (int64_t)u_applied_wrapper - (int64_t)d_max_wrapper: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.2] line 39 arithmetic overflow on signed * in ((int64_t)u_applied_wrapper - (int64_t)d_max_wrapper) * 5ll: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.3] line 39 arithmetic overflow on signed + in W_urad_s_wrapper + ((int64_t)u_applied_wrapper - (int64_t)d_max_wrapper) * 5ll: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.4] line 40 arithmetic overflow on signed + in (int64_t)u_applied_wrapper + (int64_t)d_max_wrapper: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.5] line 40 arithmetic overflow on signed * in ((int64_t)u_applied_wrapper + (int64_t)d_max_wrapper) * 5ll: SUCCESS
+[qnx_cbf_urad_successor_safe.overflow.6] line 40 arithmetic overflow on signed + in W_urad_s_wrapper + ((int64_t)u_applied_wrapper + (int64_t)d_max_wrapper) * 5ll: SUCCESS
+
+src/qnx_rta_math.h function biquad_notch_25hz_step
+[biquad_notch_25hz_step.overflow.1] line 534 arithmetic overflow on signed * in x_clamped * 4096: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.1] line 535 dereference failure: pointer NULL in bq->z1: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.2] line 535 dereference failure: pointer invalid in bq->z1: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.3] line 535 dereference failure: deallocated dynamic object in bq->z1: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.4] line 535 dereference failure: dead object in bq->z1: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.5] line 535 dereference failure: pointer outside object bounds in bq->z1: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.6] line 535 dereference failure: invalid integer address in bq->z1: SUCCESS
+[biquad_notch_25hz_step.assigns.1] line 540 Check that bq->z1 is assignable: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.7] line 540 dereference failure: pointer NULL in bq->z2: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.8] line 540 dereference failure: pointer invalid in bq->z2: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.9] line 540 dereference failure: deallocated dynamic object in bq->z2: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.10] line 540 dereference failure: dead object in bq->z2: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.11] line 540 dereference failure: pointer outside object bounds in bq->z2: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.12] line 540 dereference failure: invalid integer address in bq->z2: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.13] line 540 dereference failure: pointer NULL in bq->z1: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.14] line 540 dereference failure: pointer invalid in bq->z1: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.15] line 540 dereference failure: deallocated dynamic object in bq->z1: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.16] line 540 dereference failure: dead object in bq->z1: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.17] line 540 dereference failure: pointer outside object bounds in bq->z1: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.18] line 540 dereference failure: invalid integer address in bq->z1: SUCCESS
+[biquad_notch_25hz_step.assigns.2] line 541 Check that bq->z2 is assignable: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.19] line 541 dereference failure: pointer NULL in bq->z2: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.20] line 541 dereference failure: pointer invalid in bq->z2: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.21] line 541 dereference failure: deallocated dynamic object in bq->z2: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.22] line 541 dereference failure: dead object in bq->z2: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.23] line 541 dereference failure: pointer outside object bounds in bq->z2: SUCCESS
+[biquad_notch_25hz_step.pointer_dereference.24] line 541 dereference failure: invalid integer address in bq->z2: SUCCESS
+[biquad_notch_25hz_step.overflow.2] line 545 arithmetic overflow on signed + in (int64_t)y_q12 + 2048ll: SUCCESS
+[biquad_notch_25hz_step.overflow.3] line 545 arithmetic overflow on signed unary minus in -((int64_t)y_q12): SUCCESS
+[biquad_notch_25hz_step.overflow.4] line 545 arithmetic overflow on signed + in -((int64_t)y_q12) + 2048ll: SUCCESS
+[biquad_notch_25hz_step.overflow.5] line 545 arithmetic overflow on signed unary minus in -((-((int64_t)y_q12) + 2048ll) / 4096ll): SUCCESS
+
+src/qnx_rta_math.h function qnx_biquad_init
+[qnx_biquad_init.assigns.1] line 527 Check that bq->z1 is assignable: SUCCESS
+[qnx_biquad_init.pointer_dereference.1] line 527 dereference failure: pointer NULL in bq->z1: SUCCESS
+[qnx_biquad_init.pointer_dereference.2] line 527 dereference failure: pointer invalid in bq->z1: SUCCESS
+[qnx_biquad_init.pointer_dereference.3] line 527 dereference failure: deallocated dynamic object in bq->z1: SUCCESS
+[qnx_biquad_init.pointer_dereference.4] line 527 dereference failure: dead object in bq->z1: SUCCESS
+[qnx_biquad_init.pointer_dereference.5] line 527 dereference failure: pointer outside object bounds in bq->z1: SUCCESS
+[qnx_biquad_init.pointer_dereference.6] line 527 dereference failure: invalid integer address in bq->z1: SUCCESS
+[qnx_biquad_init.assigns.2] line 528 Check that bq->z2 is assignable: SUCCESS
+[qnx_biquad_init.pointer_dereference.7] line 528 dereference failure: pointer NULL in bq->z2: SUCCESS
+[qnx_biquad_init.pointer_dereference.8] line 528 dereference failure: pointer invalid in bq->z2: SUCCESS
+[qnx_biquad_init.pointer_dereference.9] line 528 dereference failure: deallocated dynamic object in bq->z2: SUCCESS
+[qnx_biquad_init.pointer_dereference.10] line 528 dereference failure: dead object in bq->z2: SUCCESS
+[qnx_biquad_init.pointer_dereference.11] line 528 dereference failure: pointer outside object bounds in bq->z2: SUCCESS
+[qnx_biquad_init.pointer_dereference.12] line 528 dereference failure: invalid integer address in bq->z2: SUCCESS
+
+src/qnx_rta_math.h function qnx_cbf_compute_emergency_torque
+[qnx_cbf_compute_emergency_torque.assigns.1] line 725 Check that the assigns clause of contract::qnx_cbf_compute_emergency_torque is included in the caller's assigns clause: SUCCESS
+[qnx_cbf_compute_emergency_torque.frees.1] line 725 Check that the frees clause of contract::qnx_cbf_compute_emergency_torque is included in the caller's frees clause: SUCCESS
+[qnx_cbf_compute_emergency_torque.no_alloc_dealloc_in_ensures.1] line 725 Check that ensures do not allocate or deallocate memory: SUCCESS
+[qnx_cbf_compute_emergency_torque.no_alloc_dealloc_in_requires.1] line 725 Check that requires do not allocate or deallocate memory: SUCCESS
+
+src/qnx_rta_math.h function qnx_cbf_eval_barrier_nrad
+[qnx_cbf_eval_barrier_nrad.assigns.1] line 602 Check that the assigns clause of contract::qnx_cbf_eval_barrier_nrad is included in the caller's assigns clause: SUCCESS
+[qnx_cbf_eval_barrier_nrad.frees.1] line 602 Check that the frees clause of contract::qnx_cbf_eval_barrier_nrad is included in the caller's frees clause: SUCCESS
+[qnx_cbf_eval_barrier_nrad.no_alloc_dealloc_in_ensures.1] line 602 Check that ensures do not allocate or deallocate memory: SUCCESS
+[qnx_cbf_eval_barrier_nrad.no_alloc_dealloc_in_requires.1] line 602 Check that requires do not allocate or deallocate memory: SUCCESS
+
+src/qnx_rta_math.h function qnx_cbf_nrad_to_mrad_floor
+[qnx_cbf_nrad_to_mrad_floor.overflow.1] line 617 arithmetic overflow on signed unary minus in -h_nrad: SUCCESS
+[qnx_cbf_nrad_to_mrad_floor.overflow.2] line 617 arithmetic overflow on signed + in -h_nrad + 999999ll: SUCCESS
+[qnx_cbf_nrad_to_mrad_floor.overflow.3] line 618 arithmetic overflow on signed unary minus in -mag: SUCCESS
+
+src/qnx_rta_math.h function qnx_cbf_post_notch_successor_safe_urad
+[qnx_cbf_post_notch_successor_safe_urad.overflow.1] line 703 arithmetic overflow on signed unary minus in -half_cone_nrad: SUCCESS
+
+src/qnx_rta_math.h function qnx_cbf_rate_safe_bounds
+[qnx_cbf_rate_safe_bounds.overflow.1] line 626 arithmetic overflow on signed unary minus in -w_eff_max: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.2] line 626 arithmetic overflow on signed - in -w_eff_max - W_urad_s: SUCCESS
+[qnx_cbf_rate_safe_bounds.division-by-zero.1] line 627 division by zero in ((num_lo + alpha) - 1ll) / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.division-by-zero.2] line 627 division by zero in num_lo / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.3] line 627 arithmetic overflow on signed + in num_lo + alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.4] line 627 arithmetic overflow on signed - in (num_lo + alpha) - 1ll: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.5] line 627 arithmetic overflow on signed division in ((num_lo + alpha) - 1ll) / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.6] line 627 arithmetic overflow on signed division in num_lo / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.7] line 628 arithmetic overflow on signed + in ceil_lo + (int64_t)500: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.8] line 631 arithmetic overflow on signed - in w_eff_max - W_urad_s: SUCCESS
+[qnx_cbf_rate_safe_bounds.division-by-zero.3] line 632 division by zero in num_hi / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.division-by-zero.4] line 632 division by zero in ((-num_hi + alpha) - 1ll) / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.9] line 632 arithmetic overflow on signed division in num_hi / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.10] line 632 arithmetic overflow on signed unary minus in -num_hi: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.11] line 632 arithmetic overflow on signed + in -num_hi + alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.12] line 632 arithmetic overflow on signed - in (-num_hi + alpha) - 1ll: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.13] line 632 arithmetic overflow on signed division in ((-num_hi + alpha) - 1ll) / alpha: SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.14] line 632 arithmetic overflow on signed unary minus in -(((-num_hi + alpha) - 1ll) / alpha): SUCCESS
+[qnx_cbf_rate_safe_bounds.overflow.15] line 633 arithmetic overflow on signed - in floor_hi - (int64_t)500: SUCCESS
+[qnx_cbf_rate_safe_bounds.assigns.1] line 641 Check that *u_lo_out is assignable: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.1] line 641 dereference failure: pointer NULL in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.2] line 641 dereference failure: pointer invalid in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.3] line 641 dereference failure: deallocated dynamic object in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.4] line 641 dereference failure: dead object in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.5] line 641 dereference failure: pointer outside object bounds in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.6] line 641 dereference failure: invalid integer address in *u_lo_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.assigns.2] line 642 Check that *u_hi_out is assignable: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.7] line 642 dereference failure: pointer NULL in *u_hi_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.8] line 642 dereference failure: pointer invalid in *u_hi_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.9] line 642 dereference failure: deallocated dynamic object in *u_hi_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.10] line 642 dereference failure: dead object in *u_hi_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.11] line 642 dereference failure: pointer outside object bounds in *u_hi_out: SUCCESS
+[qnx_cbf_rate_safe_bounds.pointer_dereference.12] line 642 dereference failure: invalid integer address in *u_hi_out: SUCCESS
+
+src/qnx_rta_math.h function qnx_cbf_urad_successor_safe
+[qnx_cbf_urad_successor_safe.assigns.1] line 649 Check that the assigns clause of contract::qnx_cbf_urad_successor_safe is included in the caller's assigns clause: SUCCESS
+[qnx_cbf_urad_successor_safe.frees.1] line 649 Check that the frees clause of contract::qnx_cbf_urad_successor_safe is included in the caller's frees clause: SUCCESS
+[qnx_cbf_urad_successor_safe.no_alloc_dealloc_in_ensures.1] line 649 Check that ensures do not allocate or deallocate memory: SUCCESS
+[qnx_cbf_urad_successor_safe.no_alloc_dealloc_in_requires.1] line 649 Check that requires do not allocate or deallocate memory: SUCCESS
+
+src/qnx_rta_math.h function qnx_i32_add_sat
+[qnx_i32_add_sat.overflow.1] line 59 arithmetic overflow on signed + in (int64_t)a + (int64_t)b: SUCCESS
+
+src/qnx_rta_math.h function qnx_i32_clamp
+[qnx_i32_clamp.overflow.1] line 28 arithmetic overflow on signed type conversion in (int32_t)val: SUCCESS
+
+src/qnx_rta_math.h function qnx_i32_sub_sat
+[qnx_i32_sub_sat.overflow.1] line 63 arithmetic overflow on signed - in (int64_t)a - (int64_t)b: SUCCESS
+
+src/qnx_rta_math.h function qnx_i64_abs_u64
+[qnx_i64_abs_u64.overflow.1] line 50 arithmetic overflow on signed to unsigned type conversion in (uint64_t)v: SUCCESS
+[qnx_i64_abs_u64.overflow.2] line 55 arithmetic overflow on signed unary minus in -v: SUCCESS
+[qnx_i64_abs_u64.overflow.3] line 55 arithmetic overflow on signed to unsigned type conversion in (uint64_t)-v: SUCCESS
+
+src/qnx_rta_math.h function qnx_plant_state_init
+[qnx_plant_state_init.precondition_instance.1] line 115 memset destination region writeable: SUCCESS
+[qnx_plant_state_init.array_bounds.1] line 116 array.tilt_urad dynamic object upper bound in pl->tilt_urad[(signed long int)0]: SUCCESS
+[qnx_plant_state_init.assigns.1] line 116 Check that pl->tilt_urad[(signed long int)0] is assignable: SUCCESS
+[qnx_plant_state_init.pointer_dereference.1] line 116 dereference failure: pointer NULL in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.2] line 116 dereference failure: pointer invalid in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.3] line 116 dereference failure: deallocated dynamic object in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.4] line 116 dereference failure: dead object in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.5] line 116 dereference failure: pointer outside object bounds in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.6] line 116 dereference failure: invalid integer address in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.array_bounds.2] line 117 array.tilt_urad dynamic object upper bound in pl->tilt_urad[(signed long int)1]: SUCCESS
+[qnx_plant_state_init.assigns.2] line 117 Check that pl->tilt_urad[(signed long int)1] is assignable: SUCCESS
+[qnx_plant_state_init.pointer_dereference.7] line 117 dereference failure: pointer NULL in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.8] line 117 dereference failure: pointer invalid in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.9] line 117 dereference failure: deallocated dynamic object in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.10] line 117 dereference failure: dead object in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.11] line 117 dereference failure: pointer outside object bounds in pl->tilt_urad: SUCCESS
+[qnx_plant_state_init.pointer_dereference.12] line 117 dereference failure: invalid integer address in pl->tilt_urad: SUCCESS
+
+src/qnx_rta_math.h function qnx_plant_step_urad
+[qnx_plant_step_urad.overflow.22] line 128 arithmetic overflow on signed + in ax + 1: SUCCESS
+[qnx_plant_step_urad.overflow.1] line 129 arithmetic overflow on signed + in (int64_t)torque_mnm[(signed long int)ax] + (int64_t)wind_disturb_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.1] line 129 dereference failure: pointer NULL in torque_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.2] line 129 dereference failure: pointer invalid in torque_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.3] line 129 dereference failure: deallocated dynamic object in torque_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.4] line 129 dereference failure: dead object in torque_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.5] line 129 dereference failure: pointer outside object bounds in torque_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.6] line 129 dereference failure: invalid integer address in torque_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.7] line 129 dereference failure: pointer NULL in wind_disturb_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.8] line 129 dereference failure: pointer invalid in wind_disturb_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.9] line 129 dereference failure: deallocated dynamic object in wind_disturb_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.10] line 129 dereference failure: dead object in wind_disturb_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.11] line 129 dereference failure: pointer outside object bounds in wind_disturb_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.12] line 129 dereference failure: invalid integer address in wind_disturb_mnm[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.overflow.2] line 130 arithmetic overflow on signed * in net_t * (int64_t)5: SUCCESS
+[qnx_plant_step_urad.array_bounds.1] line 131 array.omega_urad_s dynamic object upper bound in pl->omega_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.array_bounds.2] line 131 array.omega_urad_s dynamic object upper bound in pl->omega_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.assigns.1] line 131 Check that pl->omega_urad_s[(signed long int)ax] is assignable: SUCCESS
+[qnx_plant_step_urad.overflow.3] line 131 arithmetic overflow on signed + in pl->omega_urad_s[(signed long int)ax] + d_omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.13] line 131 dereference failure: pointer NULL in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.14] line 131 dereference failure: pointer invalid in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.15] line 131 dereference failure: deallocated dynamic object in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.16] line 131 dereference failure: dead object in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.17] line 131 dereference failure: pointer outside object bounds in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.18] line 131 dereference failure: invalid integer address in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.19] line 131 dereference failure: pointer NULL in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.20] line 131 dereference failure: pointer invalid in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.21] line 131 dereference failure: deallocated dynamic object in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.22] line 131 dereference failure: dead object in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.23] line 131 dereference failure: pointer outside object bounds in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.24] line 131 dereference failure: invalid integer address in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.array_bounds.3] line 134 array.tilt_rem_urad dynamic object upper bound in pl->tilt_rem_urad[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.array_bounds.4] line 134 array.omega_urad_s dynamic object upper bound in pl->omega_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.overflow.4] line 134 arithmetic overflow on signed + in pl->tilt_rem_urad[(signed long int)ax] + pl->omega_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.25] line 134 dereference failure: pointer NULL in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.26] line 134 dereference failure: pointer invalid in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.27] line 134 dereference failure: deallocated dynamic object in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.28] line 134 dereference failure: dead object in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.29] line 134 dereference failure: pointer outside object bounds in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.30] line 134 dereference failure: invalid integer address in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.31] line 134 dereference failure: pointer NULL in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.32] line 134 dereference failure: pointer invalid in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.33] line 134 dereference failure: deallocated dynamic object in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.34] line 134 dereference failure: dead object in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.35] line 134 dereference failure: pointer outside object bounds in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.36] line 134 dereference failure: invalid integer address in pl->omega_urad_s: SUCCESS
+[qnx_plant_step_urad.array_bounds.5] line 136 array.tilt_rem_urad dynamic object upper bound in pl->tilt_rem_urad[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.assigns.2] line 136 Check that pl->tilt_rem_urad[(signed long int)ax] is assignable: SUCCESS
+[qnx_plant_step_urad.overflow.5] line 136 arithmetic overflow on signed * in q_t * 1000ll: SUCCESS
+[qnx_plant_step_urad.overflow.6] line 136 arithmetic overflow on signed - in acc_t - q_t * 1000ll: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.37] line 136 dereference failure: pointer NULL in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.38] line 136 dereference failure: pointer invalid in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.39] line 136 dereference failure: deallocated dynamic object in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.40] line 136 dereference failure: dead object in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.41] line 136 dereference failure: pointer outside object bounds in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.42] line 136 dereference failure: invalid integer address in pl->tilt_rem_urad: SUCCESS
+[qnx_plant_step_urad.array_bounds.6] line 137 array.tilt_urad dynamic object upper bound in pl->tilt_urad[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.array_bounds.7] line 137 array.tilt_urad dynamic object upper bound in pl->tilt_urad[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.assigns.3] line 137 Check that pl->tilt_urad[(signed long int)ax] is assignable: SUCCESS
+[qnx_plant_step_urad.overflow.7] line 137 arithmetic overflow on signed + in pl->tilt_urad[(signed long int)ax] + q_t: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.43] line 137 dereference failure: pointer NULL in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.44] line 137 dereference failure: pointer invalid in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.45] line 137 dereference failure: deallocated dynamic object in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.46] line 137 dereference failure: dead object in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.47] line 137 dereference failure: pointer outside object bounds in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.48] line 137 dereference failure: invalid integer address in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.49] line 137 dereference failure: pointer NULL in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.50] line 137 dereference failure: pointer invalid in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.51] line 137 dereference failure: deallocated dynamic object in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.52] line 137 dereference failure: dead object in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.53] line 137 dereference failure: pointer outside object bounds in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.54] line 137 dereference failure: invalid integer address in pl->tilt_urad: SUCCESS
+[qnx_plant_step_urad.array_bounds.8] line 140 array.flex_q_urad dynamic object upper bound in pl->flex_q_urad[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.array_bounds.9] line 140 array.flex_qd_urad_s dynamic object upper bound in pl->flex_qd_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.overflow.8] line 140 arithmetic overflow on signed unary minus in -pl->flex_q_urad[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.overflow.9] line 140 arithmetic overflow on signed * in -pl->flex_q_urad[(signed long int)ax] * 24674ll: SUCCESS
+[qnx_plant_step_urad.overflow.10] line 140 arithmetic overflow on signed * in pl->flex_qd_urad_s[(signed long int)ax] * 10ll: SUCCESS
+[qnx_plant_step_urad.overflow.11] line 140 arithmetic overflow on signed - in -pl->flex_q_urad[(signed long int)ax] * 24674ll - pl->flex_qd_urad_s[(signed long int)ax] * 10ll: SUCCESS
+[qnx_plant_step_urad.overflow.12] line 140 arithmetic overflow on signed * in net_t * 1000ll: SUCCESS
+[qnx_plant_step_urad.overflow.13] line 140 arithmetic overflow on signed + in (-pl->flex_q_urad[(signed long int)ax] * 24674ll - pl->flex_qd_urad_s[(signed long int)ax] * 10ll) + net_t * 1000ll: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.55] line 140 dereference failure: pointer NULL in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.56] line 140 dereference failure: pointer invalid in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.57] line 140 dereference failure: deallocated dynamic object in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.58] line 140 dereference failure: dead object in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.59] line 140 dereference failure: pointer outside object bounds in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.60] line 140 dereference failure: invalid integer address in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.61] line 140 dereference failure: pointer NULL in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.62] line 140 dereference failure: pointer invalid in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.63] line 140 dereference failure: deallocated dynamic object in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.64] line 140 dereference failure: dead object in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.65] line 140 dereference failure: pointer outside object bounds in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.66] line 140 dereference failure: invalid integer address in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.array_bounds.10] line 141 array.flex_qd_rem dynamic object upper bound in pl->flex_qd_rem[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.overflow.14] line 141 arithmetic overflow on signed + in pl->flex_qd_rem[(signed long int)ax] + f_acc: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.67] line 141 dereference failure: pointer NULL in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.68] line 141 dereference failure: pointer invalid in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.69] line 141 dereference failure: deallocated dynamic object in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.70] line 141 dereference failure: dead object in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.71] line 141 dereference failure: pointer outside object bounds in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.72] line 141 dereference failure: invalid integer address in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.array_bounds.11] line 143 array.flex_qd_rem dynamic object upper bound in pl->flex_qd_rem[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.assigns.4] line 143 Check that pl->flex_qd_rem[(signed long int)ax] is assignable: SUCCESS
+[qnx_plant_step_urad.overflow.15] line 143 arithmetic overflow on signed * in q_fqd * 1000ll: SUCCESS
+[qnx_plant_step_urad.overflow.16] line 143 arithmetic overflow on signed - in acc_fqd - q_fqd * 1000ll: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.73] line 143 dereference failure: pointer NULL in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.74] line 143 dereference failure: pointer invalid in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.75] line 143 dereference failure: deallocated dynamic object in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.76] line 143 dereference failure: dead object in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.77] line 143 dereference failure: pointer outside object bounds in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.78] line 143 dereference failure: invalid integer address in pl->flex_qd_rem: SUCCESS
+[qnx_plant_step_urad.array_bounds.12] line 144 array.flex_qd_urad_s dynamic object upper bound in pl->flex_qd_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.array_bounds.13] line 144 array.flex_qd_urad_s dynamic object upper bound in pl->flex_qd_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.assigns.5] line 144 Check that pl->flex_qd_urad_s[(signed long int)ax] is assignable: SUCCESS
+[qnx_plant_step_urad.overflow.17] line 144 arithmetic overflow on signed + in pl->flex_qd_urad_s[(signed long int)ax] + q_fqd: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.79] line 144 dereference failure: pointer NULL in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.80] line 144 dereference failure: pointer invalid in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.81] line 144 dereference failure: deallocated dynamic object in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.82] line 144 dereference failure: dead object in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.83] line 144 dereference failure: pointer outside object bounds in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.84] line 144 dereference failure: invalid integer address in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.85] line 144 dereference failure: pointer NULL in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.86] line 144 dereference failure: pointer invalid in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.87] line 144 dereference failure: deallocated dynamic object in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.88] line 144 dereference failure: dead object in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.89] line 144 dereference failure: pointer outside object bounds in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.90] line 144 dereference failure: invalid integer address in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.array_bounds.14] line 146 array.flex_q_rem dynamic object upper bound in pl->flex_q_rem[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.array_bounds.15] line 146 array.flex_qd_urad_s dynamic object upper bound in pl->flex_qd_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.overflow.18] line 146 arithmetic overflow on signed + in pl->flex_q_rem[(signed long int)ax] + pl->flex_qd_urad_s[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.91] line 146 dereference failure: pointer NULL in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.92] line 146 dereference failure: pointer invalid in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.93] line 146 dereference failure: deallocated dynamic object in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.94] line 146 dereference failure: dead object in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.95] line 146 dereference failure: pointer outside object bounds in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.96] line 146 dereference failure: invalid integer address in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.97] line 146 dereference failure: pointer NULL in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.98] line 146 dereference failure: pointer invalid in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.99] line 146 dereference failure: deallocated dynamic object in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.100] line 146 dereference failure: dead object in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.101] line 146 dereference failure: pointer outside object bounds in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.102] line 146 dereference failure: invalid integer address in pl->flex_qd_urad_s: SUCCESS
+[qnx_plant_step_urad.array_bounds.16] line 148 array.flex_q_rem dynamic object upper bound in pl->flex_q_rem[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.assigns.6] line 148 Check that pl->flex_q_rem[(signed long int)ax] is assignable: SUCCESS
+[qnx_plant_step_urad.overflow.19] line 148 arithmetic overflow on signed * in q_fq * 1000ll: SUCCESS
+[qnx_plant_step_urad.overflow.20] line 148 arithmetic overflow on signed - in acc_fq - q_fq * 1000ll: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.103] line 148 dereference failure: pointer NULL in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.104] line 148 dereference failure: pointer invalid in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.105] line 148 dereference failure: deallocated dynamic object in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.106] line 148 dereference failure: dead object in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.107] line 148 dereference failure: pointer outside object bounds in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.108] line 148 dereference failure: invalid integer address in pl->flex_q_rem: SUCCESS
+[qnx_plant_step_urad.array_bounds.17] line 149 array.flex_q_urad dynamic object upper bound in pl->flex_q_urad[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.array_bounds.18] line 149 array.flex_q_urad dynamic object upper bound in pl->flex_q_urad[(signed long int)ax]: SUCCESS
+[qnx_plant_step_urad.assigns.7] line 149 Check that pl->flex_q_urad[(signed long int)ax] is assignable: SUCCESS
+[qnx_plant_step_urad.overflow.21] line 149 arithmetic overflow on signed + in pl->flex_q_urad[(signed long int)ax] + q_fq: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.109] line 149 dereference failure: pointer NULL in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.110] line 149 dereference failure: pointer invalid in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.111] line 149 dereference failure: deallocated dynamic object in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.112] line 149 dereference failure: dead object in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.113] line 149 dereference failure: pointer outside object bounds in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.114] line 149 dereference failure: invalid integer address in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.115] line 149 dereference failure: pointer NULL in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.116] line 149 dereference failure: pointer invalid in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.117] line 149 dereference failure: deallocated dynamic object in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.118] line 149 dereference failure: dead object in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.119] line 149 dereference failure: pointer outside object bounds in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.120] line 149 dereference failure: invalid integer address in pl->flex_q_urad: SUCCESS
+[qnx_plant_step_urad.overflow.23] line 153 arithmetic overflow on signed - in (int64_t)thrust_mn - 20000ll: SUCCESS
+[qnx_plant_step_urad.overflow.24] line 153 arithmetic overflow on signed * in ((int64_t)thrust_mn - 20000ll) * 500ll: SUCCESS
+[qnx_plant_step_urad.assigns.8] line 154 Check that pl->vz_um_s is assignable: SUCCESS
+[qnx_plant_step_urad.overflow.25] line 154 arithmetic overflow on signed + in pl->vz_um_s + dvz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.121] line 154 dereference failure: pointer NULL in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.122] line 154 dereference failure: pointer invalid in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.123] line 154 dereference failure: deallocated dynamic object in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.124] line 154 dereference failure: dead object in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.125] line 154 dereference failure: pointer outside object bounds in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.126] line 154 dereference failure: invalid integer address in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.127] line 154 dereference failure: pointer NULL in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.128] line 154 dereference failure: pointer invalid in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.129] line 154 dereference failure: deallocated dynamic object in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.130] line 154 dereference failure: dead object in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.131] line 154 dereference failure: pointer outside object bounds in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.132] line 154 dereference failure: invalid integer address in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.overflow.26] line 155 arithmetic overflow on signed + in pl->alt_rem_um + pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.133] line 155 dereference failure: pointer NULL in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.134] line 155 dereference failure: pointer invalid in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.135] line 155 dereference failure: deallocated dynamic object in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.136] line 155 dereference failure: dead object in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.137] line 155 dereference failure: pointer outside object bounds in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.138] line 155 dereference failure: invalid integer address in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.139] line 155 dereference failure: pointer NULL in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.140] line 155 dereference failure: pointer invalid in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.141] line 155 dereference failure: deallocated dynamic object in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.142] line 155 dereference failure: dead object in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.143] line 155 dereference failure: pointer outside object bounds in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.144] line 155 dereference failure: invalid integer address in pl->vz_um_s: SUCCESS
+[qnx_plant_step_urad.assigns.9] line 157 Check that pl->alt_rem_um is assignable: SUCCESS
+[qnx_plant_step_urad.overflow.27] line 157 arithmetic overflow on signed * in q_alt * 1000ll: SUCCESS
+[qnx_plant_step_urad.overflow.28] line 157 arithmetic overflow on signed - in acc_alt - q_alt * 1000ll: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.145] line 157 dereference failure: pointer NULL in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.146] line 157 dereference failure: pointer invalid in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.147] line 157 dereference failure: deallocated dynamic object in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.148] line 157 dereference failure: dead object in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.149] line 157 dereference failure: pointer outside object bounds in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.150] line 157 dereference failure: invalid integer address in pl->alt_rem_um: SUCCESS
+[qnx_plant_step_urad.assigns.10] line 158 Check that pl->alt_um is assignable: SUCCESS
+[qnx_plant_step_urad.overflow.29] line 158 arithmetic overflow on signed + in pl->alt_um + q_alt: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.151] line 158 dereference failure: pointer NULL in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.152] line 158 dereference failure: pointer invalid in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.153] line 158 dereference failure: deallocated dynamic object in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.154] line 158 dereference failure: dead object in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.155] line 158 dereference failure: pointer outside object bounds in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.156] line 158 dereference failure: invalid integer address in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.157] line 158 dereference failure: pointer NULL in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.158] line 158 dereference failure: pointer invalid in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.159] line 158 dereference failure: deallocated dynamic object in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.160] line 158 dereference failure: dead object in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.161] line 158 dereference failure: pointer outside object bounds in pl->alt_um: SUCCESS
+[qnx_plant_step_urad.pointer_dereference.162] line 158 dereference failure: invalid integer address in pl->alt_um: SUCCESS
+
+src/qnx_rta_math.h function qnx_q30_mul64_sat
+[qnx_q30_mul64_sat.overflow.1] line 71 arithmetic overflow on signed * in ac * bc: SUCCESS
+[qnx_q30_mul64_sat.overflow.2] line 73 arithmetic overflow on signed + in prod + half: SUCCESS
+[qnx_q30_mul64_sat.overflow.3] line 73 arithmetic overflow on signed unary minus in -prod: SUCCESS
+[qnx_q30_mul64_sat.overflow.4] line 73 arithmetic overflow on signed + in -prod + half: SUCCESS
+[qnx_q30_mul64_sat.overflow.5] line 73 arithmetic overflow on signed unary minus in -((-prod + half) / (1ll << 30)): SUCCESS
+
+src/qnx_rta_math.h function qnx_rta_cage_init
+[qnx_rta_cage_init.precondition_instance.1] line 561 memset destination region writeable: SUCCESS
+[qnx_rta_cage_init.overflow.1] line 562 arithmetic overflow on signed + in ax + 1: SUCCESS
+[qnx_rta_cage_init.assigns.1] line 565 Check that cage->min_cbf_h_mrad is assignable: SUCCESS
+[qnx_rta_cage_init.pointer_dereference.1] line 565 dereference failure: pointer NULL in cage->min_cbf_h_mrad: SUCCESS
+[qnx_rta_cage_init.pointer_dereference.2] line 565 dereference failure: pointer invalid in cage->min_cbf_h_mrad: SUCCESS
+[qnx_rta_cage_init.pointer_dereference.3] line 565 dereference failure: deallocated dynamic object in cage->min_cbf_h_mrad: SUCCESS
+[qnx_rta_cage_init.pointer_dereference.4] line 565 dereference failure: dead object in cage->min_cbf_h_mrad: SUCCESS
+[qnx_rta_cage_init.pointer_dereference.5] line 565 dereference failure: pointer outside object bounds in cage->min_cbf_h_mrad: SUCCESS
+[qnx_rta_cage_init.pointer_dereference.6] line 565 dereference failure: invalid integer address in cage->min_cbf_h_mrad: SUCCESS
+
+src/qnx_rta_math.h function qnx_safe_pd_axis
+[qnx_safe_pd_axis.overflow.1] line 757 arithmetic overflow on signed * in (int64_t)524288 * (int64_t)tilt_mrad: SUCCESS
+[qnx_safe_pd_axis.overflow.2] line 758 arithmetic overflow on signed * in (int64_t)98304 * (int64_t)omega_mrad_s: SUCCESS
+[qnx_safe_pd_axis.overflow.3] line 759 arithmetic overflow on signed + in kp_term + kd_term: SUCCESS
+[qnx_safe_pd_axis.overflow.4] line 759 arithmetic overflow on signed unary minus in -(kp_term + kd_term): SUCCESS
+
+src/qnx_rta_math.h function rta_cbf_simplex_gate_ex
+[rta_cbf_simplex_gate_ex.pointer_dereference.1] line 778 dereference failure: pointer NULL in nav->health_flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.2] line 778 dereference failure: pointer invalid in nav->health_flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.3] line 778 dereference failure: deallocated dynamic object in nav->health_flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.4] line 778 dereference failure: dead object in nav->health_flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.5] line 778 dereference failure: pointer outside object bounds in nav->health_flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.6] line 778 dereference failure: invalid integer address in nav->health_flags: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.5] line 782 arithmetic overflow on signed + in ax + 1: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.1] line 784 array 'X_nrad' lower bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.2] line 784 array 'X_nrad' upper bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.3] line 784 array.tilt_urad dynamic object upper bound in nav->tilt_urad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.4] line 784 array.tilt_rem_urad dynamic object upper bound in nav->tilt_rem_urad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.1] line 784 arithmetic overflow on signed * in nav->tilt_urad[(signed long int)ax] * 1000ll: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.2] line 784 arithmetic overflow on signed + in nav->tilt_urad[(signed long int)ax] * 1000ll + nav->tilt_rem_urad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.7] line 784 dereference failure: pointer NULL in nav->tilt_urad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.8] line 784 dereference failure: pointer invalid in nav->tilt_urad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.9] line 784 dereference failure: deallocated dynamic object in nav->tilt_urad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.10] line 784 dereference failure: dead object in nav->tilt_urad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.11] line 784 dereference failure: pointer outside object bounds in nav->tilt_urad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.12] line 784 dereference failure: invalid integer address in nav->tilt_urad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.13] line 784 dereference failure: pointer NULL in nav->tilt_rem_urad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.14] line 784 dereference failure: pointer invalid in nav->tilt_rem_urad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.15] line 784 dereference failure: deallocated dynamic object in nav->tilt_rem_urad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.16] line 784 dereference failure: dead object in nav->tilt_rem_urad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.17] line 784 dereference failure: pointer outside object bounds in nav->tilt_rem_urad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.18] line 784 dereference failure: invalid integer address in nav->tilt_rem_urad: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.5] line 785 array 'W_urad_s' lower bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.6] line 785 array 'W_urad_s' upper bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.7] line 785 array.omega_urad_s dynamic object upper bound in nav->omega_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.19] line 785 dereference failure: pointer NULL in nav->omega_urad_s: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.20] line 785 dereference failure: pointer invalid in nav->omega_urad_s: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.21] line 785 dereference failure: deallocated dynamic object in nav->omega_urad_s: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.22] line 785 dereference failure: dead object in nav->omega_urad_s: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.23] line 785 dereference failure: pointer outside object bounds in nav->omega_urad_s: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.24] line 785 dereference failure: invalid integer address in nav->omega_urad_s: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.8] line 787 array 'X_nrad' lower bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.9] line 787 array 'X_nrad' upper bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.10] line 787 array.tilt_err_mrad dynamic object upper bound in nav->tilt_err_mrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.3] line 787 arithmetic overflow on signed * in (int64_t)nav->tilt_err_mrad[(signed long int)ax] * 1000000ll: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.25] line 787 dereference failure: pointer NULL in nav->tilt_err_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.26] line 787 dereference failure: pointer invalid in nav->tilt_err_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.27] line 787 dereference failure: deallocated dynamic object in nav->tilt_err_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.28] line 787 dereference failure: dead object in nav->tilt_err_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.29] line 787 dereference failure: pointer outside object bounds in nav->tilt_err_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.30] line 787 dereference failure: invalid integer address in nav->tilt_err_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.11] line 788 array 'W_urad_s' lower bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.12] line 788 array 'W_urad_s' upper bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.13] line 788 array.omega_mrad_s dynamic object upper bound in nav->omega_mrad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.4] line 788 arithmetic overflow on signed * in (int64_t)nav->omega_mrad_s[(signed long int)ax] * 1000ll: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.31] line 788 dereference failure: pointer NULL in nav->omega_mrad_s: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.32] line 788 dereference failure: pointer invalid in nav->omega_mrad_s: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.33] line 788 dereference failure: deallocated dynamic object in nav->omega_mrad_s: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.34] line 788 dereference failure: dead object in nav->omega_mrad_s: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.35] line 788 dereference failure: pointer outside object bounds in nav->omega_mrad_s: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.36] line 788 dereference failure: invalid integer address in nav->omega_mrad_s: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.14] line 790 array 'X_nrad' lower bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.15] line 790 array 'X_nrad' upper bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.16] line 790 array 'W_urad_s' lower bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.17] line 790 array 'W_urad_s' upper bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.18] line 794 array 'X_nrad' lower bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.19] line 794 array 'X_nrad' upper bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.20] line 795 array 'W_urad_s' lower bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.21] line 795 array 'W_urad_s' upper bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.37] line 801 dereference failure: pointer NULL in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.38] line 801 dereference failure: pointer invalid in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.39] line 801 dereference failure: deallocated dynamic object in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.40] line 801 dereference failure: dead object in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.41] line 801 dereference failure: pointer outside object bounds in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.42] line 801 dereference failure: invalid integer address in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.1] line 802 Check that cage->min_cbf_h_mrad is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.43] line 802 dereference failure: pointer NULL in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.44] line 802 dereference failure: pointer invalid in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.45] line 802 dereference failure: deallocated dynamic object in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.46] line 802 dereference failure: dead object in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.47] line 802 dereference failure: pointer outside object bounds in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.48] line 802 dereference failure: invalid integer address in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.2] line 805 Check that cage->physical_violations is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.6] line 805 arithmetic overflow on unsigned + in cage->physical_violations + 1u: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.49] line 805 dereference failure: pointer NULL in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.50] line 805 dereference failure: pointer invalid in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.51] line 805 dereference failure: deallocated dynamic object in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.52] line 805 dereference failure: dead object in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.53] line 805 dereference failure: pointer outside object bounds in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.54] line 805 dereference failure: invalid integer address in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.3] line 808 Check that cage->barrier_violations is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.7] line 808 arithmetic overflow on unsigned + in cage->barrier_violations + 1u: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.55] line 808 dereference failure: pointer NULL in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.56] line 808 dereference failure: pointer invalid in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.57] line 808 dereference failure: deallocated dynamic object in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.58] line 808 dereference failure: dead object in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.59] line 808 dereference failure: pointer outside object bounds in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.60] line 808 dereference failure: invalid integer address in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.8] line 812 arithmetic overflow on signed + in ax + 1: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.22] line 813 array 'X_nrad' lower bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.23] line 813 array 'X_nrad' upper bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.24] line 814 array 'W_urad_s' lower bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.25] line 814 array 'W_urad_s' upper bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.26] line 815 array 'u_safe' lower bound in u_safe[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.27] line 815 array 'u_safe' upper bound in u_safe[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.9] line 817 arithmetic overflow on signed * in (int64_t)nav->alt_err_mm * 2ll: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.10] line 817 arithmetic overflow on signed - in 20000ll - (int64_t)nav->alt_err_mm * 2ll: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.11] line 817 arithmetic overflow on signed - in (20000ll - (int64_t)nav->alt_err_mm * 2ll) - (int64_t)nav->vz_mm_s: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.61] line 817 dereference failure: pointer NULL in nav->alt_err_mm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.62] line 817 dereference failure: pointer invalid in nav->alt_err_mm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.63] line 817 dereference failure: deallocated dynamic object in nav->alt_err_mm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.64] line 817 dereference failure: dead object in nav->alt_err_mm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.65] line 817 dereference failure: pointer outside object bounds in nav->alt_err_mm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.66] line 817 dereference failure: invalid integer address in nav->alt_err_mm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.67] line 817 dereference failure: pointer NULL in nav->vz_mm_s: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.68] line 817 dereference failure: pointer invalid in nav->vz_mm_s: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.69] line 817 dereference failure: deallocated dynamic object in nav->vz_mm_s: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.70] line 817 dereference failure: dead object in nav->vz_mm_s: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.71] line 817 dereference failure: pointer outside object bounds in nav->vz_mm_s: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.72] line 817 dereference failure: invalid integer address in nav->vz_mm_s: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.73] line 821 dereference failure: pointer NULL in nav->health_flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.74] line 821 dereference failure: pointer invalid in nav->health_flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.75] line 821 dereference failure: deallocated dynamic object in nav->health_flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.76] line 821 dereference failure: dead object in nav->health_flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.77] line 821 dereference failure: pointer outside object bounds in nav->health_flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.78] line 821 dereference failure: invalid integer address in nav->health_flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.79] line 823 dereference failure: pointer NULL in prop->magic: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.80] line 823 dereference failure: pointer invalid in prop->magic: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.81] line 823 dereference failure: deallocated dynamic object in prop->magic: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.82] line 823 dereference failure: dead object in prop->magic: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.83] line 823 dereference failure: pointer outside object bounds in prop->magic: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.84] line 823 dereference failure: invalid integer address in prop->magic: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.85] line 824 dereference failure: pointer NULL in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.86] line 824 dereference failure: pointer invalid in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.87] line 824 dereference failure: deallocated dynamic object in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.88] line 824 dereference failure: dead object in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.89] line 824 dereference failure: pointer outside object bounds in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.90] line 824 dereference failure: invalid integer address in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.91] line 825 dereference failure: pointer NULL in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.92] line 825 dereference failure: pointer invalid in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.93] line 825 dereference failure: deallocated dynamic object in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.94] line 825 dereference failure: dead object in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.95] line 825 dereference failure: pointer outside object bounds in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.96] line 825 dereference failure: invalid integer address in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.97] line 828 dereference failure: pointer NULL in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.98] line 828 dereference failure: pointer invalid in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.99] line 828 dereference failure: deallocated dynamic object in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.100] line 828 dereference failure: dead object in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.101] line 828 dereference failure: pointer outside object bounds in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.102] line 828 dereference failure: invalid integer address in prop->flags: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.103] line 831 dereference failure: pointer NULL in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.104] line 831 dereference failure: pointer invalid in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.105] line 831 dereference failure: deallocated dynamic object in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.106] line 831 dereference failure: dead object in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.107] line 831 dereference failure: pointer outside object bounds in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.108] line 831 dereference failure: invalid integer address in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.109] line 831 dereference failure: pointer NULL in prop->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.110] line 831 dereference failure: pointer invalid in prop->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.111] line 831 dereference failure: deallocated dynamic object in prop->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.112] line 831 dereference failure: dead object in prop->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.113] line 831 dereference failure: pointer outside object bounds in prop->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.114] line 831 dereference failure: invalid integer address in prop->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.12] line 833 arithmetic overflow on unsigned - in nav->tick_seq - prop->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.115] line 833 dereference failure: pointer NULL in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.116] line 833 dereference failure: pointer invalid in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.117] line 833 dereference failure: deallocated dynamic object in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.118] line 833 dereference failure: dead object in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.119] line 833 dereference failure: pointer outside object bounds in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.120] line 833 dereference failure: invalid integer address in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.121] line 833 dereference failure: pointer NULL in prop->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.122] line 833 dereference failure: pointer invalid in prop->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.123] line 833 dereference failure: deallocated dynamic object in prop->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.124] line 833 dereference failure: dead object in prop->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.125] line 833 dereference failure: pointer outside object bounds in prop->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.126] line 833 dereference failure: invalid integer address in prop->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.127] line 836 dereference failure: pointer NULL in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.128] line 836 dereference failure: pointer invalid in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.129] line 836 dereference failure: deallocated dynamic object in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.130] line 836 dereference failure: dead object in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.131] line 836 dereference failure: pointer outside object bounds in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.132] line 836 dereference failure: invalid integer address in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.133] line 836 dereference failure: pointer NULL in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.134] line 836 dereference failure: pointer invalid in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.135] line 836 dereference failure: deallocated dynamic object in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.136] line 836 dereference failure: dead object in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.137] line 836 dereference failure: pointer outside object bounds in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.138] line 836 dereference failure: invalid integer address in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.139] line 837 dereference failure: pointer NULL in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.140] line 837 dereference failure: pointer invalid in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.141] line 837 dereference failure: deallocated dynamic object in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.142] line 837 dereference failure: dead object in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.143] line 837 dereference failure: pointer outside object bounds in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.144] line 837 dereference failure: invalid integer address in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.13] line 838 arithmetic overflow on signed - in nav->timestamp_ns - prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.145] line 838 dereference failure: pointer NULL in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.146] line 838 dereference failure: pointer invalid in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.147] line 838 dereference failure: deallocated dynamic object in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.148] line 838 dereference failure: dead object in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.149] line 838 dereference failure: pointer outside object bounds in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.150] line 838 dereference failure: invalid integer address in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.151] line 838 dereference failure: pointer NULL in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.152] line 838 dereference failure: pointer invalid in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.153] line 838 dereference failure: deallocated dynamic object in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.154] line 838 dereference failure: dead object in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.155] line 838 dereference failure: pointer outside object bounds in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.156] line 838 dereference failure: invalid integer address in prop->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.157] line 842 dereference failure: pointer NULL in prop->generation_id: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.158] line 842 dereference failure: pointer invalid in prop->generation_id: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.159] line 842 dereference failure: deallocated dynamic object in prop->generation_id: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.160] line 842 dereference failure: dead object in prop->generation_id: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.161] line 842 dereference failure: pointer outside object bounds in prop->generation_id: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.162] line 842 dereference failure: invalid integer address in prop->generation_id: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.14] line 851 arithmetic overflow on signed + in ax + 1: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.28] line 852 array 'notch_commit' lower bound in notch_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.29] line 852 array 'notch_commit' upper bound in notch_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.30] line 852 array.notch dynamic object upper bound in cage->notch[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.163] line 852 dereference failure: pointer NULL in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.164] line 852 dereference failure: pointer invalid in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.165] line 852 dereference failure: deallocated dynamic object in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.166] line 852 dereference failure: dead object in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.167] line 852 dereference failure: pointer outside object bounds in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.168] line 852 dereference failure: invalid integer address in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.16] line 868 arithmetic overflow on signed + in ax + 1: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.31] line 869 array 'speculative_notch' lower bound in speculative_notch[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.32] line 869 array 'speculative_notch' upper bound in speculative_notch[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.33] line 869 array.notch dynamic object upper bound in cage->notch[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.169] line 869 dereference failure: pointer NULL in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.170] line 869 dereference failure: pointer invalid in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.171] line 869 dereference failure: deallocated dynamic object in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.172] line 869 dereference failure: dead object in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.173] line 869 dereference failure: pointer outside object bounds in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.174] line 869 dereference failure: invalid integer address in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.34] line 870 array.torque_cmd_mnm dynamic object upper bound in prop->torque_cmd_mnm[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.175] line 870 dereference failure: pointer NULL in prop->torque_cmd_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.176] line 870 dereference failure: pointer invalid in prop->torque_cmd_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.177] line 870 dereference failure: deallocated dynamic object in prop->torque_cmd_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.178] line 870 dereference failure: dead object in prop->torque_cmd_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.179] line 870 dereference failure: pointer outside object bounds in prop->torque_cmd_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.180] line 870 dereference failure: invalid integer address in prop->torque_cmd_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.35] line 874 array 'u_safe' lower bound in u_safe[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.36] line 874 array 'u_safe' upper bound in u_safe[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.15] line 874 arithmetic overflow on signed + in (int64_t)u_safe[(signed long int)ax] + ai_res: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.37] line 875 array 'u_ai_post' lower bound in u_ai_post[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.38] line 875 array 'u_ai_post' upper bound in u_ai_post[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.39] line 876 array 'X_nrad' lower bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.40] line 876 array 'X_nrad' upper bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.41] line 876 array 'W_urad_s' lower bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.42] line 876 array 'W_urad_s' upper bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.17] line 880 arithmetic overflow on signed + in (int64_t)thrust_safe + (int64_t)prop->thrust_cmd_mn: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.181] line 880 dereference failure: pointer NULL in prop->thrust_cmd_mn: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.182] line 880 dereference failure: pointer invalid in prop->thrust_cmd_mn: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.183] line 880 dereference failure: deallocated dynamic object in prop->thrust_cmd_mn: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.184] line 880 dereference failure: dead object in prop->thrust_cmd_mn: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.185] line 880 dereference failure: pointer outside object bounds in prop->thrust_cmd_mn: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.186] line 880 dereference failure: invalid integer address in prop->thrust_cmd_mn: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.18] line 887 arithmetic overflow on signed + in ax + 1: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.43] line 888 array 'u_post_commit' lower bound in u_post_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.44] line 888 array 'u_post_commit' upper bound in u_post_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.45] line 888 array 'u_ai_post' lower bound in u_ai_post[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.46] line 888 array 'u_ai_post' upper bound in u_ai_post[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.47] line 889 array 'notch_commit' lower bound in notch_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.48] line 889 array 'notch_commit' upper bound in notch_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.49] line 889 array 'speculative_notch' lower bound in speculative_notch[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.50] line 889 array 'speculative_notch' upper bound in speculative_notch[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.19] line 891 arithmetic overflow on signed type conversion in (int32_t)t_cand: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.21] line 896 arithmetic overflow on signed + in ax + 1: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.51] line 897 array.torque_cmd_mnm dynamic object upper bound in prop->torque_cmd_mnm[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.187] line 897 dereference failure: pointer NULL in prop->torque_cmd_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.188] line 897 dereference failure: pointer invalid in prop->torque_cmd_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.189] line 897 dereference failure: deallocated dynamic object in prop->torque_cmd_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.190] line 897 dereference failure: dead object in prop->torque_cmd_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.191] line 897 dereference failure: pointer outside object bounds in prop->torque_cmd_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.192] line 897 dereference failure: invalid integer address in prop->torque_cmd_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.52] line 900 array 'speculative_notch' lower bound in speculative_notch[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.53] line 900 array 'speculative_notch' upper bound in speculative_notch[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.54] line 900 array.notch dynamic object upper bound in cage->notch[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.193] line 900 dereference failure: pointer NULL in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.194] line 900 dereference failure: pointer invalid in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.195] line 900 dereference failure: deallocated dynamic object in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.196] line 900 dereference failure: dead object in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.197] line 900 dereference failure: pointer outside object bounds in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.198] line 900 dereference failure: invalid integer address in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.55] line 901 array 'u_safe' lower bound in u_safe[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.56] line 901 array 'u_safe' upper bound in u_safe[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.20] line 901 arithmetic overflow on signed + in (int64_t)u_safe[(signed long int)ax] + (int64_t)res_clamped: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.57] line 903 array 'u_clamped_post' lower bound in u_clamped_post[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.58] line 903 array 'u_clamped_post' upper bound in u_clamped_post[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.59] line 904 array 'X_nrad' lower bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.60] line 904 array 'X_nrad' upper bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.61] line 904 array 'W_urad_s' lower bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.62] line 904 array 'W_urad_s' upper bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.22] line 910 arithmetic overflow on signed + in ax + 1: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.63] line 911 array 'u_post_commit' lower bound in u_post_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.64] line 911 array 'u_post_commit' upper bound in u_post_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.65] line 911 array 'u_clamped_post' lower bound in u_clamped_post[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.66] line 911 array 'u_clamped_post' upper bound in u_clamped_post[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.67] line 912 array 'notch_commit' lower bound in notch_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.68] line 912 array 'notch_commit' upper bound in notch_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.69] line 912 array 'speculative_notch' lower bound in speculative_notch[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.70] line 912 array 'speculative_notch' upper bound in speculative_notch[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.23] line 924 arithmetic overflow on signed + in ax + 1: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.71] line 925 array 'X_nrad' lower bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.72] line 925 array 'X_nrad' upper bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.73] line 925 array 'W_urad_s' lower bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.74] line 925 array 'W_urad_s' upper bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.75] line 926 array.notch dynamic object upper bound in cage->notch[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.199] line 926 dereference failure: pointer NULL in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.200] line 926 dereference failure: pointer invalid in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.201] line 926 dereference failure: deallocated dynamic object in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.202] line 926 dereference failure: dead object in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.203] line 926 dereference failure: pointer outside object bounds in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.204] line 926 dereference failure: invalid integer address in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.76] line 927 array 'u_safe' lower bound in u_safe[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.77] line 927 array 'u_safe' upper bound in u_safe[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.78] line 928 array 'X_nrad' lower bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.79] line 928 array 'X_nrad' upper bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.80] line 928 array 'W_urad_s' lower bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.81] line 928 array 'W_urad_s' upper bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.82] line 929 array 'u_post_commit' lower bound in u_post_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.83] line 929 array 'u_post_commit' upper bound in u_post_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.84] line 930 array 'notch_commit' lower bound in notch_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.85] line 930 array 'notch_commit' upper bound in notch_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.86] line 931 array 'X_nrad' lower bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.87] line 931 array 'X_nrad' upper bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.88] line 931 array 'W_urad_s' lower bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.89] line 931 array 'W_urad_s' upper bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.90] line 932 array 'u_post_commit' lower bound in u_post_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.91] line 932 array 'u_post_commit' upper bound in u_post_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.92] line 933 array 'notch_commit' lower bound in notch_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.93] line 933 array 'notch_commit' upper bound in notch_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.94] line 936 array 'X_nrad' lower bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.95] line 936 array 'X_nrad' upper bound in X_nrad[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.96] line 936 array 'W_urad_s' lower bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.97] line 936 array 'W_urad_s' upper bound in W_urad_s[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.98] line 936 array 'u_post_commit' lower bound in u_post_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.99] line 936 array 'u_post_commit' upper bound in u_post_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.24] line 944 arithmetic overflow on signed + in ax + 1: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.100] line 945 array.notch dynamic object upper bound in cage->notch[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.101] line 945 array 'notch_commit' lower bound in notch_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.102] line 945 array 'notch_commit' upper bound in notch_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.4] line 945 Check that cage->notch[(signed long int)ax] is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.205] line 945 dereference failure: pointer NULL in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.206] line 945 dereference failure: pointer invalid in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.207] line 945 dereference failure: deallocated dynamic object in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.208] line 945 dereference failure: dead object in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.209] line 945 dereference failure: pointer outside object bounds in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.210] line 945 dereference failure: invalid integer address in cage->notch: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.103] line 946 array.torque_out_mnm dynamic object upper bound in cmd_out->torque_out_mnm[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.104] line 946 array 'u_post_commit' lower bound in u_post_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.array_bounds.105] line 946 array 'u_post_commit' upper bound in u_post_commit[(signed long int)ax]: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.5] line 946 Check that cmd_out->torque_out_mnm[(signed long int)ax] is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.211] line 946 dereference failure: pointer NULL in cmd_out->torque_out_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.212] line 946 dereference failure: pointer invalid in cmd_out->torque_out_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.213] line 946 dereference failure: deallocated dynamic object in cmd_out->torque_out_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.214] line 946 dereference failure: dead object in cmd_out->torque_out_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.215] line 946 dereference failure: pointer outside object bounds in cmd_out->torque_out_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.216] line 946 dereference failure: invalid integer address in cmd_out->torque_out_mnm: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.217] line 948 dereference failure: pointer NULL in cage->prev_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.218] line 948 dereference failure: pointer invalid in cage->prev_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.219] line 948 dereference failure: deallocated dynamic object in cage->prev_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.220] line 948 dereference failure: dead object in cage->prev_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.221] line 948 dereference failure: pointer outside object bounds in cage->prev_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.222] line 948 dereference failure: invalid integer address in cage->prev_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.6] line 949 Check that cage->takeover_count is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.25] line 949 arithmetic overflow on unsigned + in cage->takeover_count + 1u: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.223] line 949 dereference failure: pointer NULL in cage->takeover_count: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.224] line 949 dereference failure: pointer invalid in cage->takeover_count: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.225] line 949 dereference failure: deallocated dynamic object in cage->takeover_count: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.226] line 949 dereference failure: dead object in cage->takeover_count: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.227] line 949 dereference failure: pointer outside object bounds in cage->takeover_count: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.228] line 949 dereference failure: invalid integer address in cage->takeover_count: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.7] line 951 Check that cage->prev_mode is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.229] line 951 dereference failure: pointer NULL in cage->prev_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.230] line 951 dereference failure: pointer invalid in cage->prev_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.231] line 951 dereference failure: deallocated dynamic object in cage->prev_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.232] line 951 dereference failure: dead object in cage->prev_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.233] line 951 dereference failure: pointer outside object bounds in cage->prev_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.234] line 951 dereference failure: invalid integer address in cage->prev_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.8] line 953 Check that cage->safety_violations is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.26] line 953 arithmetic overflow on unsigned + in cage->actuator_violations + cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.overflow.27] line 953 arithmetic overflow on unsigned + in cage->actuator_violations + cage->barrier_violations + cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.235] line 953 dereference failure: pointer NULL in cage->safety_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.236] line 953 dereference failure: pointer invalid in cage->safety_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.237] line 953 dereference failure: deallocated dynamic object in cage->safety_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.238] line 953 dereference failure: dead object in cage->safety_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.239] line 953 dereference failure: pointer outside object bounds in cage->safety_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.240] line 953 dereference failure: invalid integer address in cage->safety_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.241] line 953 dereference failure: pointer NULL in cage->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.242] line 953 dereference failure: pointer invalid in cage->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.243] line 953 dereference failure: deallocated dynamic object in cage->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.244] line 953 dereference failure: dead object in cage->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.245] line 953 dereference failure: pointer outside object bounds in cage->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.246] line 953 dereference failure: invalid integer address in cage->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.247] line 953 dereference failure: pointer NULL in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.248] line 953 dereference failure: pointer invalid in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.249] line 953 dereference failure: deallocated dynamic object in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.250] line 953 dereference failure: dead object in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.251] line 953 dereference failure: pointer outside object bounds in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.252] line 953 dereference failure: invalid integer address in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.253] line 953 dereference failure: pointer NULL in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.254] line 953 dereference failure: pointer invalid in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.255] line 953 dereference failure: deallocated dynamic object in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.256] line 953 dereference failure: dead object in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.257] line 953 dereference failure: pointer outside object bounds in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.258] line 953 dereference failure: invalid integer address in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.9] line 955 Check that cmd_out->magic is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.259] line 955 dereference failure: pointer NULL in cmd_out->magic: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.260] line 955 dereference failure: pointer invalid in cmd_out->magic: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.261] line 955 dereference failure: deallocated dynamic object in cmd_out->magic: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.262] line 955 dereference failure: dead object in cmd_out->magic: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.263] line 955 dereference failure: pointer outside object bounds in cmd_out->magic: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.264] line 955 dereference failure: invalid integer address in cmd_out->magic: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.10] line 956 Check that cmd_out->abi_version is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.265] line 956 dereference failure: pointer NULL in cmd_out->abi_version: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.266] line 956 dereference failure: pointer invalid in cmd_out->abi_version: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.267] line 956 dereference failure: deallocated dynamic object in cmd_out->abi_version: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.268] line 956 dereference failure: dead object in cmd_out->abi_version: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.269] line 956 dereference failure: pointer outside object bounds in cmd_out->abi_version: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.270] line 956 dereference failure: invalid integer address in cmd_out->abi_version: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.11] line 957 Check that cmd_out->tick_seq is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.271] line 957 dereference failure: pointer NULL in cmd_out->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.272] line 957 dereference failure: pointer invalid in cmd_out->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.273] line 957 dereference failure: deallocated dynamic object in cmd_out->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.274] line 957 dereference failure: dead object in cmd_out->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.275] line 957 dereference failure: pointer outside object bounds in cmd_out->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.276] line 957 dereference failure: invalid integer address in cmd_out->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.277] line 957 dereference failure: pointer NULL in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.278] line 957 dereference failure: pointer invalid in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.279] line 957 dereference failure: deallocated dynamic object in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.280] line 957 dereference failure: dead object in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.281] line 957 dereference failure: pointer outside object bounds in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.282] line 957 dereference failure: invalid integer address in nav->tick_seq: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.12] line 958 Check that cmd_out->generation_id is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.283] line 958 dereference failure: pointer NULL in cmd_out->generation_id: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.284] line 958 dereference failure: pointer invalid in cmd_out->generation_id: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.285] line 958 dereference failure: deallocated dynamic object in cmd_out->generation_id: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.286] line 958 dereference failure: dead object in cmd_out->generation_id: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.287] line 958 dereference failure: pointer outside object bounds in cmd_out->generation_id: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.288] line 958 dereference failure: invalid integer address in cmd_out->generation_id: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.13] line 959 Check that cmd_out->timestamp_ns is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.289] line 959 dereference failure: pointer NULL in cmd_out->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.290] line 959 dereference failure: pointer invalid in cmd_out->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.291] line 959 dereference failure: deallocated dynamic object in cmd_out->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.292] line 959 dereference failure: dead object in cmd_out->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.293] line 959 dereference failure: pointer outside object bounds in cmd_out->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.294] line 959 dereference failure: invalid integer address in cmd_out->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.295] line 959 dereference failure: pointer NULL in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.296] line 959 dereference failure: pointer invalid in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.297] line 959 dereference failure: deallocated dynamic object in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.298] line 959 dereference failure: dead object in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.299] line 959 dereference failure: pointer outside object bounds in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.300] line 959 dereference failure: invalid integer address in nav->timestamp_ns: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.14] line 960 Check that cmd_out->thrust_out_mn is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.301] line 960 dereference failure: pointer NULL in cmd_out->thrust_out_mn: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.302] line 960 dereference failure: pointer invalid in cmd_out->thrust_out_mn: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.303] line 960 dereference failure: deallocated dynamic object in cmd_out->thrust_out_mn: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.304] line 960 dereference failure: dead object in cmd_out->thrust_out_mn: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.305] line 960 dereference failure: pointer outside object bounds in cmd_out->thrust_out_mn: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.306] line 960 dereference failure: invalid integer address in cmd_out->thrust_out_mn: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.15] line 961 Check that cmd_out->cbf_h_mrad is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.307] line 961 dereference failure: pointer NULL in cmd_out->cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.308] line 961 dereference failure: pointer invalid in cmd_out->cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.309] line 961 dereference failure: deallocated dynamic object in cmd_out->cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.310] line 961 dereference failure: dead object in cmd_out->cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.311] line 961 dereference failure: pointer outside object bounds in cmd_out->cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.312] line 961 dereference failure: invalid integer address in cmd_out->cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.16] line 962 Check that cmd_out->min_cbf_h_mrad is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.313] line 962 dereference failure: pointer NULL in cmd_out->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.314] line 962 dereference failure: pointer invalid in cmd_out->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.315] line 962 dereference failure: deallocated dynamic object in cmd_out->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.316] line 962 dereference failure: dead object in cmd_out->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.317] line 962 dereference failure: pointer outside object bounds in cmd_out->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.318] line 962 dereference failure: invalid integer address in cmd_out->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.319] line 962 dereference failure: pointer NULL in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.320] line 962 dereference failure: pointer invalid in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.321] line 962 dereference failure: deallocated dynamic object in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.322] line 962 dereference failure: dead object in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.323] line 962 dereference failure: pointer outside object bounds in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.324] line 962 dereference failure: invalid integer address in cage->min_cbf_h_mrad: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.17] line 963 Check that cmd_out->rta_mode is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.325] line 963 dereference failure: pointer NULL in cmd_out->rta_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.326] line 963 dereference failure: pointer invalid in cmd_out->rta_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.327] line 963 dereference failure: deallocated dynamic object in cmd_out->rta_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.328] line 963 dereference failure: dead object in cmd_out->rta_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.329] line 963 dereference failure: pointer outside object bounds in cmd_out->rta_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.330] line 963 dereference failure: invalid integer address in cmd_out->rta_mode: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.18] line 964 Check that cmd_out->actuator_violations is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.331] line 964 dereference failure: pointer NULL in cmd_out->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.332] line 964 dereference failure: pointer invalid in cmd_out->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.333] line 964 dereference failure: deallocated dynamic object in cmd_out->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.334] line 964 dereference failure: dead object in cmd_out->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.335] line 964 dereference failure: pointer outside object bounds in cmd_out->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.336] line 964 dereference failure: invalid integer address in cmd_out->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.337] line 964 dereference failure: pointer NULL in cage->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.338] line 964 dereference failure: pointer invalid in cage->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.339] line 964 dereference failure: deallocated dynamic object in cage->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.340] line 964 dereference failure: dead object in cage->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.341] line 964 dereference failure: pointer outside object bounds in cage->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.342] line 964 dereference failure: invalid integer address in cage->actuator_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.19] line 965 Check that cmd_out->barrier_violations is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.343] line 965 dereference failure: pointer NULL in cmd_out->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.344] line 965 dereference failure: pointer invalid in cmd_out->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.345] line 965 dereference failure: deallocated dynamic object in cmd_out->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.346] line 965 dereference failure: dead object in cmd_out->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.347] line 965 dereference failure: pointer outside object bounds in cmd_out->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.348] line 965 dereference failure: invalid integer address in cmd_out->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.349] line 965 dereference failure: pointer NULL in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.350] line 965 dereference failure: pointer invalid in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.351] line 965 dereference failure: deallocated dynamic object in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.352] line 965 dereference failure: dead object in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.353] line 965 dereference failure: pointer outside object bounds in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.354] line 965 dereference failure: invalid integer address in cage->barrier_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.20] line 966 Check that cmd_out->physical_violations is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.355] line 966 dereference failure: pointer NULL in cmd_out->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.356] line 966 dereference failure: pointer invalid in cmd_out->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.357] line 966 dereference failure: deallocated dynamic object in cmd_out->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.358] line 966 dereference failure: dead object in cmd_out->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.359] line 966 dereference failure: pointer outside object bounds in cmd_out->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.360] line 966 dereference failure: invalid integer address in cmd_out->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.361] line 966 dereference failure: pointer NULL in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.362] line 966 dereference failure: pointer invalid in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.363] line 966 dereference failure: deallocated dynamic object in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.364] line 966 dereference failure: dead object in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.365] line 966 dereference failure: pointer outside object bounds in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.366] line 966 dereference failure: invalid integer address in cage->physical_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.assigns.21] line 967 Check that cmd_out->safety_violations is assignable: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.367] line 967 dereference failure: pointer NULL in cmd_out->safety_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.368] line 967 dereference failure: pointer invalid in cmd_out->safety_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.369] line 967 dereference failure: deallocated dynamic object in cmd_out->safety_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.370] line 967 dereference failure: dead object in cmd_out->safety_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.371] line 967 dereference failure: pointer outside object bounds in cmd_out->safety_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.372] line 967 dereference failure: invalid integer address in cmd_out->safety_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.373] line 967 dereference failure: pointer NULL in cage->safety_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.374] line 967 dereference failure: pointer invalid in cage->safety_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.375] line 967 dereference failure: deallocated dynamic object in cage->safety_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.376] line 967 dereference failure: dead object in cage->safety_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.377] line 967 dereference failure: pointer outside object bounds in cage->safety_violations: SUCCESS
+[rta_cbf_simplex_gate_ex.pointer_dereference.378] line 967 dereference failure: invalid integer address in cage->safety_violations: SUCCESS
+
+<builtin-library-__CPROVER_contracts_library> function __CPROVER_contracts_obj_set_create_indexed_by_object_id
+[__CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.1] line 264 count leading zeros is undefined for value zero in __builtin_clz(__CPROVER_max_malloc_size): SUCCESS
+[__CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.2] line 264 count leading zeros is undefined for value zero in __builtin_clz(__CPROVER_max_malloc_size): SUCCESS
+[__CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.3] line 264 count leading zeros is undefined for value zero in __builtin_clz(__CPROVER_max_malloc_size): SUCCESS
+
+<builtin-library-__CPROVER_contracts_library> function __CPROVER_contracts_write_set_check_assignment
+[__CPROVER_contracts_write_set_check_assignment.assertion.1] line 805 ptr NULL or writable up to size: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.4] line 805 ptr NULL or writable up to size: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.7] line 805 ptr NULL or writable up to size: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.2] line 822 CAR size is less than __CPROVER_max_malloc_size: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.5] line 822 CAR size is less than __CPROVER_max_malloc_size: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.8] line 822 CAR size is less than __CPROVER_max_malloc_size: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.3] line 828 no offset bits overflow on CAR upper bound computation: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.6] line 828 no offset bits overflow on CAR upper bound computation: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.9] line 828 no offset bits overflow on CAR upper bound computation: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.unwind.1] line 837 unwinding assertion loop 0: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.unwind.2] line 837 unwinding assertion loop 0: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.unwind.3] line 837 unwinding assertion loop 0: SUCCESS
+
+<builtin-library-__builtin___memset_chk> function __builtin___memset_chk
+[__builtin___memset_chk.overflow.1] line 33 arithmetic overflow on unsigned to signed type conversion in (signed long int)n: SUCCESS
+[__builtin___memset_chk.overflow.2] line 33 arithmetic overflow on signed to unsigned type conversion in (unsigned long int)(signed long int)n: SUCCESS
+[__builtin___memset_chk.assigns.1] line 34 Check that array_set((const void *)s_n, ...) is allowed by the assigns clause: SUCCESS
+[__builtin___memset_chk.assigns.2] line 35 Check that array_replace((const void *)(unsigned char *)s, ...) is allowed by the assigns clause: SUCCESS
+
+<builtin-library-free> function free
+[free.precondition.1] line 18 free argument must be NULL or valid pointer: SUCCESS
+[free.precondition.2] line 21 free argument must be dynamic object: SUCCESS
+[free.precondition.3] line 23 free argument has offset zero: SUCCESS
+[free.precondition.4] line 27 double free: SUCCESS
+[free.precondition.5] line 32 free called for new[] object: SUCCESS
+[free.precondition.6] line 37 free called for stack-allocated object: SUCCESS
+
+** 0 of 939 failed (1 iterations)
+VERIFICATION SUCCESSFUL

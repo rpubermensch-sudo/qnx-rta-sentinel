@@ -1,0 +1,8 @@
+make: Entering directory '/work/qnx_c11'
+mkdir -p build_qnx_x86_64
+qcc -Vgcc_ntox86_64 -std=c11 -O2 -Wall -Wextra -Werror -D_QNX_SOURCE -o build_qnx_x86_64/imu_tmr_resmgr imu_tmr_resmgr.c -lsocket
+qcc -Vgcc_ntox86_64 -std=c11 -O2 -Wall -Wextra -Werror -D_QNX_SOURCE -o build_qnx_x86_64/nav_eskf_resmgr nav_eskf_resmgr.c -lsocket
+qcc -Vgcc_ntox86_64 -std=c11 -O2 -Wall -Wextra -Werror -D_QNX_SOURCE -o build_qnx_x86_64/rta_gate_resmgr rta_gate_resmgr.c -lsocket
+qcc -Vgcc_ntox86_64 -std=c11 -O2 -Wall -Wextra -Werror -D_QNX_SOURCE -o build_qnx_x86_64/actuator_supervisor actuator_supervisor.c -lsocket
+qcc -Vgcc_ntox86_64 -std=c11 -O2 -Wall -Wextra -Werror -D_QNX_SOURCE -o build_qnx_x86_64/ai_adapt_cortex ai_adapt_cortex.c -lsocket
+make: Leaving directory '/work/qnx_c11'

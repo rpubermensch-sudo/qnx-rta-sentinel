@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT | QNX-RTA Sentinel (QNX 8.0 Real-Time Runtime Assurance)
+# QNX 8.0 Authoritative 5-Process Startup & Service Orchestration Script
+# Single AI lifecycle owner: actuator_supervisor spawns & supervises ai_adapt_cortex (NO duplicate launch!).
+
+[+script] startup-script = {
+    display_msg "=== QNX-RTA Sentinel 8.0 Boot (Plan: QNX_RTA_SENTINEL_S4_CLIMB_V1, 5 Isolated Processes) ==="
+    # Push compiled binary secpol.bin produced by secpolcompile (verified)
+    secpolpush /etc/qnx_rta.secpol.bin
+
+    # 1. /dev/imu_tmr (FIFO prio 48)
+    on -T imu_tmr_t -p 48f /usr/local/bin/imu_tmr_resmgr &
+    waitfor /dev/imu_tmr 5
+
+    # 2. /dev/nav_eskf (FIFO prio 50)
+    on -T nav_eskf_t -p 50f /usr/local/bin/nav_eskf_resmgr &
+    waitfor /dev/nav_eskf 5
+
+    # 3. /dev/rta_gate + /dev/safety_cage (FIFO prio 55)
+    on -T rta_gate_t -p 55f /usr/local/bin/rta_gate_resmgr &
+    waitfor /dev/rta_gate 5
+    waitfor /dev/safety_cage 5
+
+    # 4 & 5. actuator_supervisor (prio 63 flight, prio 52 /dev/actuator, prio 18 off-loop)
+    # Exclusively spawns & monitors the single jailed ai_adapt_cortex (prio 20, ai_adapt_t) via rta_sup_watch
+    on -T supervisor_t /usr/local/bin/actuator_supervisor --ai-bin /usr/local/bin/ai_adapt_cortex --cockpit-port 9780 --demo-forever
+}

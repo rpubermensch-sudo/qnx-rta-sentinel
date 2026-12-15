@@ -1,0 +1,899 @@
+VERSION: 6.11.0 (cbmc-6.11.0)
+CMD: cbmc harness_eskf_step_dfcc.gb --object-bits 10 --drop-unused-functions --unwind 34 --unwinding-assertions --bounds-check --pointer-check --signed-overflow-check --unsigned-overflow-check --div-by-zero-check --conversion-check
+DFCC_STAGE1: goto-cc -I src formal/qnx_rta_cbmc_eskf_dfcc.c -o harness_eskf_step_raw.gb
+DFCC_STAGE2: goto-instrument --dfcc main --replace-call-with-contract qnx_quat_renorm_q30 --replace-call-with-contract qnx_isqrt64 harness_eskf_step_raw.gb harness_eskf_step_dfcc.gb
+WALL_MS: 26775
+RC: 0
+
+Function Pointer Removal
+Virtual function removal
+Cleaning inline assembler statements
+Trying to force one backedge per target
+Loading CPROVER C library (arm64)
+Adding the cprover_contracts library (arm64)
+Instrumenting harness function 'main'
+Wrapping 'qnx_quat_renorm_q30' with contract 'qnx_quat_renorm_q30' in REPLACE mode
+Wrapping 'qnx_isqrt64' with contract 'qnx_isqrt64' in REPLACE mode
+Instrumenting 'nav_eskf_step'
+Instrumenting 'qnx_i64_clamp'
+Instrumenting 'qnx_i32_clamp'
+Instrumenting 'qnx_i32_add_sat'
+Instrumenting 'qnx_eskf_init'
+Instrumenting 'qnx_i64_abs_u64'
+Instrumenting '__builtin___memset_chk'
+Instrumenting 'malloc'
+Instrumenting 'free'
+Specializing cprover_contracts functions for assigns clauses of at most 0 targets
+Removing unused functions
+Updating init function
+Setting entry point to main
+Writing GOTO program to 'formal/cbmc_logs/_harness_eskf_step_dfcc.gb'
+
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit arm64 macos
+Reading GOTO program from file formal/cbmc_logs/_harness_eskf_step_dfcc.gb
+Generating GOTO Program
+Adding CPROVER library (arm64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+formal/qnx_rta_cbmc_eskf_dfcc.c function main
+[main.precondition_instance.1] line 75 memset destination region writeable: SUCCESS
+[main.assertion.1] line 104 assertion nav.magic == QNX_RTA_ABI_MAGIC: SUCCESS
+[main.assertion.2] line 105 assertion nav.abi_version == QNX_RTA_ABI_VERSION: SUCCESS
+[main.assertion.3] line 106 assertion (nav.health_flags & QNX_RTA_HEALTH_URAD_EXACT) != 0u: SUCCESS
+[main.overflow.1] line 107 arithmetic overflow on signed + in i + 1: SUCCESS
+[main.array_bounds.1] line 108 array 'nav'.q_q30 lower bound in nav.q_q30[(signed long int)i]: SUCCESS
+[main.array_bounds.2] line 108 array 'nav'.q_q30 upper bound in nav.q_q30[(signed long int)i]: SUCCESS
+[main.array_bounds.3] line 108 array 'nav'.q_q30 lower bound in nav.q_q30[(signed long int)i]: SUCCESS
+[main.array_bounds.4] line 108 array 'nav'.q_q30 upper bound in nav.q_q30[(signed long int)i]: SUCCESS
+[main.assertion.4] line 108 assertion nav.q_q30[i] >= -QNX_RTA_POL_QUAT_UNIT_Q30 && nav.q_q30[i] <= QNX_RTA_POL_QUAT_UNIT_Q30: SUCCESS
+[main.overflow.2] line 110 arithmetic overflow on signed + in i + 1: SUCCESS
+[main.array_bounds.5] line 111 array 'st'.cov_diag_q16 lower bound in st.cov_diag_q16[(signed long int)i]: SUCCESS
+[main.array_bounds.6] line 111 array 'st'.cov_diag_q16 upper bound in st.cov_diag_q16[(signed long int)i]: SUCCESS
+[main.array_bounds.7] line 111 array 'st'.cov_diag_q16 lower bound in st.cov_diag_q16[(signed long int)i]: SUCCESS
+[main.array_bounds.8] line 111 array 'st'.cov_diag_q16 upper bound in st.cov_diag_q16[(signed long int)i]: SUCCESS
+[main.assertion.5] line 111 assertion st.cov_diag_q16[i] >= 64 && st.cov_diag_q16[i] <= 655360: SUCCESS
+[main.overflow.3] line 113 arithmetic overflow on signed + in ax + 1: SUCCESS
+[main.array_bounds.9] line 114 array 'st'.gyro_bias_urad_s lower bound in st.gyro_bias_urad_s[(signed long int)ax]: SUCCESS
+[main.array_bounds.10] line 114 array 'st'.gyro_bias_urad_s upper bound in st.gyro_bias_urad_s[(signed long int)ax]: SUCCESS
+[main.assertion.6] line 114 assertion st.gyro_bias_urad_s[ax] >= -QNX_RTA_POL_GYRO_BIAS_CEIL_URAD_S: SUCCESS
+[main.assertion.7] line 115 assertion st.gyro_bias_urad_s[ax] <= QNX_RTA_POL_GYRO_BIAS_CEIL_URAD_S: SUCCESS
+
+formal/qnx_rta_cbmc_eskf_dfcc.c function qnx_quat_renorm_q30
+[qnx_quat_renorm_q30.precondition.1] line 30 Check requires clause of contract contract::qnx_quat_renorm_q30 for function qnx_quat_renorm_q30: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.1] line 31 dereference failure: pointer NULL in *__havoc_target: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.2] line 31 dereference failure: pointer invalid in *__havoc_target: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.3] line 31 dereference failure: deallocated dynamic object in *__havoc_target: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.4] line 31 dereference failure: dead object in *__havoc_target: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.5] line 31 dereference failure: pointer outside object bounds in *__havoc_target: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.6] line 31 dereference failure: invalid integer address in *__havoc_target: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.7] line 31 dereference failure: pointer NULL in *__havoc_target$0: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.8] line 31 dereference failure: pointer invalid in *__havoc_target$0: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.9] line 31 dereference failure: deallocated dynamic object in *__havoc_target$0: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.10] line 31 dereference failure: dead object in *__havoc_target$0: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.11] line 31 dereference failure: pointer outside object bounds in *__havoc_target$0: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.12] line 31 dereference failure: invalid integer address in *__havoc_target$0: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.13] line 31 dereference failure: pointer NULL in *__havoc_target$1: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.14] line 31 dereference failure: pointer invalid in *__havoc_target$1: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.15] line 31 dereference failure: deallocated dynamic object in *__havoc_target$1: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.16] line 31 dereference failure: dead object in *__havoc_target$1: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.17] line 31 dereference failure: pointer outside object bounds in *__havoc_target$1: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.18] line 31 dereference failure: invalid integer address in *__havoc_target$1: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.19] line 31 dereference failure: pointer NULL in *__havoc_target$2: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.20] line 31 dereference failure: pointer invalid in *__havoc_target$2: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.21] line 31 dereference failure: deallocated dynamic object in *__havoc_target$2: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.22] line 31 dereference failure: dead object in *__havoc_target$2: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.23] line 31 dereference failure: pointer outside object bounds in *__havoc_target$2: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.24] line 31 dereference failure: invalid integer address in *__havoc_target$2: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.25] line 34 dereference failure: pointer NULL in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.26] line 34 dereference failure: pointer invalid in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.27] line 34 dereference failure: deallocated dynamic object in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.28] line 34 dereference failure: dead object in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.29] line 34 dereference failure: pointer outside object bounds in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.30] line 34 dereference failure: invalid integer address in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.31] line 34 dereference failure: pointer NULL in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.32] line 34 dereference failure: pointer invalid in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.33] line 34 dereference failure: deallocated dynamic object in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.34] line 34 dereference failure: dead object in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.35] line 34 dereference failure: pointer outside object bounds in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.36] line 34 dereference failure: invalid integer address in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.37] line 35 dereference failure: pointer NULL in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.38] line 35 dereference failure: pointer invalid in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.39] line 35 dereference failure: deallocated dynamic object in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.40] line 35 dereference failure: dead object in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.41] line 35 dereference failure: pointer outside object bounds in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.42] line 35 dereference failure: invalid integer address in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.43] line 35 dereference failure: pointer NULL in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.44] line 35 dereference failure: pointer invalid in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.45] line 35 dereference failure: deallocated dynamic object in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.46] line 35 dereference failure: dead object in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.47] line 35 dereference failure: pointer outside object bounds in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.48] line 35 dereference failure: invalid integer address in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.49] line 36 dereference failure: pointer NULL in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.50] line 36 dereference failure: pointer invalid in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.51] line 36 dereference failure: deallocated dynamic object in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.52] line 36 dereference failure: dead object in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.53] line 36 dereference failure: pointer outside object bounds in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.54] line 36 dereference failure: invalid integer address in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.55] line 36 dereference failure: pointer NULL in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.56] line 36 dereference failure: pointer invalid in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.57] line 36 dereference failure: deallocated dynamic object in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.58] line 36 dereference failure: dead object in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.59] line 36 dereference failure: pointer outside object bounds in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.60] line 36 dereference failure: invalid integer address in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.61] line 37 dereference failure: pointer NULL in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.62] line 37 dereference failure: pointer invalid in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.63] line 37 dereference failure: deallocated dynamic object in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.64] line 37 dereference failure: dead object in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.65] line 37 dereference failure: pointer outside object bounds in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.66] line 37 dereference failure: invalid integer address in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.67] line 37 dereference failure: pointer NULL in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.68] line 37 dereference failure: pointer invalid in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.69] line 37 dereference failure: deallocated dynamic object in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.70] line 37 dereference failure: dead object in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.71] line 37 dereference failure: pointer outside object bounds in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.72] line 37 dereference failure: invalid integer address in q_wrapper[(signed long int)3]: SUCCESS
+
+src/qnx_rta_math.h function nav_eskf_step
+[nav_eskf_step.overflow.4] line 347 arithmetic overflow on signed + in ax + 1: SUCCESS
+[nav_eskf_step.array_bounds.1] line 348 array.fused_gyro_mrad_s dynamic object upper bound in tmr->fused_gyro_mrad_s[(signed long int)ax]: SUCCESS
+[nav_eskf_step.overflow.1] line 348 arithmetic overflow on signed * in (int64_t)tmr->fused_gyro_mrad_s[(signed long int)ax] * 1000ll: SUCCESS
+[nav_eskf_step.pointer_dereference.1] line 348 dereference failure: pointer NULL in tmr->fused_gyro_mrad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.2] line 348 dereference failure: pointer invalid in tmr->fused_gyro_mrad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.3] line 348 dereference failure: deallocated dynamic object in tmr->fused_gyro_mrad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.4] line 348 dereference failure: dead object in tmr->fused_gyro_mrad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.5] line 348 dereference failure: pointer outside object bounds in tmr->fused_gyro_mrad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.6] line 348 dereference failure: invalid integer address in tmr->fused_gyro_mrad_s: SUCCESS
+[nav_eskf_step.array_bounds.3] line 349 array 'w_corr_urad_s' lower bound in w_corr_urad_s[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.4] line 349 array 'w_corr_urad_s' upper bound in w_corr_urad_s[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.2] line 350 array.gyro_bias_urad_s dynamic object upper bound in st->gyro_bias_urad_s[(signed long int)ax]: SUCCESS
+[nav_eskf_step.overflow.2] line 350 arithmetic overflow on signed - in g_urad_s - (int64_t)st->gyro_bias_urad_s[(signed long int)ax]: SUCCESS
+[nav_eskf_step.pointer_dereference.7] line 350 dereference failure: pointer NULL in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.8] line 350 dereference failure: pointer invalid in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.9] line 350 dereference failure: deallocated dynamic object in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.10] line 350 dereference failure: dead object in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.11] line 350 dereference failure: pointer outside object bounds in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.12] line 350 dereference failure: invalid integer address in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.overflow.3] line 355 arithmetic overflow on signed * in w_corr_urad_s[(signed long int)ax] * 537ll: SUCCESS
+[nav_eskf_step.array_bounds.5] line 356 array 'half_dtheta_q30' lower bound in half_dtheta_q30[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.6] line 356 array 'half_dtheta_q30' upper bound in half_dtheta_q30[(signed long int)ax]: SUCCESS
+[nav_eskf_step.overflow.7] line 361 arithmetic overflow on signed + in ax + 1: SUCCESS
+[nav_eskf_step.array_bounds.7] line 362 array 'half_dtheta_q30' lower bound in half_dtheta_q30[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.8] line 362 array 'half_dtheta_q30' upper bound in half_dtheta_q30[(signed long int)ax]: SUCCESS
+[nav_eskf_step.overflow.5] line 364 arithmetic overflow on unsigned * in a * a: SUCCESS
+[nav_eskf_step.overflow.6] line 364 arithmetic overflow on unsigned + in hd_norm2 + a * a: SUCCESS
+[nav_eskf_step.overflow.11] line 368 arithmetic overflow on signed + in ax + 1: SUCCESS
+[nav_eskf_step.array_bounds.9] line 369 array 'half_dtheta_q30' lower bound in half_dtheta_q30[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.10] line 369 array 'half_dtheta_q30' upper bound in half_dtheta_q30[(signed long int)ax]: SUCCESS
+[nav_eskf_step.division-by-zero.1] line 369 division by zero in (half_dtheta_q30[(signed long int)ax] * (int64_t)53687091) / (int64_t)hd_norm: SUCCESS
+[nav_eskf_step.overflow.8] line 369 arithmetic overflow on signed * in half_dtheta_q30[(signed long int)ax] * (int64_t)53687091: SUCCESS
+[nav_eskf_step.overflow.9] line 369 arithmetic overflow on unsigned to signed type conversion in (int64_t)hd_norm: SUCCESS
+[nav_eskf_step.overflow.10] line 369 arithmetic overflow on signed division in (half_dtheta_q30[(signed long int)ax] * (int64_t)53687091) / (int64_t)hd_norm: SUCCESS
+[nav_eskf_step.array_bounds.11] line 374 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)0]: SUCCESS
+[nav_eskf_step.pointer_dereference.13] line 374 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.14] line 374 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.15] line 374 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.16] line 374 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.17] line 374 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.18] line 374 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.array_bounds.12] line 375 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)1]: SUCCESS
+[nav_eskf_step.array_bounds.13] line 376 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)2]: SUCCESS
+[nav_eskf_step.array_bounds.14] line 377 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)3]: SUCCESS
+[nav_eskf_step.overflow.12] line 382 arithmetic overflow on signed unary minus in -qx: SUCCESS
+[nav_eskf_step.overflow.13] line 382 arithmetic overflow on signed * in -qx * dx: SUCCESS
+[nav_eskf_step.overflow.14] line 382 arithmetic overflow on signed * in qy * dy: SUCCESS
+[nav_eskf_step.overflow.15] line 382 arithmetic overflow on signed - in -qx * dx - qy * dy: SUCCESS
+[nav_eskf_step.overflow.16] line 382 arithmetic overflow on signed * in qz * dz: SUCCESS
+[nav_eskf_step.overflow.17] line 382 arithmetic overflow on signed - in (-qx * dx - qy * dy) - qz * dz: SUCCESS
+[nav_eskf_step.overflow.18] line 383 arithmetic overflow on signed * in qw * dx: SUCCESS
+[nav_eskf_step.overflow.19] line 383 arithmetic overflow on signed * in qy * dz: SUCCESS
+[nav_eskf_step.overflow.20] line 383 arithmetic overflow on signed + in qw * dx + qy * dz: SUCCESS
+[nav_eskf_step.overflow.21] line 383 arithmetic overflow on signed * in qz * dy: SUCCESS
+[nav_eskf_step.overflow.22] line 383 arithmetic overflow on signed - in (qw * dx + qy * dz) - qz * dy: SUCCESS
+[nav_eskf_step.overflow.23] line 384 arithmetic overflow on signed * in qw * dy: SUCCESS
+[nav_eskf_step.overflow.24] line 384 arithmetic overflow on signed * in qx * dz: SUCCESS
+[nav_eskf_step.overflow.25] line 384 arithmetic overflow on signed - in qw * dy - qx * dz: SUCCESS
+[nav_eskf_step.overflow.26] line 384 arithmetic overflow on signed * in qz * dx: SUCCESS
+[nav_eskf_step.overflow.27] line 384 arithmetic overflow on signed + in (qw * dy - qx * dz) + qz * dx: SUCCESS
+[nav_eskf_step.overflow.28] line 385 arithmetic overflow on signed * in qw * dz: SUCCESS
+[nav_eskf_step.overflow.29] line 385 arithmetic overflow on signed * in qx * dy: SUCCESS
+[nav_eskf_step.overflow.30] line 385 arithmetic overflow on signed + in qw * dz + qx * dy: SUCCESS
+[nav_eskf_step.overflow.31] line 385 arithmetic overflow on signed * in qy * dx: SUCCESS
+[nav_eskf_step.overflow.32] line 385 arithmetic overflow on signed - in (qw * dz + qx * dy) - qy * dx: SUCCESS
+[nav_eskf_step.array_bounds.15] line 387 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)0]: SUCCESS
+[nav_eskf_step.array_bounds.16] line 387 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)0]: SUCCESS
+[nav_eskf_step.assigns.1] line 387 Check that st->q_q30[(signed long int)0] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.19] line 387 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.20] line 387 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.21] line 387 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.22] line 387 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.23] line 387 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.24] line 387 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.25] line 387 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.26] line 387 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.27] line 387 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.28] line 387 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.29] line 387 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.30] line 387 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.array_bounds.17] line 388 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)1]: SUCCESS
+[nav_eskf_step.array_bounds.18] line 388 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)1]: SUCCESS
+[nav_eskf_step.assigns.2] line 388 Check that st->q_q30[(signed long int)1] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.31] line 388 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.32] line 388 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.33] line 388 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.34] line 388 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.35] line 388 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.36] line 388 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.37] line 388 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.38] line 388 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.39] line 388 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.40] line 388 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.41] line 388 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.42] line 388 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.array_bounds.19] line 389 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)2]: SUCCESS
+[nav_eskf_step.array_bounds.20] line 389 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)2]: SUCCESS
+[nav_eskf_step.assigns.3] line 389 Check that st->q_q30[(signed long int)2] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.43] line 389 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.44] line 389 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.45] line 389 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.46] line 389 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.47] line 389 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.48] line 389 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.49] line 389 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.50] line 389 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.51] line 389 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.52] line 389 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.53] line 389 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.54] line 389 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.array_bounds.21] line 390 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)3]: SUCCESS
+[nav_eskf_step.array_bounds.22] line 390 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)3]: SUCCESS
+[nav_eskf_step.assigns.4] line 390 Check that st->q_q30[(signed long int)3] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.55] line 390 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.56] line 390 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.57] line 390 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.58] line 390 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.59] line 390 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.60] line 390 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.61] line 390 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.62] line 390 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.63] line 390 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.64] line 390 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.65] line 390 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.66] line 390 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.assigns.5] line 393 Check that st->renorm_count is assignable: SUCCESS
+[nav_eskf_step.overflow.33] line 393 arithmetic overflow on unsigned + in st->renorm_count + 1u: SUCCESS
+[nav_eskf_step.pointer_dereference.67] line 393 dereference failure: pointer NULL in st->renorm_count: SUCCESS
+[nav_eskf_step.pointer_dereference.68] line 393 dereference failure: pointer invalid in st->renorm_count: SUCCESS
+[nav_eskf_step.pointer_dereference.69] line 393 dereference failure: deallocated dynamic object in st->renorm_count: SUCCESS
+[nav_eskf_step.pointer_dereference.70] line 393 dereference failure: dead object in st->renorm_count: SUCCESS
+[nav_eskf_step.pointer_dereference.71] line 393 dereference failure: pointer outside object bounds in st->renorm_count: SUCCESS
+[nav_eskf_step.pointer_dereference.72] line 393 dereference failure: invalid integer address in st->renorm_count: SUCCESS
+[nav_eskf_step.overflow.48] line 401 arithmetic overflow on signed + in i + 1: SUCCESS
+[nav_eskf_step.array_bounds.23] line 402 array.cov_diag_q16 dynamic object upper bound in st->cov_diag_q16[(signed long int)i]: SUCCESS
+[nav_eskf_step.overflow.34] line 402 arithmetic overflow on signed + in (int64_t)st->cov_diag_q16[(signed long int)i] + q_proc: SUCCESS
+[nav_eskf_step.pointer_dereference.73] line 402 dereference failure: pointer NULL in st->cov_diag_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.74] line 402 dereference failure: pointer invalid in st->cov_diag_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.75] line 402 dereference failure: deallocated dynamic object in st->cov_diag_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.76] line 402 dereference failure: dead object in st->cov_diag_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.77] line 402 dereference failure: pointer outside object bounds in st->cov_diag_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.78] line 402 dereference failure: invalid integer address in st->cov_diag_q16: SUCCESS
+[nav_eskf_step.overflow.35] line 404 arithmetic overflow on signed + in p_pred + r_meas: SUCCESS
+[nav_eskf_step.division-by-zero.2] line 406 division by zero in (p_pred * 65536ll) / s_den: SUCCESS
+[nav_eskf_step.overflow.36] line 406 arithmetic overflow on signed * in p_pred * 65536ll: SUCCESS
+[nav_eskf_step.overflow.37] line 406 arithmetic overflow on signed division in (p_pred * 65536ll) / s_den: SUCCESS
+[nav_eskf_step.overflow.38] line 407 arithmetic overflow on signed - in 65536ll - k_q16: SUCCESS
+[nav_eskf_step.overflow.39] line 408 arithmetic overflow on signed * in one_m_k * one_m_k: SUCCESS
+[nav_eskf_step.overflow.40] line 408 arithmetic overflow on signed * in ((one_m_k * one_m_k) / 65536ll) * p_pred: SUCCESS
+[nav_eskf_step.overflow.41] line 409 arithmetic overflow on signed * in k_q16 * k_q16: SUCCESS
+[nav_eskf_step.overflow.42] line 409 arithmetic overflow on signed * in ((k_q16 * k_q16) / 65536ll) * r_meas: SUCCESS
+[nav_eskf_step.overflow.43] line 410 arithmetic overflow on signed + in term1 + term2: SUCCESS
+[nav_eskf_step.array_bounds.24] line 412 array.cov_diag_q16 dynamic object upper bound in st->cov_diag_q16[(signed long int)i]: SUCCESS
+[nav_eskf_step.assigns.6] line 412 Check that st->cov_diag_q16[(signed long int)i] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.79] line 412 dereference failure: pointer NULL in st->cov_diag_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.80] line 412 dereference failure: pointer invalid in st->cov_diag_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.81] line 412 dereference failure: deallocated dynamic object in st->cov_diag_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.82] line 412 dereference failure: dead object in st->cov_diag_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.83] line 412 dereference failure: pointer outside object bounds in st->cov_diag_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.84] line 412 dereference failure: invalid integer address in st->cov_diag_q16: SUCCESS
+[nav_eskf_step.array_bounds.25] line 414 array 'k_att_q16' lower bound in k_att_q16[(signed long int)i]: SUCCESS
+[nav_eskf_step.array_bounds.26] line 414 array 'k_att_q16' upper bound in k_att_q16[(signed long int)i]: SUCCESS
+[nav_eskf_step.array_bounds.27] line 415 array.cov_att_bias_q16 dynamic object upper bound in st->cov_att_bias_q16[(signed long int)i]: SUCCESS
+[nav_eskf_step.overflow.44] line 415 arithmetic overflow on signed + in (int64_t)st->cov_att_bias_q16[(signed long int)i] + 32ll: SUCCESS
+[nav_eskf_step.pointer_dereference.85] line 415 dereference failure: pointer NULL in st->cov_att_bias_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.86] line 415 dereference failure: pointer invalid in st->cov_att_bias_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.87] line 415 dereference failure: deallocated dynamic object in st->cov_att_bias_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.88] line 415 dereference failure: dead object in st->cov_att_bias_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.89] line 415 dereference failure: pointer outside object bounds in st->cov_att_bias_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.90] line 415 dereference failure: invalid integer address in st->cov_att_bias_q16: SUCCESS
+[nav_eskf_step.array_bounds.28] line 416 array 'k_bias_q16' lower bound in k_bias_q16[(signed long int)i]: SUCCESS
+[nav_eskf_step.array_bounds.29] line 416 array 'k_bias_q16' upper bound in k_bias_q16[(signed long int)i]: SUCCESS
+[nav_eskf_step.division-by-zero.3] line 416 division by zero in (pab * 65536ll) / s_den: SUCCESS
+[nav_eskf_step.overflow.45] line 416 arithmetic overflow on signed * in pab * 65536ll: SUCCESS
+[nav_eskf_step.overflow.46] line 416 arithmetic overflow on signed division in (pab * 65536ll) / s_den: SUCCESS
+[nav_eskf_step.array_bounds.30] line 417 array.cov_att_bias_q16 dynamic object upper bound in st->cov_att_bias_q16[(signed long int)i]: SUCCESS
+[nav_eskf_step.assigns.7] line 417 Check that st->cov_att_bias_q16[(signed long int)i] is assignable: SUCCESS
+[nav_eskf_step.overflow.47] line 417 arithmetic overflow on signed * in one_m_k * pab: SUCCESS
+[nav_eskf_step.pointer_dereference.91] line 417 dereference failure: pointer NULL in st->cov_att_bias_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.92] line 417 dereference failure: pointer invalid in st->cov_att_bias_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.93] line 417 dereference failure: deallocated dynamic object in st->cov_att_bias_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.94] line 417 dereference failure: dead object in st->cov_att_bias_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.95] line 417 dereference failure: pointer outside object bounds in st->cov_att_bias_q16: SUCCESS
+[nav_eskf_step.pointer_dereference.96] line 417 dereference failure: invalid integer address in st->cov_att_bias_q16: SUCCESS
+[nav_eskf_step.array_bounds.31] line 423 array.fused_accel_mm_s2 dynamic object upper bound in tmr->fused_accel_mm_s2[(signed long int)2]: SUCCESS
+[nav_eskf_step.array_bounds.32] line 423 array.fused_accel_mm_s2 dynamic object upper bound in tmr->fused_accel_mm_s2[(signed long int)2]: SUCCESS
+[nav_eskf_step.pointer_dereference.97] line 423 dereference failure: pointer NULL in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.pointer_dereference.98] line 423 dereference failure: pointer invalid in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.pointer_dereference.99] line 423 dereference failure: deallocated dynamic object in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.pointer_dereference.100] line 423 dereference failure: dead object in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.pointer_dereference.101] line 423 dereference failure: pointer outside object bounds in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.pointer_dereference.102] line 423 dereference failure: invalid integer address in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.pointer_dereference.103] line 423 dereference failure: pointer NULL in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.pointer_dereference.104] line 423 dereference failure: pointer invalid in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.pointer_dereference.105] line 423 dereference failure: deallocated dynamic object in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.pointer_dereference.106] line 423 dereference failure: dead object in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.pointer_dereference.107] line 423 dereference failure: pointer outside object bounds in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.pointer_dereference.108] line 423 dereference failure: invalid integer address in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.array_bounds.33] line 424 array.fused_accel_mm_s2 dynamic object upper bound in tmr->fused_accel_mm_s2[(signed long int)1]: SUCCESS
+[nav_eskf_step.division-by-zero.4] line 424 division by zero in ((int64_t)tmr->fused_accel_mm_s2[(signed long int)1] * 1000000ll) / az_safe: SUCCESS
+[nav_eskf_step.overflow.49] line 424 arithmetic overflow on signed * in (int64_t)tmr->fused_accel_mm_s2[(signed long int)1] * 1000000ll: SUCCESS
+[nav_eskf_step.overflow.50] line 424 arithmetic overflow on signed division in ((int64_t)tmr->fused_accel_mm_s2[(signed long int)1] * 1000000ll) / az_safe: SUCCESS
+[nav_eskf_step.array_bounds.34] line 425 array.fused_accel_mm_s2 dynamic object upper bound in tmr->fused_accel_mm_s2[(signed long int)0]: SUCCESS
+[nav_eskf_step.division-by-zero.5] line 425 division by zero in (-((int64_t)tmr->fused_accel_mm_s2[(signed long int)0]) * 1000000ll) / az_safe: SUCCESS
+[nav_eskf_step.overflow.51] line 425 arithmetic overflow on signed unary minus in -((int64_t)tmr->fused_accel_mm_s2[(signed long int)0]): SUCCESS
+[nav_eskf_step.overflow.52] line 425 arithmetic overflow on signed * in -((int64_t)tmr->fused_accel_mm_s2[(signed long int)0]) * 1000000ll: SUCCESS
+[nav_eskf_step.overflow.53] line 425 arithmetic overflow on signed division in (-((int64_t)tmr->fused_accel_mm_s2[(signed long int)0]) * 1000000ll) / az_safe: SUCCESS
+[nav_eskf_step.pointer_dereference.109] line 425 dereference failure: pointer NULL in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.pointer_dereference.110] line 425 dereference failure: pointer invalid in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.pointer_dereference.111] line 425 dereference failure: deallocated dynamic object in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.pointer_dereference.112] line 425 dereference failure: dead object in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.pointer_dereference.113] line 425 dereference failure: pointer outside object bounds in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.pointer_dereference.114] line 425 dereference failure: invalid integer address in tmr->fused_accel_mm_s2: SUCCESS
+[nav_eskf_step.overflow.54] line 426 arithmetic overflow on signed * in (int64_t)meas_tilt_mrad[(signed long int)2] * 1000ll: SUCCESS
+[nav_eskf_step.pointer_dereference.115] line 426 dereference failure: pointer NULL in meas_tilt_mrad[(signed long int)2]: SUCCESS
+[nav_eskf_step.pointer_dereference.116] line 426 dereference failure: pointer invalid in meas_tilt_mrad[(signed long int)2]: SUCCESS
+[nav_eskf_step.pointer_dereference.117] line 426 dereference failure: deallocated dynamic object in meas_tilt_mrad[(signed long int)2]: SUCCESS
+[nav_eskf_step.pointer_dereference.118] line 426 dereference failure: dead object in meas_tilt_mrad[(signed long int)2]: SUCCESS
+[nav_eskf_step.pointer_dereference.119] line 426 dereference failure: pointer outside object bounds in meas_tilt_mrad[(signed long int)2]: SUCCESS
+[nav_eskf_step.pointer_dereference.120] line 426 dereference failure: invalid integer address in meas_tilt_mrad[(signed long int)2]: SUCCESS
+[nav_eskf_step.overflow.67] line 429 arithmetic overflow on signed + in ax + 1: SUCCESS
+[nav_eskf_step.array_bounds.35] line 431 array.tilt_rem_urad dynamic object upper bound in st->tilt_rem_urad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.36] line 431 array 'w_corr_urad_s' lower bound in w_corr_urad_s[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.37] line 431 array 'w_corr_urad_s' upper bound in w_corr_urad_s[(signed long int)ax]: SUCCESS
+[nav_eskf_step.overflow.55] line 431 arithmetic overflow on signed + in st->tilt_rem_urad[(signed long int)ax] + w_corr_urad_s[(signed long int)ax]: SUCCESS
+[nav_eskf_step.pointer_dereference.121] line 431 dereference failure: pointer NULL in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.122] line 431 dereference failure: pointer invalid in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.123] line 431 dereference failure: deallocated dynamic object in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.124] line 431 dereference failure: dead object in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.125] line 431 dereference failure: pointer outside object bounds in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.126] line 431 dereference failure: invalid integer address in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.array_bounds.38] line 433 array.tilt_rem_urad dynamic object upper bound in st->tilt_rem_urad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.assigns.8] line 433 Check that st->tilt_rem_urad[(signed long int)ax] is assignable: SUCCESS
+[nav_eskf_step.overflow.56] line 433 arithmetic overflow on signed * in q_t * 1000ll: SUCCESS
+[nav_eskf_step.overflow.57] line 433 arithmetic overflow on signed - in acc_t - q_t * 1000ll: SUCCESS
+[nav_eskf_step.pointer_dereference.127] line 433 dereference failure: pointer NULL in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.128] line 433 dereference failure: pointer invalid in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.129] line 433 dereference failure: deallocated dynamic object in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.130] line 433 dereference failure: dead object in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.131] line 433 dereference failure: pointer outside object bounds in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.132] line 433 dereference failure: invalid integer address in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.array_bounds.39] line 434 array.tilt_urad dynamic object upper bound in st->tilt_urad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.overflow.58] line 434 arithmetic overflow on signed + in st->tilt_urad[(signed long int)ax] + q_t: SUCCESS
+[nav_eskf_step.pointer_dereference.133] line 434 dereference failure: pointer NULL in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.134] line 434 dereference failure: pointer invalid in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.135] line 434 dereference failure: deallocated dynamic object in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.136] line 434 dereference failure: dead object in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.137] line 434 dereference failure: pointer outside object bounds in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.138] line 434 dereference failure: invalid integer address in st->tilt_urad: SUCCESS
+[nav_eskf_step.overflow.59] line 437 arithmetic overflow on signed * in (int64_t)meas_tilt_mrad[(signed long int)ax] * 1000ll: SUCCESS
+[nav_eskf_step.pointer_dereference.139] line 437 dereference failure: pointer NULL in meas_tilt_mrad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.pointer_dereference.140] line 437 dereference failure: pointer invalid in meas_tilt_mrad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.pointer_dereference.141] line 437 dereference failure: deallocated dynamic object in meas_tilt_mrad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.pointer_dereference.142] line 437 dereference failure: dead object in meas_tilt_mrad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.pointer_dereference.143] line 437 dereference failure: pointer outside object bounds in meas_tilt_mrad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.pointer_dereference.144] line 437 dereference failure: invalid integer address in meas_tilt_mrad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.pointer_dereference.145] line 438 dereference failure: pointer NULL in meas_tilt_mrad[(signed long int)0]: SUCCESS
+[nav_eskf_step.pointer_dereference.146] line 438 dereference failure: pointer invalid in meas_tilt_mrad[(signed long int)0]: SUCCESS
+[nav_eskf_step.pointer_dereference.147] line 438 dereference failure: deallocated dynamic object in meas_tilt_mrad[(signed long int)0]: SUCCESS
+[nav_eskf_step.pointer_dereference.148] line 438 dereference failure: dead object in meas_tilt_mrad[(signed long int)0]: SUCCESS
+[nav_eskf_step.pointer_dereference.149] line 438 dereference failure: pointer outside object bounds in meas_tilt_mrad[(signed long int)0]: SUCCESS
+[nav_eskf_step.pointer_dereference.150] line 438 dereference failure: invalid integer address in meas_tilt_mrad[(signed long int)0]: SUCCESS
+[nav_eskf_step.pointer_dereference.151] line 438 dereference failure: pointer NULL in meas_tilt_mrad[(signed long int)1]: SUCCESS
+[nav_eskf_step.pointer_dereference.152] line 438 dereference failure: pointer invalid in meas_tilt_mrad[(signed long int)1]: SUCCESS
+[nav_eskf_step.pointer_dereference.153] line 438 dereference failure: deallocated dynamic object in meas_tilt_mrad[(signed long int)1]: SUCCESS
+[nav_eskf_step.pointer_dereference.154] line 438 dereference failure: dead object in meas_tilt_mrad[(signed long int)1]: SUCCESS
+[nav_eskf_step.pointer_dereference.155] line 438 dereference failure: pointer outside object bounds in meas_tilt_mrad[(signed long int)1]: SUCCESS
+[nav_eskf_step.pointer_dereference.156] line 438 dereference failure: invalid integer address in meas_tilt_mrad[(signed long int)1]: SUCCESS
+[nav_eskf_step.pointer_dereference.157] line 438 dereference failure: pointer NULL in tmr->healthy_accel_count: SUCCESS
+[nav_eskf_step.pointer_dereference.158] line 438 dereference failure: pointer invalid in tmr->healthy_accel_count: SUCCESS
+[nav_eskf_step.pointer_dereference.159] line 438 dereference failure: deallocated dynamic object in tmr->healthy_accel_count: SUCCESS
+[nav_eskf_step.pointer_dereference.160] line 438 dereference failure: dead object in tmr->healthy_accel_count: SUCCESS
+[nav_eskf_step.pointer_dereference.161] line 438 dereference failure: pointer outside object bounds in tmr->healthy_accel_count: SUCCESS
+[nav_eskf_step.pointer_dereference.162] line 438 dereference failure: invalid integer address in tmr->healthy_accel_count: SUCCESS
+[nav_eskf_step.array_bounds.40] line 439 array 'accel_tilt_urad' lower bound in accel_tilt_urad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.41] line 439 array 'accel_tilt_urad' upper bound in accel_tilt_urad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.overflow.60] line 441 arithmetic overflow on signed - in meas_urad - pred_urad: SUCCESS
+[nav_eskf_step.array_bounds.42] line 444 array 'k_att_q16' lower bound in k_att_q16[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.43] line 444 array 'k_att_q16' upper bound in k_att_q16[(signed long int)ax]: SUCCESS
+[nav_eskf_step.overflow.61] line 444 arithmetic overflow on signed * in k_att_q16[(signed long int)ax] * innov_urad: SUCCESS
+[nav_eskf_step.array_bounds.44] line 445 array 'corr_urad_vec' lower bound in corr_urad_vec[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.45] line 445 array 'corr_urad_vec' upper bound in corr_urad_vec[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.46] line 446 array.tilt_urad dynamic object upper bound in st->tilt_urad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.assigns.9] line 446 Check that st->tilt_urad[(signed long int)ax] is assignable: SUCCESS
+[nav_eskf_step.overflow.62] line 446 arithmetic overflow on signed + in pred_urad + corr_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.163] line 446 dereference failure: pointer NULL in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.164] line 446 dereference failure: pointer invalid in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.165] line 446 dereference failure: deallocated dynamic object in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.166] line 446 dereference failure: dead object in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.167] line 446 dereference failure: pointer outside object bounds in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.168] line 446 dereference failure: invalid integer address in st->tilt_urad: SUCCESS
+[nav_eskf_step.array_bounds.47] line 449 array 'k_bias_q16' lower bound in k_bias_q16[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.48] line 449 array 'k_bias_q16' upper bound in k_bias_q16[(signed long int)ax]: SUCCESS
+[nav_eskf_step.overflow.63] line 449 arithmetic overflow on signed - in pred_urad - meas_urad: SUCCESS
+[nav_eskf_step.overflow.64] line 449 arithmetic overflow on signed * in k_bias_q16[(signed long int)ax] * (pred_urad - meas_urad): SUCCESS
+[nav_eskf_step.array_bounds.50] line 450 array.gyro_bias_urad_s dynamic object upper bound in st->gyro_bias_urad_s[(signed long int)ax]: SUCCESS
+[nav_eskf_step.assigns.10] line 450 Check that st->gyro_bias_urad_s[(signed long int)ax] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.175] line 450 dereference failure: pointer NULL in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.176] line 450 dereference failure: pointer invalid in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.177] line 450 dereference failure: deallocated dynamic object in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.178] line 450 dereference failure: dead object in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.179] line 450 dereference failure: pointer outside object bounds in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.180] line 450 dereference failure: invalid integer address in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.array_bounds.49] line 451 array.gyro_bias_urad_s dynamic object upper bound in st->gyro_bias_urad_s[(signed long int)ax]: SUCCESS
+[nav_eskf_step.overflow.65] line 451 arithmetic overflow on signed + in (int64_t)st->gyro_bias_urad_s[(signed long int)ax] + bias_delta: SUCCESS
+[nav_eskf_step.pointer_dereference.169] line 451 dereference failure: pointer NULL in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.170] line 451 dereference failure: pointer invalid in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.171] line 451 dereference failure: deallocated dynamic object in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.172] line 451 dereference failure: dead object in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.173] line 451 dereference failure: pointer outside object bounds in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.174] line 451 dereference failure: invalid integer address in st->gyro_bias_urad_s: SUCCESS
+[nav_eskf_step.array_bounds.51] line 457 array.disturb_est_mnm dynamic object upper bound in st->disturb_est_mnm[(signed long int)ax]: SUCCESS
+[nav_eskf_step.overflow.66] line 457 arithmetic overflow on signed + in (int64_t)st->disturb_est_mnm[(signed long int)ax] + innov_urad / 500ll: SUCCESS
+[nav_eskf_step.pointer_dereference.181] line 457 dereference failure: pointer NULL in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.182] line 457 dereference failure: pointer invalid in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.183] line 457 dereference failure: deallocated dynamic object in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.184] line 457 dereference failure: dead object in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.185] line 457 dereference failure: pointer outside object bounds in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.186] line 457 dereference failure: invalid integer address in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.array_bounds.52] line 458 array.disturb_est_mnm dynamic object upper bound in st->disturb_est_mnm[(signed long int)ax]: SUCCESS
+[nav_eskf_step.assigns.11] line 458 Check that st->disturb_est_mnm[(signed long int)ax] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.187] line 458 dereference failure: pointer NULL in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.188] line 458 dereference failure: pointer invalid in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.189] line 458 dereference failure: deallocated dynamic object in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.190] line 458 dereference failure: dead object in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.191] line 458 dereference failure: pointer outside object bounds in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.192] line 458 dereference failure: invalid integer address in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.overflow.68] line 463 arithmetic overflow on signed * in corr_urad_vec[(signed long int)0] * 537ll: SUCCESS
+[nav_eskf_step.overflow.69] line 464 arithmetic overflow on signed * in corr_urad_vec[(signed long int)1] * 537ll: SUCCESS
+[nav_eskf_step.overflow.70] line 465 arithmetic overflow on signed * in corr_urad_vec[(signed long int)2] * 537ll: SUCCESS
+[nav_eskf_step.array_bounds.53] line 466 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)0]: SUCCESS
+[nav_eskf_step.array_bounds.54] line 466 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)1]: SUCCESS
+[nav_eskf_step.array_bounds.55] line 466 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)2]: SUCCESS
+[nav_eskf_step.array_bounds.56] line 466 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)3]: SUCCESS
+[nav_eskf_step.pointer_dereference.193] line 466 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.194] line 466 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.195] line 466 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.196] line 466 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.197] line 466 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.198] line 466 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.overflow.71] line 467 arithmetic overflow on signed unary minus in -cx: SUCCESS
+[nav_eskf_step.overflow.72] line 467 arithmetic overflow on signed * in -cx * c0: SUCCESS
+[nav_eskf_step.overflow.73] line 467 arithmetic overflow on signed * in cy * c1: SUCCESS
+[nav_eskf_step.overflow.74] line 467 arithmetic overflow on signed - in -cx * c0 - cy * c1: SUCCESS
+[nav_eskf_step.overflow.75] line 467 arithmetic overflow on signed * in cz * c2: SUCCESS
+[nav_eskf_step.overflow.76] line 467 arithmetic overflow on signed - in (-cx * c0 - cy * c1) - cz * c2: SUCCESS
+[nav_eskf_step.overflow.77] line 468 arithmetic overflow on signed * in cw * c0: SUCCESS
+[nav_eskf_step.overflow.78] line 468 arithmetic overflow on signed * in cy * c2: SUCCESS
+[nav_eskf_step.overflow.79] line 468 arithmetic overflow on signed + in cw * c0 + cy * c2: SUCCESS
+[nav_eskf_step.overflow.80] line 468 arithmetic overflow on signed * in cz * c1: SUCCESS
+[nav_eskf_step.overflow.81] line 468 arithmetic overflow on signed - in (cw * c0 + cy * c2) - cz * c1: SUCCESS
+[nav_eskf_step.overflow.82] line 469 arithmetic overflow on signed * in cw * c1: SUCCESS
+[nav_eskf_step.overflow.83] line 469 arithmetic overflow on signed * in cx * c2: SUCCESS
+[nav_eskf_step.overflow.84] line 469 arithmetic overflow on signed - in cw * c1 - cx * c2: SUCCESS
+[nav_eskf_step.overflow.85] line 469 arithmetic overflow on signed * in cz * c0: SUCCESS
+[nav_eskf_step.overflow.86] line 469 arithmetic overflow on signed + in (cw * c1 - cx * c2) + cz * c0: SUCCESS
+[nav_eskf_step.overflow.87] line 470 arithmetic overflow on signed * in cw * c2: SUCCESS
+[nav_eskf_step.overflow.88] line 470 arithmetic overflow on signed * in cx * c1: SUCCESS
+[nav_eskf_step.overflow.89] line 470 arithmetic overflow on signed + in cw * c2 + cx * c1: SUCCESS
+[nav_eskf_step.overflow.90] line 470 arithmetic overflow on signed * in cy * c0: SUCCESS
+[nav_eskf_step.overflow.91] line 470 arithmetic overflow on signed - in (cw * c2 + cx * c1) - cy * c0: SUCCESS
+[nav_eskf_step.array_bounds.57] line 471 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)0]: SUCCESS
+[nav_eskf_step.array_bounds.58] line 471 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)0]: SUCCESS
+[nav_eskf_step.assigns.12] line 471 Check that st->q_q30[(signed long int)0] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.199] line 471 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.200] line 471 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.201] line 471 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.202] line 471 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.203] line 471 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.204] line 471 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.205] line 471 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.206] line 471 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.207] line 471 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.208] line 471 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.209] line 471 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.210] line 471 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.array_bounds.59] line 472 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)1]: SUCCESS
+[nav_eskf_step.array_bounds.60] line 472 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)1]: SUCCESS
+[nav_eskf_step.assigns.13] line 472 Check that st->q_q30[(signed long int)1] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.211] line 472 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.212] line 472 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.213] line 472 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.214] line 472 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.215] line 472 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.216] line 472 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.217] line 472 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.218] line 472 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.219] line 472 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.220] line 472 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.221] line 472 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.222] line 472 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.array_bounds.61] line 473 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)2]: SUCCESS
+[nav_eskf_step.array_bounds.62] line 473 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)2]: SUCCESS
+[nav_eskf_step.assigns.14] line 473 Check that st->q_q30[(signed long int)2] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.223] line 473 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.224] line 473 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.225] line 473 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.226] line 473 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.227] line 473 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.228] line 473 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.229] line 473 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.230] line 473 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.231] line 473 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.232] line 473 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.233] line 473 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.234] line 473 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.array_bounds.63] line 474 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)3]: SUCCESS
+[nav_eskf_step.array_bounds.64] line 474 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)3]: SUCCESS
+[nav_eskf_step.assigns.15] line 474 Check that st->q_q30[(signed long int)3] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.235] line 474 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.236] line 474 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.237] line 474 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.238] line 474 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.239] line 474 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.240] line 474 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.241] line 474 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.242] line 474 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.243] line 474 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.244] line 474 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.245] line 474 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.246] line 474 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.assigns.16] line 477 Check that st->renorm_count is assignable: SUCCESS
+[nav_eskf_step.overflow.92] line 477 arithmetic overflow on unsigned + in st->renorm_count + 1u: SUCCESS
+[nav_eskf_step.pointer_dereference.247] line 477 dereference failure: pointer NULL in st->renorm_count: SUCCESS
+[nav_eskf_step.pointer_dereference.248] line 477 dereference failure: pointer invalid in st->renorm_count: SUCCESS
+[nav_eskf_step.pointer_dereference.249] line 477 dereference failure: deallocated dynamic object in st->renorm_count: SUCCESS
+[nav_eskf_step.pointer_dereference.250] line 477 dereference failure: dead object in st->renorm_count: SUCCESS
+[nav_eskf_step.pointer_dereference.251] line 477 dereference failure: pointer outside object bounds in st->renorm_count: SUCCESS
+[nav_eskf_step.pointer_dereference.252] line 477 dereference failure: invalid integer address in st->renorm_count: SUCCESS
+[nav_eskf_step.assigns.17] line 482 Check that nav_out->magic is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.253] line 482 dereference failure: pointer NULL in nav_out->magic: SUCCESS
+[nav_eskf_step.pointer_dereference.254] line 482 dereference failure: pointer invalid in nav_out->magic: SUCCESS
+[nav_eskf_step.pointer_dereference.255] line 482 dereference failure: deallocated dynamic object in nav_out->magic: SUCCESS
+[nav_eskf_step.pointer_dereference.256] line 482 dereference failure: dead object in nav_out->magic: SUCCESS
+[nav_eskf_step.pointer_dereference.257] line 482 dereference failure: pointer outside object bounds in nav_out->magic: SUCCESS
+[nav_eskf_step.pointer_dereference.258] line 482 dereference failure: invalid integer address in nav_out->magic: SUCCESS
+[nav_eskf_step.assigns.18] line 483 Check that nav_out->abi_version is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.259] line 483 dereference failure: pointer NULL in nav_out->abi_version: SUCCESS
+[nav_eskf_step.pointer_dereference.260] line 483 dereference failure: pointer invalid in nav_out->abi_version: SUCCESS
+[nav_eskf_step.pointer_dereference.261] line 483 dereference failure: deallocated dynamic object in nav_out->abi_version: SUCCESS
+[nav_eskf_step.pointer_dereference.262] line 483 dereference failure: dead object in nav_out->abi_version: SUCCESS
+[nav_eskf_step.pointer_dereference.263] line 483 dereference failure: pointer outside object bounds in nav_out->abi_version: SUCCESS
+[nav_eskf_step.pointer_dereference.264] line 483 dereference failure: invalid integer address in nav_out->abi_version: SUCCESS
+[nav_eskf_step.assigns.19] line 484 Check that nav_out->tick_seq is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.265] line 484 dereference failure: pointer NULL in nav_out->tick_seq: SUCCESS
+[nav_eskf_step.pointer_dereference.266] line 484 dereference failure: pointer invalid in nav_out->tick_seq: SUCCESS
+[nav_eskf_step.pointer_dereference.267] line 484 dereference failure: deallocated dynamic object in nav_out->tick_seq: SUCCESS
+[nav_eskf_step.pointer_dereference.268] line 484 dereference failure: dead object in nav_out->tick_seq: SUCCESS
+[nav_eskf_step.pointer_dereference.269] line 484 dereference failure: pointer outside object bounds in nav_out->tick_seq: SUCCESS
+[nav_eskf_step.pointer_dereference.270] line 484 dereference failure: invalid integer address in nav_out->tick_seq: SUCCESS
+[nav_eskf_step.assigns.20] line 485 Check that nav_out->timestamp_ns is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.271] line 485 dereference failure: pointer NULL in nav_out->timestamp_ns: SUCCESS
+[nav_eskf_step.pointer_dereference.272] line 485 dereference failure: pointer invalid in nav_out->timestamp_ns: SUCCESS
+[nav_eskf_step.pointer_dereference.273] line 485 dereference failure: deallocated dynamic object in nav_out->timestamp_ns: SUCCESS
+[nav_eskf_step.pointer_dereference.274] line 485 dereference failure: dead object in nav_out->timestamp_ns: SUCCESS
+[nav_eskf_step.pointer_dereference.275] line 485 dereference failure: pointer outside object bounds in nav_out->timestamp_ns: SUCCESS
+[nav_eskf_step.pointer_dereference.276] line 485 dereference failure: invalid integer address in nav_out->timestamp_ns: SUCCESS
+[nav_eskf_step.overflow.93] line 486 arithmetic overflow on signed + in i + 1: SUCCESS
+[nav_eskf_step.array_bounds.65] line 487 array.q_q30 dynamic object upper bound in nav_out->q_q30[(signed long int)i]: SUCCESS
+[nav_eskf_step.array_bounds.66] line 487 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)i]: SUCCESS
+[nav_eskf_step.assigns.21] line 487 Check that nav_out->q_q30[(signed long int)i] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.277] line 487 dereference failure: pointer NULL in nav_out->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.278] line 487 dereference failure: pointer invalid in nav_out->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.279] line 487 dereference failure: deallocated dynamic object in nav_out->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.280] line 487 dereference failure: dead object in nav_out->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.281] line 487 dereference failure: pointer outside object bounds in nav_out->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.282] line 487 dereference failure: invalid integer address in nav_out->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.283] line 487 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.284] line 487 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.285] line 487 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.286] line 487 dereference failure: dead object in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.287] line 487 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[nav_eskf_step.pointer_dereference.288] line 487 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[nav_eskf_step.overflow.94] line 489 arithmetic overflow on signed + in ax + 1: SUCCESS
+[nav_eskf_step.array_bounds.67] line 490 array 'w_corr_urad_s' lower bound in w_corr_urad_s[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.68] line 490 array 'w_corr_urad_s' upper bound in w_corr_urad_s[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.69] line 490 array.omega_mrad_s dynamic object upper bound in nav_out->omega_mrad_s[(signed long int)ax]: SUCCESS
+[nav_eskf_step.assigns.22] line 490 Check that nav_out->omega_mrad_s[(signed long int)ax] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.289] line 490 dereference failure: pointer NULL in nav_out->omega_mrad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.290] line 490 dereference failure: pointer invalid in nav_out->omega_mrad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.291] line 490 dereference failure: deallocated dynamic object in nav_out->omega_mrad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.292] line 490 dereference failure: dead object in nav_out->omega_mrad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.293] line 490 dereference failure: pointer outside object bounds in nav_out->omega_mrad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.294] line 490 dereference failure: invalid integer address in nav_out->omega_mrad_s: SUCCESS
+[nav_eskf_step.array_bounds.70] line 491 array.tilt_urad dynamic object upper bound in st->tilt_urad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.71] line 491 array.tilt_err_mrad dynamic object upper bound in nav_out->tilt_err_mrad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.assigns.23] line 491 Check that nav_out->tilt_err_mrad[(signed long int)ax] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.295] line 491 dereference failure: pointer NULL in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.296] line 491 dereference failure: pointer invalid in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.297] line 491 dereference failure: deallocated dynamic object in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.298] line 491 dereference failure: dead object in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.299] line 491 dereference failure: pointer outside object bounds in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.300] line 491 dereference failure: invalid integer address in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.301] line 491 dereference failure: pointer NULL in nav_out->tilt_err_mrad: SUCCESS
+[nav_eskf_step.pointer_dereference.302] line 491 dereference failure: pointer invalid in nav_out->tilt_err_mrad: SUCCESS
+[nav_eskf_step.pointer_dereference.303] line 491 dereference failure: deallocated dynamic object in nav_out->tilt_err_mrad: SUCCESS
+[nav_eskf_step.pointer_dereference.304] line 491 dereference failure: dead object in nav_out->tilt_err_mrad: SUCCESS
+[nav_eskf_step.pointer_dereference.305] line 491 dereference failure: pointer outside object bounds in nav_out->tilt_err_mrad: SUCCESS
+[nav_eskf_step.pointer_dereference.306] line 491 dereference failure: invalid integer address in nav_out->tilt_err_mrad: SUCCESS
+[nav_eskf_step.array_bounds.72] line 492 array.disturb_est_mnm dynamic object upper bound in nav_out->disturb_est_mnm[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.73] line 492 array.disturb_est_mnm dynamic object upper bound in st->disturb_est_mnm[(signed long int)ax]: SUCCESS
+[nav_eskf_step.assigns.24] line 492 Check that nav_out->disturb_est_mnm[(signed long int)ax] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.307] line 492 dereference failure: pointer NULL in nav_out->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.308] line 492 dereference failure: pointer invalid in nav_out->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.309] line 492 dereference failure: deallocated dynamic object in nav_out->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.310] line 492 dereference failure: dead object in nav_out->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.311] line 492 dereference failure: pointer outside object bounds in nav_out->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.312] line 492 dereference failure: invalid integer address in nav_out->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.313] line 492 dereference failure: pointer NULL in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.314] line 492 dereference failure: pointer invalid in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.315] line 492 dereference failure: deallocated dynamic object in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.316] line 492 dereference failure: dead object in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.317] line 492 dereference failure: pointer outside object bounds in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.pointer_dereference.318] line 492 dereference failure: invalid integer address in st->disturb_est_mnm: SUCCESS
+[nav_eskf_step.array_bounds.74] line 493 array.tilt_urad dynamic object upper bound in nav_out->tilt_urad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.75] line 493 array.tilt_urad dynamic object upper bound in st->tilt_urad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.assigns.25] line 493 Check that nav_out->tilt_urad[(signed long int)ax] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.319] line 493 dereference failure: pointer NULL in nav_out->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.320] line 493 dereference failure: pointer invalid in nav_out->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.321] line 493 dereference failure: deallocated dynamic object in nav_out->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.322] line 493 dereference failure: dead object in nav_out->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.323] line 493 dereference failure: pointer outside object bounds in nav_out->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.324] line 493 dereference failure: invalid integer address in nav_out->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.325] line 493 dereference failure: pointer NULL in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.326] line 493 dereference failure: pointer invalid in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.327] line 493 dereference failure: deallocated dynamic object in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.328] line 493 dereference failure: dead object in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.329] line 493 dereference failure: pointer outside object bounds in st->tilt_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.330] line 493 dereference failure: invalid integer address in st->tilt_urad: SUCCESS
+[nav_eskf_step.array_bounds.76] line 494 array.tilt_rem_urad dynamic object upper bound in nav_out->tilt_rem_urad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.77] line 494 array.tilt_rem_urad dynamic object upper bound in st->tilt_rem_urad[(signed long int)ax]: SUCCESS
+[nav_eskf_step.assigns.26] line 494 Check that nav_out->tilt_rem_urad[(signed long int)ax] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.331] line 494 dereference failure: pointer NULL in nav_out->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.332] line 494 dereference failure: pointer invalid in nav_out->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.333] line 494 dereference failure: deallocated dynamic object in nav_out->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.334] line 494 dereference failure: dead object in nav_out->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.335] line 494 dereference failure: pointer outside object bounds in nav_out->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.336] line 494 dereference failure: invalid integer address in nav_out->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.337] line 494 dereference failure: pointer NULL in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.338] line 494 dereference failure: pointer invalid in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.339] line 494 dereference failure: deallocated dynamic object in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.340] line 494 dereference failure: dead object in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.341] line 494 dereference failure: pointer outside object bounds in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.pointer_dereference.342] line 494 dereference failure: invalid integer address in st->tilt_rem_urad: SUCCESS
+[nav_eskf_step.array_bounds.78] line 495 array.omega_urad_s dynamic object upper bound in nav_out->omega_urad_s[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.79] line 495 array 'w_corr_urad_s' lower bound in w_corr_urad_s[(signed long int)ax]: SUCCESS
+[nav_eskf_step.array_bounds.80] line 495 array 'w_corr_urad_s' upper bound in w_corr_urad_s[(signed long int)ax]: SUCCESS
+[nav_eskf_step.assigns.27] line 495 Check that nav_out->omega_urad_s[(signed long int)ax] is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.343] line 495 dereference failure: pointer NULL in nav_out->omega_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.344] line 495 dereference failure: pointer invalid in nav_out->omega_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.345] line 495 dereference failure: deallocated dynamic object in nav_out->omega_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.346] line 495 dereference failure: dead object in nav_out->omega_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.347] line 495 dereference failure: pointer outside object bounds in nav_out->omega_urad_s: SUCCESS
+[nav_eskf_step.pointer_dereference.348] line 495 dereference failure: invalid integer address in nav_out->omega_urad_s: SUCCESS
+[nav_eskf_step.assigns.28] line 497 Check that nav_out->alt_err_mm is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.349] line 497 dereference failure: pointer NULL in nav_out->alt_err_mm: SUCCESS
+[nav_eskf_step.pointer_dereference.350] line 497 dereference failure: pointer invalid in nav_out->alt_err_mm: SUCCESS
+[nav_eskf_step.pointer_dereference.351] line 497 dereference failure: deallocated dynamic object in nav_out->alt_err_mm: SUCCESS
+[nav_eskf_step.pointer_dereference.352] line 497 dereference failure: dead object in nav_out->alt_err_mm: SUCCESS
+[nav_eskf_step.pointer_dereference.353] line 497 dereference failure: pointer outside object bounds in nav_out->alt_err_mm: SUCCESS
+[nav_eskf_step.pointer_dereference.354] line 497 dereference failure: invalid integer address in nav_out->alt_err_mm: SUCCESS
+[nav_eskf_step.assigns.29] line 498 Check that nav_out->vz_mm_s is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.355] line 498 dereference failure: pointer NULL in nav_out->vz_mm_s: SUCCESS
+[nav_eskf_step.pointer_dereference.356] line 498 dereference failure: pointer invalid in nav_out->vz_mm_s: SUCCESS
+[nav_eskf_step.pointer_dereference.357] line 498 dereference failure: deallocated dynamic object in nav_out->vz_mm_s: SUCCESS
+[nav_eskf_step.pointer_dereference.358] line 498 dereference failure: dead object in nav_out->vz_mm_s: SUCCESS
+[nav_eskf_step.pointer_dereference.359] line 498 dereference failure: pointer outside object bounds in nav_out->vz_mm_s: SUCCESS
+[nav_eskf_step.pointer_dereference.360] line 498 dereference failure: invalid integer address in nav_out->vz_mm_s: SUCCESS
+[nav_eskf_step.assigns.30] line 499 Check that nav_out->isolated_imu_mask is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.361] line 499 dereference failure: pointer NULL in nav_out->isolated_imu_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.362] line 499 dereference failure: pointer invalid in nav_out->isolated_imu_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.363] line 499 dereference failure: deallocated dynamic object in nav_out->isolated_imu_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.364] line 499 dereference failure: dead object in nav_out->isolated_imu_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.365] line 499 dereference failure: pointer outside object bounds in nav_out->isolated_imu_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.366] line 499 dereference failure: invalid integer address in nav_out->isolated_imu_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.367] line 499 dereference failure: pointer NULL in tmr->isolated_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.368] line 499 dereference failure: pointer invalid in tmr->isolated_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.369] line 499 dereference failure: deallocated dynamic object in tmr->isolated_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.370] line 499 dereference failure: dead object in tmr->isolated_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.371] line 499 dereference failure: pointer outside object bounds in tmr->isolated_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.372] line 499 dereference failure: invalid integer address in tmr->isolated_mask: SUCCESS
+[nav_eskf_step.assigns.31] line 500 Check that nav_out->isolated_accel_mask is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.373] line 500 dereference failure: pointer NULL in nav_out->isolated_accel_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.374] line 500 dereference failure: pointer invalid in nav_out->isolated_accel_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.375] line 500 dereference failure: deallocated dynamic object in nav_out->isolated_accel_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.376] line 500 dereference failure: dead object in nav_out->isolated_accel_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.377] line 500 dereference failure: pointer outside object bounds in nav_out->isolated_accel_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.378] line 500 dereference failure: invalid integer address in nav_out->isolated_accel_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.379] line 500 dereference failure: pointer NULL in tmr->isolated_accel_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.380] line 500 dereference failure: pointer invalid in tmr->isolated_accel_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.381] line 500 dereference failure: deallocated dynamic object in tmr->isolated_accel_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.382] line 500 dereference failure: dead object in tmr->isolated_accel_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.383] line 500 dereference failure: pointer outside object bounds in tmr->isolated_accel_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.384] line 500 dereference failure: invalid integer address in tmr->isolated_accel_mask: SUCCESS
+[nav_eskf_step.assigns.32] line 501 Check that nav_out->health_flags is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.385] line 501 dereference failure: pointer NULL in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.386] line 501 dereference failure: pointer invalid in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.387] line 501 dereference failure: deallocated dynamic object in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.388] line 501 dereference failure: dead object in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.389] line 501 dereference failure: pointer outside object bounds in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.390] line 501 dereference failure: invalid integer address in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.391] line 502 dereference failure: pointer NULL in tmr->isolated_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.392] line 502 dereference failure: pointer invalid in tmr->isolated_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.393] line 502 dereference failure: deallocated dynamic object in tmr->isolated_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.394] line 502 dereference failure: dead object in tmr->isolated_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.395] line 502 dereference failure: pointer outside object bounds in tmr->isolated_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.396] line 502 dereference failure: invalid integer address in tmr->isolated_mask: SUCCESS
+[nav_eskf_step.assigns.33] line 503 Check that nav_out->health_flags is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.397] line 503 dereference failure: pointer NULL in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.398] line 503 dereference failure: pointer invalid in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.399] line 503 dereference failure: deallocated dynamic object in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.400] line 503 dereference failure: dead object in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.401] line 503 dereference failure: pointer outside object bounds in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.402] line 503 dereference failure: invalid integer address in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.403] line 505 dereference failure: pointer NULL in tmr->isolated_accel_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.404] line 505 dereference failure: pointer invalid in tmr->isolated_accel_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.405] line 505 dereference failure: deallocated dynamic object in tmr->isolated_accel_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.406] line 505 dereference failure: dead object in tmr->isolated_accel_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.407] line 505 dereference failure: pointer outside object bounds in tmr->isolated_accel_mask: SUCCESS
+[nav_eskf_step.pointer_dereference.408] line 505 dereference failure: invalid integer address in tmr->isolated_accel_mask: SUCCESS
+[nav_eskf_step.assigns.34] line 506 Check that nav_out->health_flags is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.409] line 506 dereference failure: pointer NULL in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.410] line 506 dereference failure: pointer invalid in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.411] line 506 dereference failure: deallocated dynamic object in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.412] line 506 dereference failure: dead object in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.413] line 506 dereference failure: pointer outside object bounds in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.414] line 506 dereference failure: invalid integer address in nav_out->health_flags: SUCCESS
+[nav_eskf_step.assigns.35] line 509 Check that nav_out->health_flags is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.415] line 509 dereference failure: pointer NULL in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.416] line 509 dereference failure: pointer invalid in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.417] line 509 dereference failure: deallocated dynamic object in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.418] line 509 dereference failure: dead object in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.419] line 509 dereference failure: pointer outside object bounds in nav_out->health_flags: SUCCESS
+[nav_eskf_step.pointer_dereference.420] line 509 dereference failure: invalid integer address in nav_out->health_flags: SUCCESS
+[nav_eskf_step.assigns.36] line 511 Check that nav_out->reserved0 is assignable: SUCCESS
+[nav_eskf_step.pointer_dereference.421] line 511 dereference failure: pointer NULL in nav_out->reserved0: SUCCESS
+[nav_eskf_step.pointer_dereference.422] line 511 dereference failure: pointer invalid in nav_out->reserved0: SUCCESS
+[nav_eskf_step.pointer_dereference.423] line 511 dereference failure: deallocated dynamic object in nav_out->reserved0: SUCCESS
+[nav_eskf_step.pointer_dereference.424] line 511 dereference failure: dead object in nav_out->reserved0: SUCCESS
+[nav_eskf_step.pointer_dereference.425] line 511 dereference failure: pointer outside object bounds in nav_out->reserved0: SUCCESS
+[nav_eskf_step.pointer_dereference.426] line 511 dereference failure: invalid integer address in nav_out->reserved0: SUCCESS
+
+src/qnx_rta_math.h function qnx_eskf_init
+[qnx_eskf_init.precondition_instance.1] line 287 memset destination region writeable: SUCCESS
+[qnx_eskf_init.array_bounds.1] line 288 array.q_q30 dynamic object upper bound in st->q_q30[(signed long int)0]: SUCCESS
+[qnx_eskf_init.assigns.1] line 288 Check that st->q_q30[(signed long int)0] is assignable: SUCCESS
+[qnx_eskf_init.pointer_dereference.1] line 288 dereference failure: pointer NULL in st->q_q30: SUCCESS
+[qnx_eskf_init.pointer_dereference.2] line 288 dereference failure: pointer invalid in st->q_q30: SUCCESS
+[qnx_eskf_init.pointer_dereference.3] line 288 dereference failure: deallocated dynamic object in st->q_q30: SUCCESS
+[qnx_eskf_init.pointer_dereference.4] line 288 dereference failure: dead object in st->q_q30: SUCCESS
+[qnx_eskf_init.pointer_dereference.5] line 288 dereference failure: pointer outside object bounds in st->q_q30: SUCCESS
+[qnx_eskf_init.pointer_dereference.6] line 288 dereference failure: invalid integer address in st->q_q30: SUCCESS
+[qnx_eskf_init.overflow.1] line 289 arithmetic overflow on signed + in i + 1: SUCCESS
+[qnx_eskf_init.array_bounds.2] line 290 array.cov_diag_q16 dynamic object upper bound in st->cov_diag_q16[(signed long int)i]: SUCCESS
+[qnx_eskf_init.assigns.2] line 290 Check that st->cov_diag_q16[(signed long int)i] is assignable: SUCCESS
+[qnx_eskf_init.pointer_dereference.7] line 290 dereference failure: pointer NULL in st->cov_diag_q16: SUCCESS
+[qnx_eskf_init.pointer_dereference.8] line 290 dereference failure: pointer invalid in st->cov_diag_q16: SUCCESS
+[qnx_eskf_init.pointer_dereference.9] line 290 dereference failure: deallocated dynamic object in st->cov_diag_q16: SUCCESS
+[qnx_eskf_init.pointer_dereference.10] line 290 dereference failure: dead object in st->cov_diag_q16: SUCCESS
+[qnx_eskf_init.pointer_dereference.11] line 290 dereference failure: pointer outside object bounds in st->cov_diag_q16: SUCCESS
+[qnx_eskf_init.pointer_dereference.12] line 290 dereference failure: invalid integer address in st->cov_diag_q16: SUCCESS
+[qnx_eskf_init.overflow.2] line 292 arithmetic overflow on signed + in ax + 1: SUCCESS
+[qnx_eskf_init.array_bounds.3] line 293 array.cov_att_bias_q16 dynamic object upper bound in st->cov_att_bias_q16[(signed long int)ax]: SUCCESS
+[qnx_eskf_init.assigns.3] line 293 Check that st->cov_att_bias_q16[(signed long int)ax] is assignable: SUCCESS
+[qnx_eskf_init.pointer_dereference.13] line 293 dereference failure: pointer NULL in st->cov_att_bias_q16: SUCCESS
+[qnx_eskf_init.pointer_dereference.14] line 293 dereference failure: pointer invalid in st->cov_att_bias_q16: SUCCESS
+[qnx_eskf_init.pointer_dereference.15] line 293 dereference failure: deallocated dynamic object in st->cov_att_bias_q16: SUCCESS
+[qnx_eskf_init.pointer_dereference.16] line 293 dereference failure: dead object in st->cov_att_bias_q16: SUCCESS
+[qnx_eskf_init.pointer_dereference.17] line 293 dereference failure: pointer outside object bounds in st->cov_att_bias_q16: SUCCESS
+[qnx_eskf_init.pointer_dereference.18] line 293 dereference failure: invalid integer address in st->cov_att_bias_q16: SUCCESS
+
+src/qnx_rta_math.h function qnx_i32_add_sat
+[qnx_i32_add_sat.overflow.1] line 59 arithmetic overflow on signed + in (int64_t)a + (int64_t)b: SUCCESS
+
+src/qnx_rta_math.h function qnx_i32_clamp
+[qnx_i32_clamp.overflow.1] line 28 arithmetic overflow on signed type conversion in (int32_t)val: SUCCESS
+
+src/qnx_rta_math.h function qnx_i64_abs_u64
+[qnx_i64_abs_u64.overflow.1] line 50 arithmetic overflow on signed to unsigned type conversion in (uint64_t)v: SUCCESS
+[qnx_i64_abs_u64.overflow.2] line 55 arithmetic overflow on signed unary minus in -v: SUCCESS
+[qnx_i64_abs_u64.overflow.3] line 55 arithmetic overflow on signed to unsigned type conversion in (uint64_t)-v: SUCCESS
+
+src/qnx_rta_math.h function qnx_isqrt64
+[qnx_isqrt64.assigns.1] line 78 Check that the assigns clause of contract::qnx_isqrt64 is included in the caller's assigns clause: SUCCESS
+[qnx_isqrt64.frees.1] line 78 Check that the frees clause of contract::qnx_isqrt64 is included in the caller's frees clause: SUCCESS
+[qnx_isqrt64.no_alloc_dealloc_in_ensures.1] line 78 Check that ensures do not allocate or deallocate memory: SUCCESS
+[qnx_isqrt64.no_alloc_dealloc_in_requires.1] line 78 Check that requires do not allocate or deallocate memory: SUCCESS
+
+src/qnx_rta_math.h function qnx_quat_renorm_q30
+[qnx_quat_renorm_q30.assigns.1] line 300 Check that the assigns clause of contract::qnx_quat_renorm_q30 is included in the caller's assigns clause: SUCCESS
+[qnx_quat_renorm_q30.frees.1] line 300 Check that the frees clause of contract::qnx_quat_renorm_q30 is included in the caller's frees clause: SUCCESS
+[qnx_quat_renorm_q30.no_alloc_dealloc_in_ensures.1] line 300 Check that ensures do not allocate or deallocate memory: SUCCESS
+[qnx_quat_renorm_q30.no_alloc_dealloc_in_requires.1] line 300 Check that requires do not allocate or deallocate memory: SUCCESS
+
+<builtin-library-__CPROVER_contracts_library> function __CPROVER_contracts_car_create
+[__CPROVER_contracts_car_create.assertion.1] line 126 ptr NULL or writable up to size: SUCCESS
+[__CPROVER_contracts_car_create.assertion.2] line 129 CAR size is less than __CPROVER_max_malloc_size: SUCCESS
+[__CPROVER_contracts_car_create.assertion.3] line 133 no offset bits overflow on CAR upper bound computation: SUCCESS
+
+<builtin-library-__CPROVER_contracts_library> function __CPROVER_contracts_car_set_insert
+[__CPROVER_contracts_car_set_insert.assertion.1] line 174 ptr NULL or writable up to size: SUCCESS
+[__CPROVER_contracts_car_set_insert.assertion.2] line 177 CAR size is less than __CPROVER_max_malloc_size: SUCCESS
+[__CPROVER_contracts_car_set_insert.assertion.3] line 181 no offset bits overflow on CAR upper bound computation: SUCCESS
+
+<builtin-library-__CPROVER_contracts_library> function __CPROVER_contracts_is_fresh
+[__CPROVER_contracts_is_fresh.assertion.1] line 1317 __CPROVER_is_fresh max allocation size exceeded: SUCCESS
+[__CPROVER_contracts_is_fresh.assertion.2] line 1331 __CPROVER_is_fresh does not conflict with other pointer predicate in assume context: SUCCESS
+[__CPROVER_contracts_is_fresh.assertion.3] line 1374 __CPROVER_is_fresh requires size <= __CPROVER_max_malloc_size: SUCCESS
+[__CPROVER_contracts_is_fresh.assertion.4] line 1389 __CPROVER_is_fresh does not conflict with other pointer predicate in assume context: SUCCESS
+[__CPROVER_contracts_is_fresh.assertion.5] line 1444 __CPROVER_is_fresh does not conflict with other pointer predicate in assert context: SUCCESS
+[__CPROVER_contracts_is_fresh.assertion.6] line 1462 __CPROVER_is_fresh is only called in requires or ensures clauses: SUCCESS
+
+<builtin-library-__CPROVER_contracts_library> function __CPROVER_contracts_make_invalid_pointer
+[__CPROVER_contracts_make_invalid_pointer.pointer_dereference.1] line 1186 dereference failure: pointer NULL in *ptr: SUCCESS
+[__CPROVER_contracts_make_invalid_pointer.pointer_dereference.2] line 1186 dereference failure: pointer invalid in *ptr: SUCCESS
+[__CPROVER_contracts_make_invalid_pointer.pointer_dereference.3] line 1186 dereference failure: deallocated dynamic object in *ptr: SUCCESS
+[__CPROVER_contracts_make_invalid_pointer.pointer_dereference.4] line 1186 dereference failure: dead object in *ptr: SUCCESS
+[__CPROVER_contracts_make_invalid_pointer.pointer_dereference.5] line 1186 dereference failure: pointer outside object bounds in *ptr: SUCCESS
+[__CPROVER_contracts_make_invalid_pointer.pointer_dereference.6] line 1186 dereference failure: invalid integer address in *ptr: SUCCESS
+
+<builtin-library-__CPROVER_contracts_library> function __CPROVER_contracts_obj_set_create_indexed_by_object_id
+[__CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.1] line 264 count leading zeros is undefined for value zero in __builtin_clz(__CPROVER_max_malloc_size): SUCCESS
+[__CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.2] line 264 count leading zeros is undefined for value zero in __builtin_clz(__CPROVER_max_malloc_size): SUCCESS
+[__CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.3] line 264 count leading zeros is undefined for value zero in __builtin_clz(__CPROVER_max_malloc_size): SUCCESS
+
+<builtin-library-__CPROVER_contracts_library> function __CPROVER_contracts_write_set_check_assignment
+[__CPROVER_contracts_write_set_check_assignment.assertion.1] line 805 ptr NULL or writable up to size: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.4] line 805 ptr NULL or writable up to size: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.7] line 805 ptr NULL or writable up to size: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.2] line 822 CAR size is less than __CPROVER_max_malloc_size: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.5] line 822 CAR size is less than __CPROVER_max_malloc_size: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.8] line 822 CAR size is less than __CPROVER_max_malloc_size: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.3] line 828 no offset bits overflow on CAR upper bound computation: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.6] line 828 no offset bits overflow on CAR upper bound computation: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.9] line 828 no offset bits overflow on CAR upper bound computation: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.unwind.1] line 837 unwinding assertion loop 0: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.unwind.2] line 837 unwinding assertion loop 0: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.unwind.3] line 837 unwinding assertion loop 0: SUCCESS
+
+<builtin-library-__builtin___memset_chk> function __builtin___memset_chk
+[__builtin___memset_chk.overflow.1] line 33 arithmetic overflow on unsigned to signed type conversion in (signed long int)n: SUCCESS
+[__builtin___memset_chk.overflow.2] line 33 arithmetic overflow on signed to unsigned type conversion in (unsigned long int)(signed long int)n: SUCCESS
+[__builtin___memset_chk.assigns.1] line 34 Check that array_set((const void *)s_n, ...) is allowed by the assigns clause: SUCCESS
+[__builtin___memset_chk.assigns.2] line 35 Check that array_replace((const void *)(unsigned char *)s, ...) is allowed by the assigns clause: SUCCESS
+
+<builtin-library-free> function free
+[free.precondition.1] line 18 free argument must be NULL or valid pointer: SUCCESS
+[free.precondition.2] line 21 free argument must be dynamic object: SUCCESS
+[free.precondition.3] line 23 free argument has offset zero: SUCCESS
+[free.precondition.4] line 27 double free: SUCCESS
+[free.precondition.5] line 32 free called for new[] object: SUCCESS
+[free.precondition.6] line 37 free called for stack-allocated object: SUCCESS
+
+** 0 of 818 failed (1 iterations)
+VERIFICATION SUCCESSFUL

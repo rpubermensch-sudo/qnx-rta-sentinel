@@ -1,0 +1,29 @@
+{
+  "scheduled_ticks": 2500,
+  "completed_ticks": 2500,
+  "ticks_completed": 2500,
+  "dropped_releases": 0,
+  "pulse_overrun_count": 0,
+  "monotonic_skipped_1ms_intervals": 2845,
+  "deadline_misses_1ms": 2500,
+  "ipc_cycle_overruns_1ms": 14,
+  "functional_pass": true,
+  "timing_pass_1ms_hard_rt": false,
+  "boot_nonce": "000ae01af6b8d65b",
+  "uname": "QNX qnx-rta-sentinel 8.0.0 x86pc",
+  "cockpit_port": 9780,
+  "max_release_jitter_ns": 2845373688,
+  "max_e2e_response_ns": 2845780566,
+  "min_cbf_h_mrad": 401,
+  "ipc_err_cnt": 0,
+  "actuator_violations": 0,
+  "chaos_results": {
+    "AI_HALLUCINATE": {"passed": true, "takeovers": 348, "takeover_transitions": 1, "actuator_violations": 0, "physical_violations": 0, "barrier_violations": 0},
+    "AI_SIGKILL": {"passed": true, "disconnect_fallbacks": 5, "respawn_count": 1, "dropped_releases": 0, "deadline_misses_1ms": 474, "kill_to_disconnect_us": 3678, "kill_to_actuator_ack_us": 4672, "disconnect_to_ack_us": 993, "respawn_ready_us": 15910, "takeover_us": 4672, "t_kill_issued_ns": 14215876237, "t_disconnect_rx_ns": 14219555133, "t_fallback_cmd_ns": 14220493852, "t_actuator_ack_ns": 14220548835},
+    "SECPOL_EACCES": {"passed": true, "trusted_eacces_count": 1},
+    "PRIO_STORM": {"passed": true, "storm_prios": [51, 53, 54], "storm_prios_achieved": [51, 53, 54], "storm_iterations": [6553600, 22151366, 43515904], "deadline_misses_1ms": 374},
+    "BYZANTINE_IMU": {"passed": true, "isolated_gyro_and_accel_ticks": 374},
+    "total_safety_violations": 0,
+    "dropped_releases_on_ai_sigkill": 0
+  }
+}

@@ -1,0 +1,238 @@
+VERSION: 6.11.0 (cbmc-6.11.0)
+CMD: cbmc harness_quat_renorm_enforce_dfcc.gb --object-bits 10 --drop-unused-functions --unwind 34 --unwinding-assertions --bounds-check --pointer-check --signed-overflow-check --unsigned-overflow-check --div-by-zero-check --conversion-check
+DFCC_STAGE1: goto-cc -DDFCC_ENTRY_QUAT -I src formal/qnx_rta_cbmc_eskf_dfcc.c -o harness_quat_renorm_enforce_raw.gb
+DFCC_STAGE2: goto-instrument --dfcc main --enforce-contract qnx_quat_renorm_q30 --replace-call-with-contract qnx_isqrt64 harness_quat_renorm_enforce_raw.gb harness_quat_renorm_enforce_dfcc.gb
+WALL_MS: 2695
+RC: 0
+
+Function Pointer Removal
+Virtual function removal
+Cleaning inline assembler statements
+Trying to force one backedge per target
+Loading CPROVER C library (arm64)
+Adding the cprover_contracts library (arm64)
+Instrumenting harness function 'main'
+Wrapping 'qnx_quat_renorm_q30' with contract 'qnx_quat_renorm_q30' in CHECK mode
+Wrapping 'qnx_isqrt64' with contract 'qnx_isqrt64' in REPLACE mode
+Instrumenting 'qnx_i64_abs_u64'
+Instrumenting 'qnx_i32_clamp'
+Instrumenting 'malloc'
+Instrumenting 'free'
+Specializing cprover_contracts functions for assigns clauses of at most 4 targets
+Removing unused functions
+Updating init function
+Setting entry point to main
+Writing GOTO program to 'formal/cbmc_logs/_harness_quat_renorm_enforce_dfcc.gb'
+
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit arm64 macos
+Reading GOTO program from file formal/cbmc_logs/_harness_quat_renorm_enforce_dfcc.gb
+Generating GOTO Program
+Adding CPROVER library (arm64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+formal/qnx_rta_cbmc_eskf_dfcc.c function main
+[main.assertion.1] line 54 assertion r == 0 || r == 1: SUCCESS
+
+formal/qnx_rta_cbmc_eskf_dfcc.c function qnx_quat_renorm_q30
+[qnx_quat_renorm_q30.pointer_dereference.1] line 34 dereference failure: pointer NULL in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.2] line 34 dereference failure: pointer invalid in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.3] line 34 dereference failure: deallocated dynamic object in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.4] line 34 dereference failure: dead object in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.5] line 34 dereference failure: pointer outside object bounds in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.6] line 34 dereference failure: invalid integer address in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.7] line 34 dereference failure: pointer NULL in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.8] line 34 dereference failure: pointer invalid in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.9] line 34 dereference failure: deallocated dynamic object in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.10] line 34 dereference failure: dead object in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.11] line 34 dereference failure: pointer outside object bounds in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.12] line 34 dereference failure: invalid integer address in q_wrapper[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.13] line 35 dereference failure: pointer NULL in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.14] line 35 dereference failure: pointer invalid in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.15] line 35 dereference failure: deallocated dynamic object in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.16] line 35 dereference failure: dead object in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.17] line 35 dereference failure: pointer outside object bounds in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.18] line 35 dereference failure: invalid integer address in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.19] line 35 dereference failure: pointer NULL in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.20] line 35 dereference failure: pointer invalid in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.21] line 35 dereference failure: deallocated dynamic object in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.22] line 35 dereference failure: dead object in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.23] line 35 dereference failure: pointer outside object bounds in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.24] line 35 dereference failure: invalid integer address in q_wrapper[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.25] line 36 dereference failure: pointer NULL in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.26] line 36 dereference failure: pointer invalid in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.27] line 36 dereference failure: deallocated dynamic object in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.28] line 36 dereference failure: dead object in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.29] line 36 dereference failure: pointer outside object bounds in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.30] line 36 dereference failure: invalid integer address in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.31] line 36 dereference failure: pointer NULL in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.32] line 36 dereference failure: pointer invalid in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.33] line 36 dereference failure: deallocated dynamic object in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.34] line 36 dereference failure: dead object in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.35] line 36 dereference failure: pointer outside object bounds in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.36] line 36 dereference failure: invalid integer address in q_wrapper[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.37] line 37 dereference failure: pointer NULL in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.38] line 37 dereference failure: pointer invalid in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.39] line 37 dereference failure: deallocated dynamic object in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.40] line 37 dereference failure: dead object in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.41] line 37 dereference failure: pointer outside object bounds in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.42] line 37 dereference failure: invalid integer address in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.43] line 37 dereference failure: pointer NULL in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.44] line 37 dereference failure: pointer invalid in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.45] line 37 dereference failure: deallocated dynamic object in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.46] line 37 dereference failure: dead object in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.47] line 37 dereference failure: pointer outside object bounds in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.48] line 37 dereference failure: invalid integer address in q_wrapper[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.postcondition.1] line 37 Check ensures clause of contract contract::qnx_quat_renorm_q30 for function qnx_quat_renorm_q30: SUCCESS
+
+src/qnx_rta_math.h function qnx_i32_clamp
+[qnx_i32_clamp.overflow.1] line 28 arithmetic overflow on signed type conversion in (int32_t)val: SUCCESS
+
+src/qnx_rta_math.h function qnx_i64_abs_u64
+[qnx_i64_abs_u64.overflow.1] line 50 arithmetic overflow on signed to unsigned type conversion in (uint64_t)v: SUCCESS
+[qnx_i64_abs_u64.overflow.2] line 55 arithmetic overflow on signed unary minus in -v: SUCCESS
+[qnx_i64_abs_u64.overflow.3] line 55 arithmetic overflow on signed to unsigned type conversion in (uint64_t)-v: SUCCESS
+
+src/qnx_rta_math.h function qnx_isqrt64
+[qnx_isqrt64.assigns.1] line 78 Check that the assigns clause of contract::qnx_isqrt64 is included in the caller's assigns clause: SUCCESS
+[qnx_isqrt64.frees.1] line 78 Check that the frees clause of contract::qnx_isqrt64 is included in the caller's frees clause: SUCCESS
+[qnx_isqrt64.no_alloc_dealloc_in_ensures.1] line 78 Check that ensures do not allocate or deallocate memory: SUCCESS
+[qnx_isqrt64.no_alloc_dealloc_in_requires.1] line 78 Check that requires do not allocate or deallocate memory: SUCCESS
+
+src/qnx_rta_math.h function qnx_quat_renorm_q30
+[qnx_quat_renorm_q30.no_alloc_dealloc_in_ensures.1] line 300 Check that ensures do not allocate or deallocate memory: SUCCESS
+[qnx_quat_renorm_q30.no_alloc_dealloc_in_requires.1] line 300 Check that requires do not allocate or deallocate memory: SUCCESS
+[qnx_quat_renorm_q30.no_recursive_call.1] line 300 No recursive call to function qnx_quat_renorm_q30 when checking contract qnx_quat_renorm_q30: SUCCESS
+[qnx_quat_renorm_q30.single_top_level_call.1] line 300 Only a single top-level call to function qnx_quat_renorm_q30 when checking contract qnx_quat_renorm_q30: SUCCESS
+[qnx_quat_renorm_q30.overflow.3] line 303 arithmetic overflow on signed + in i + 1: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.49] line 304 dereference failure: pointer NULL in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.50] line 304 dereference failure: pointer invalid in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.51] line 304 dereference failure: deallocated dynamic object in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.52] line 304 dereference failure: dead object in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.53] line 304 dereference failure: pointer outside object bounds in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.54] line 304 dereference failure: invalid integer address in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.55] line 304 dereference failure: pointer NULL in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.56] line 304 dereference failure: pointer invalid in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.57] line 304 dereference failure: deallocated dynamic object in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.58] line 304 dereference failure: dead object in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.59] line 304 dereference failure: pointer outside object bounds in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.60] line 304 dereference failure: invalid integer address in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.61] line 307 dereference failure: pointer NULL in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.62] line 307 dereference failure: pointer invalid in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.63] line 307 dereference failure: deallocated dynamic object in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.64] line 307 dereference failure: dead object in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.65] line 307 dereference failure: pointer outside object bounds in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.66] line 307 dereference failure: invalid integer address in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.overflow.1] line 309 arithmetic overflow on unsigned * in a * a: SUCCESS
+[qnx_quat_renorm_q30.overflow.2] line 309 arithmetic overflow on unsigned + in n2 + a * a: SUCCESS
+[qnx_quat_renorm_q30.assigns.1] line 313 Check that q[(signed long int)0] is assignable: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.67] line 313 dereference failure: pointer NULL in q[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.68] line 313 dereference failure: pointer invalid in q[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.69] line 313 dereference failure: deallocated dynamic object in q[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.70] line 313 dereference failure: dead object in q[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.71] line 313 dereference failure: pointer outside object bounds in q[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.72] line 313 dereference failure: invalid integer address in q[(signed long int)0]: SUCCESS
+[qnx_quat_renorm_q30.assigns.2] line 314 Check that q[(signed long int)1] is assignable: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.73] line 314 dereference failure: pointer NULL in q[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.74] line 314 dereference failure: pointer invalid in q[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.75] line 314 dereference failure: deallocated dynamic object in q[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.76] line 314 dereference failure: dead object in q[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.77] line 314 dereference failure: pointer outside object bounds in q[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.78] line 314 dereference failure: invalid integer address in q[(signed long int)1]: SUCCESS
+[qnx_quat_renorm_q30.assigns.3] line 315 Check that q[(signed long int)2] is assignable: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.79] line 315 dereference failure: pointer NULL in q[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.80] line 315 dereference failure: pointer invalid in q[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.81] line 315 dereference failure: deallocated dynamic object in q[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.82] line 315 dereference failure: dead object in q[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.83] line 315 dereference failure: pointer outside object bounds in q[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.84] line 315 dereference failure: invalid integer address in q[(signed long int)2]: SUCCESS
+[qnx_quat_renorm_q30.assigns.4] line 316 Check that q[(signed long int)3] is assignable: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.85] line 316 dereference failure: pointer NULL in q[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.86] line 316 dereference failure: pointer invalid in q[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.87] line 316 dereference failure: deallocated dynamic object in q[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.88] line 316 dereference failure: dead object in q[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.89] line 316 dereference failure: pointer outside object bounds in q[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.90] line 316 dereference failure: invalid integer address in q[(signed long int)3]: SUCCESS
+[qnx_quat_renorm_q30.overflow.4] line 319 arithmetic overflow on unsigned to signed type conversion in (int64_t)norm: SUCCESS
+[qnx_quat_renorm_q30.overflow.5] line 319 arithmetic overflow on signed - in (int64_t)norm - (int64_t)1073741824: SUCCESS
+[qnx_quat_renorm_q30.overflow.16] line 323 arithmetic overflow on signed + in i + 1: SUCCESS
+[qnx_quat_renorm_q30.overflow.6] line 324 arithmetic overflow on signed * in (int64_t)q[(signed long int)i] * (int64_t)1073741824: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.91] line 324 dereference failure: pointer NULL in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.92] line 324 dereference failure: pointer invalid in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.93] line 324 dereference failure: deallocated dynamic object in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.94] line 324 dereference failure: dead object in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.95] line 324 dereference failure: pointer outside object bounds in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.96] line 324 dereference failure: invalid integer address in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.overflow.7] line 325 arithmetic overflow on unsigned to signed type conversion in (int64_t)(norm / 2ull): SUCCESS
+[qnx_quat_renorm_q30.division-by-zero.1] line 327 division by zero in (num + half) / (int64_t)norm: SUCCESS
+[qnx_quat_renorm_q30.overflow.8] line 327 arithmetic overflow on signed + in num + half: SUCCESS
+[qnx_quat_renorm_q30.overflow.9] line 327 arithmetic overflow on unsigned to signed type conversion in (int64_t)norm: SUCCESS
+[qnx_quat_renorm_q30.overflow.10] line 327 arithmetic overflow on signed division in (num + half) / (int64_t)norm: SUCCESS
+[qnx_quat_renorm_q30.division-by-zero.2] line 328 division by zero in (-num + half) / (int64_t)norm: SUCCESS
+[qnx_quat_renorm_q30.overflow.11] line 328 arithmetic overflow on signed unary minus in -num: SUCCESS
+[qnx_quat_renorm_q30.overflow.12] line 328 arithmetic overflow on signed + in -num + half: SUCCESS
+[qnx_quat_renorm_q30.overflow.13] line 328 arithmetic overflow on unsigned to signed type conversion in (int64_t)norm: SUCCESS
+[qnx_quat_renorm_q30.overflow.14] line 328 arithmetic overflow on signed division in (-num + half) / (int64_t)norm: SUCCESS
+[qnx_quat_renorm_q30.overflow.15] line 328 arithmetic overflow on signed unary minus in -((-num + half) / (int64_t)norm): SUCCESS
+[qnx_quat_renorm_q30.assigns.5] line 329 Check that q[(signed long int)i] is assignable: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.97] line 329 dereference failure: pointer NULL in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.98] line 329 dereference failure: pointer invalid in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.99] line 329 dereference failure: deallocated dynamic object in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.100] line 329 dereference failure: dead object in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.101] line 329 dereference failure: pointer outside object bounds in q[(signed long int)i]: SUCCESS
+[qnx_quat_renorm_q30.pointer_dereference.102] line 329 dereference failure: invalid integer address in q[(signed long int)i]: SUCCESS
+
+<builtin-library-__CPROVER_contracts_library> function __CPROVER_contracts_car_create
+[__CPROVER_contracts_car_create.assertion.1] line 126 ptr NULL or writable up to size: SUCCESS
+[__CPROVER_contracts_car_create.assertion.2] line 129 CAR size is less than __CPROVER_max_malloc_size: SUCCESS
+[__CPROVER_contracts_car_create.assertion.3] line 133 no offset bits overflow on CAR upper bound computation: SUCCESS
+
+<builtin-library-__CPROVER_contracts_library> function __CPROVER_contracts_car_set_insert
+[__CPROVER_contracts_car_set_insert.assertion.1] line 174 ptr NULL or writable up to size: SUCCESS
+[__CPROVER_contracts_car_set_insert.assertion.2] line 177 CAR size is less than __CPROVER_max_malloc_size: SUCCESS
+[__CPROVER_contracts_car_set_insert.assertion.3] line 181 no offset bits overflow on CAR upper bound computation: SUCCESS
+
+<builtin-library-__CPROVER_contracts_library> function __CPROVER_contracts_is_fresh
+[__CPROVER_contracts_is_fresh.assertion.1] line 1317 __CPROVER_is_fresh max allocation size exceeded: SUCCESS
+[__CPROVER_contracts_is_fresh.assertion.2] line 1331 __CPROVER_is_fresh does not conflict with other pointer predicate in assume context: SUCCESS
+[__CPROVER_contracts_is_fresh.assertion.3] line 1374 __CPROVER_is_fresh requires size <= __CPROVER_max_malloc_size: SUCCESS
+[__CPROVER_contracts_is_fresh.assertion.4] line 1389 __CPROVER_is_fresh does not conflict with other pointer predicate in assume context: SUCCESS
+[__CPROVER_contracts_is_fresh.assertion.5] line 1444 __CPROVER_is_fresh does not conflict with other pointer predicate in assert context: SUCCESS
+[__CPROVER_contracts_is_fresh.assertion.6] line 1462 __CPROVER_is_fresh is only called in requires or ensures clauses: SUCCESS
+
+<builtin-library-__CPROVER_contracts_library> function __CPROVER_contracts_make_invalid_pointer
+[__CPROVER_contracts_make_invalid_pointer.pointer_dereference.1] line 1186 dereference failure: pointer NULL in *ptr: SUCCESS
+[__CPROVER_contracts_make_invalid_pointer.pointer_dereference.2] line 1186 dereference failure: pointer invalid in *ptr: SUCCESS
+[__CPROVER_contracts_make_invalid_pointer.pointer_dereference.3] line 1186 dereference failure: deallocated dynamic object in *ptr: SUCCESS
+[__CPROVER_contracts_make_invalid_pointer.pointer_dereference.4] line 1186 dereference failure: dead object in *ptr: SUCCESS
+[__CPROVER_contracts_make_invalid_pointer.pointer_dereference.5] line 1186 dereference failure: pointer outside object bounds in *ptr: SUCCESS
+[__CPROVER_contracts_make_invalid_pointer.pointer_dereference.6] line 1186 dereference failure: invalid integer address in *ptr: SUCCESS
+
+<builtin-library-__CPROVER_contracts_library> function __CPROVER_contracts_obj_set_create_indexed_by_object_id
+[__CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.1] line 264 count leading zeros is undefined for value zero in __builtin_clz(__CPROVER_max_malloc_size): SUCCESS
+[__CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.2] line 264 count leading zeros is undefined for value zero in __builtin_clz(__CPROVER_max_malloc_size): SUCCESS
+[__CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.3] line 264 count leading zeros is undefined for value zero in __builtin_clz(__CPROVER_max_malloc_size): SUCCESS
+
+<builtin-library-__CPROVER_contracts_library> function __CPROVER_contracts_write_set_check_assignment
+[__CPROVER_contracts_write_set_check_assignment.assertion.1] line 805 ptr NULL or writable up to size: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.2] line 822 CAR size is less than __CPROVER_max_malloc_size: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.assertion.3] line 828 no offset bits overflow on CAR upper bound computation: SUCCESS
+[__CPROVER_contracts_write_set_check_assignment.unwind.1] line 837 unwinding assertion loop 0: SUCCESS
+
+<builtin-library-free> function free
+[free.precondition.1] line 18 free argument must be NULL or valid pointer: SUCCESS
+[free.precondition.2] line 21 free argument must be dynamic object: SUCCESS
+[free.precondition.3] line 23 free argument has offset zero: SUCCESS
+[free.precondition.4] line 27 double free: SUCCESS
+[free.precondition.5] line 32 free called for new[] object: SUCCESS
+[free.precondition.6] line 37 free called for stack-allocated object: SUCCESS
+
+** 0 of 170 failed (1 iterations)
+VERIFICATION SUCCESSFUL

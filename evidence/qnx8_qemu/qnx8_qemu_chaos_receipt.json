@@ -1,0 +1,143 @@
+{
+  "actuator_violations": 0,
+  "chaos_5modes_zero_violations": true,
+  "chaos_results": {
+    "AI_HALLUCINATE": {
+      "actuator_violations": 0,
+      "barrier_violations": 0,
+      "passed": true,
+      "physical_violations": 0,
+      "takeover_transitions": 1,
+      "takeovers": 348
+    },
+    "AI_SIGKILL": {
+      "deadline_misses_1ms": 474,
+      "disconnect_fallbacks": 5,
+      "disconnect_to_ack_us": 993,
+      "dropped_releases": 0,
+      "kill_to_actuator_ack_us": 4672,
+      "kill_to_disconnect_us": 3678,
+      "passed": true,
+      "respawn_count": 1,
+      "respawn_ready_us": 15910,
+      "t_actuator_ack_ns": 14220548835,
+      "t_disconnect_rx_ns": 14219555133,
+      "t_fallback_cmd_ns": 14220493852,
+      "t_kill_issued_ns": 14215876237,
+      "takeover_us": 4672
+    },
+    "BYZANTINE_IMU": {
+      "isolated_gyro_and_accel_ticks": 374,
+      "passed": true
+    },
+    "PRIO_STORM": {
+      "deadline_misses_1ms": 374,
+      "passed": true,
+      "storm_iterations": [
+        6553600,
+        22151366,
+        43515904
+      ],
+      "storm_prios": [
+        51,
+        53,
+        54
+      ],
+      "storm_prios_achieved": [
+        51,
+        53,
+        54
+      ]
+    },
+    "SECPOL_EACCES": {
+      "passed": true,
+      "trusted_eacces_count": 1
+    },
+    "dropped_releases_on_ai_sigkill": 0,
+    "total_safety_violations": 0
+  },
+  "completed_ticks": 2500,
+  "deadline_misses_1ms": 2500,
+  "disconnect_to_ack_us": 993,
+  "dropped_releases": 0,
+  "elf_file_info_sha256": "04c358590062307c798ff2a6c622e1e132f438cc6b93b4b12a4a321b6e15a3ed",
+  "elf_shas": {
+    "build_qnx_aarch64/actuator_supervisor": "728d8f8346183b0e65a960e9f3ba46c3db8cee9f63d99b2c7aca7501687990ac",
+    "build_qnx_aarch64/ai_adapt_cortex": "87e404442947e1ec4dda82c78d82632779accb23e83722050af0892d55e8d4b9",
+    "build_qnx_aarch64/imu_tmr_resmgr": "be3fe06b480d3d968673531958ecf11eb6c4abf2a557233e8a77ebf709733091",
+    "build_qnx_aarch64/nav_eskf_resmgr": "73180f6a271ed24f5c95048ef03d12da54ef453f99c1bfa0abc24111ac4e8fa6",
+    "build_qnx_aarch64/rta_gate_resmgr": "d582534ba3c11d77319335403730d1da0a51fad150c8dec5af8711a45a105c33",
+    "build_qnx_x86_64/actuator_supervisor": "a5ef85ebb0c2cc1e0a3d5445c1dcd948896cd28ce670003cb6d70c79c9914eb1",
+    "build_qnx_x86_64/ai_adapt_cortex": "86950a39247ccabd639215917a5644bdb0be5684e98ff82d8a2b1e91961432ee",
+    "build_qnx_x86_64/imu_tmr_resmgr": "a84b378a9f4a76c5fa10671745fabfb39085a42beff9b0b2fb989f5097de87a5",
+    "build_qnx_x86_64/nav_eskf_resmgr": "c31430e6d11c54e98e7d542c80816f2b3ae92bf52e0f90defe6bfa5945e8dad6",
+    "build_qnx_x86_64/rta_gate_resmgr": "4d9a811aca71ff36f52be4db9271f462b6b70374d6d2047587bf782dfdef5fa0",
+    "secpol.bin": "0e8d011ba6236860307422fdb2293b7c0a59b5b53f7b48ae3a1a30ef238cc476"
+  },
+  "evidence_tier": "MEASURED_QNX8_QEMU_TARGET",
+  "functional_pass": true,
+  "generated_utc": "2026-12-15T16:43:21Z",
+  "ipc_cycle_overruns_1ms": 14,
+  "ipc_err_cnt": 0,
+  "kill_to_actuator_ack_us": 4672,
+  "kill_to_disconnect_us": 3678,
+  "live_cockpit_frames_captured": 8,
+  "live_cockpit_transcript_sha256": "9adb058e632b5f04372ec63785d0f5429eb9a2feda02b75a51ee4f336c2a86f0",
+  "min_cbf_h_mrad": 401,
+  "monotonic_skipped_1ms_intervals": 2845,
+  "msgsend_rtt_max_ns": 3603919,
+  "msgsend_rtt_min_ns": 68980,
+  "msgsend_rtt_p50_ns": 79976,
+  "msgsend_rtt_p95_ns": 130960,
+  "msgsend_rtt_p99_ns": 209937,
+  "ok": true,
+  "pidin_abilities_locked_count": 12,
+  "pidin_abilities_sha256": "7e89635ee5618593d7296942f2fe1fc53679e2a58caf72834f6641fc1d24ccfa",
+  "pidin_summary": "       1   1 procnto-smp-instr    0f READY                              \n       1   2 procnto-smp-instr  255i INTR                               \n       1   3 procnto-smp-instr  254i INTR                               \n       1   4 procnto-smp-instr    1f NANOSLEEP                          \n       1   5 procnto-smp-instr   10r ???                                \n       1   6 procnto-smp-instr   10r RECEIVE                            \n       1   7 procnto-smp-instr   10r RECEIVE                            \n       1   8 procnto-smp-instr   10r RECEIVE                            \n       1   9 procnto-smp-instr   10r RECEIVE                            \n       1  10 procnto-smp-instr   10r RUNNING                            \n  688149   1 imu_tmr_resmgr      63f RECEIVE                            \n  688150   1 nav_eskf_resmgr     20f RECEIVE                            \n  688151   1 rta_gate_resmgr     55f RECEIVE                            \n  720924   1 ai_adapt_cortex     20f NANOSLEEP                          ",
+  "posix_host_mock": false,
+  "pulse_overrun_count": 0,
+  "qcc_version": "cc: targets available in /opt/qnx800/host/linux/x86_64/etc/qcc:\n\t12.2.0,gcc_ntox86_64\t(default)\n\t12.2.0,gcc_ntoaarch64le\n\t12.2.0,gcc_ntox86_64_cxx\n\t12.2.0,gcc_ntox86_64_gpp\n\t12.2.0,gcc_ntoaarch64le_cxx\n\t12.2.0,gcc_ntoaarch64le_gpp",
+  "qnx8_apis_verified": [
+    "MsgSend",
+    "MsgReceive",
+    "MsgReply",
+    "resmgr_attach",
+    "secpol",
+    "SIGEV_PULSE",
+    "_PULSE_CODE_DISCONNECT",
+    "procmgr_ability"
+  ],
+  "qnx8_target_verified": true,
+  "qnx8_uname_qcc_verified": true,
+  "quantile_source": "raw_per_sample_array",
+  "raw_sample_count": 2500,
+  "raw_samples_sha256": "480c7231bc8977e17159e1400a6d42fe1c37f0899de7df6f02e1db72236589bf",
+  "receipt_sha256": "e94d55769b59eade32c35adf9523716d6659598a95a32a3f195c6db17af8bbcc",
+  "respawn_ready_us": 15910,
+  "scheduled_ticks": 2500,
+  "schema": "qnx8-qemu-chaos-receipt/1.0",
+  "secpolcompile_log_sha256": "60e620ed88ef119b388d605a465212fa7e6462a6106cd4535b01b23510aefdb6",
+  "storm_all_workers_active": true,
+  "storm_iterations": [
+    6553600,
+    22151366,
+    43515904
+  ],
+  "storm_prios_achieved": [
+    51,
+    53,
+    54
+  ],
+  "sup_log_sha256": "490e3d72abfc77a8c8c0a916c6e807171261088a46cbdedb0a8dac375c9837fb",
+  "t_actuator_ack_ns": 14220548835,
+  "t_disconnect_rx_ns": 14219555133,
+  "t_fallback_cmd_ns": 14220493852,
+  "t_kill_issued_ns": 14215876237,
+  "target_arch": "x86_64",
+  "timing_pass_1ms_hard_rt": false,
+  "total_safety_violations": 0,
+  "trusted_eacces_witness": 1,
+  "uname_output": "QNX qnx-rta-sentinel 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64",
+  "zero_dropped_ticks_sigkill": true,
+  "zero_floats": true
+}

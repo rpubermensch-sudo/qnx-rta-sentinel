@@ -1,0 +1,26 @@
+VERSION: 6.11.0 (cbmc-6.11.0)
+CMD: cbmc formal/qnx_rta_cbmc_harness.c --function harness_trap_overflow_unclamped -I src --drop-unused-functions --unwind 34 --unwinding-assertions --bounds-check --pointer-check --signed-overflow-check --unsigned-overflow-check --div-by-zero-check --conversion-check
+WALL_MS: 285
+RC: 10
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit arm64 macos
+Type-checking qnx_rta_cbmc_harness
+Generating GOTO Program
+Adding CPROVER library (arm64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is SATISFIABLE
+Running propositional reduction
+SAT checker inconsistent: instance is UNSATISFIABLE
+
+** Results:
+formal/qnx_rta_cbmc_harness.c function harness_trap_overflow_unclamped
+[harness_trap_overflow_unclamped.overflow.1] line 177 arithmetic overflow on signed + in a + b: FAILURE
+[harness_trap_overflow_unclamped.assertion.1] line 178 assertion c <= QNX_RTA_POL_TORQUE_LIMIT_MNM: SUCCESS
+
+** 1 of 2 failed (2 iterations)
+VERIFICATION FAILED

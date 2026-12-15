@@ -1,0 +1,1 @@
+QEMU_BIN=qemu-system-x86_64 VM_DIR=$HOME/qnx_root/qnx_qemu_vm TARGET=qnx_x86_64 ARCH=x86_64
